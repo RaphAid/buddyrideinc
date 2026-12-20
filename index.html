@@ -89,7 +89,39 @@
       .hero h1 .g { color: #35d68a; }
       .hero h1 .b { color: #5db2f5; }
       .hero .lede { margin-top: 16px; font-size: 1.08rem; color: #c6dcea; max-width: 34rem; }
-      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+      .donate-hero {
+        display: flex; align-items: center; gap: 16px;
+        margin-top: 28px; padding: 18px 22px; min-height: 76px;
+        background: #ffc531; color: #0d2f45;
+        border: 3px solid #ffe08a; border-radius: 20px;
+        text-decoration: none; box-shadow: 0 14px 34px rgba(0,0,0,.28);
+        transition: transform .15s ease, background .15s ease;
+      }
+      .donate-hero:hover { background: #ffcf4d; transform: translateY(-1px); }
+      .donate-hero:active { transform: scale(.99); }
+      .donate-hero:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      .donate-hero .donate-heart {
+        width: 52px; height: 52px; border-radius: 50%; flex: none;
+        display: grid; place-items: center; background: #0d2f45; color: #ffc531;
+      }
+      .donate-hero .donate-heart svg { width: 27px; height: 27px; }
+      .donate-hero .donate-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+      .donate-hero .donate-title {
+        font-family: "Sora", "Manrope", sans-serif;
+        font-size: clamp(1.25rem, 3vw, 1.55rem); font-weight: 800; line-height: 1.15;
+      }
+      .donate-hero .donate-sub { font-size: .95rem; font-weight: 700; line-height: 1.35; color: #27485e; }
+      .donate-hero .donate-arrow { margin-left: auto; font-size: 1.6rem; font-weight: 800; flex: none; }
+      @media (max-width: 560px) {
+        .donate-hero { padding: 16px 18px; gap: 13px; }
+        .donate-hero .donate-heart { width: 46px; height: 46px; }
+        .donate-hero .donate-arrow { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .donate-hero { transition: none; }
+        .donate-hero:hover { transform: none; }
+      }
       .btn {
         display: inline-flex; align-items: center; gap: 8px;
         min-height: 48px; padding: 12px 22px; border-radius: 999px;
@@ -492,6 +524,14 @@
           <div>
             <h1>A <span class="g">free ride</span> from the airport, from a <span class="b">friend</span> you haven't met yet.</h1>
             <p class="lede">BuddyRide gives international students free airport rides and settlement guidance in Canada and the USA. Volunteer drivers pick newly arrived students up at the airport and take them to their new home, completely free. Verified at McGill, with 60+ ride requests received and 46+ fulfilled, for students from 5 countries, across 3 Canadian provinces. Have a car and some time? You can sign up as a volunteer driver on the same site.</p>
+            <a class="donate-hero" href="https://gofund.me/9fcf39ece" target="_blank" rel="noopener" aria-label="Donation Day: Donate now on GoFundMe to help fund 100 plus free airport pickups (opens in a new tab)">
+              <span class="donate-heart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+              <span class="donate-text">
+                <span class="donate-title">Donation Day: Donate now</span>
+                <span class="donate-sub">Help fund 100+ free airport pickups. Every dollar helps.</span>
+              </span>
+              <span class="donate-arrow" aria-hidden="true">&#8594;</span>
+            </a>
             <div class="hero-actions">
               <a class="btn btn-green" href="https://buddyride.org" target="_blank" rel="noopener">Book a free ride</a>
               <a class="btn btn-blue" href="https://buddyride.org" target="_blank" rel="noopener">Volunteer sign-up</a>
