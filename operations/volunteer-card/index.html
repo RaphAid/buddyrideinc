@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your BuddyRide volunteer card</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;font-family:'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif;color:#102a43;background:radial-gradient(900px 500px at 85% -10%,#b7e26b55,transparent),linear-gradient(135deg,#08294a,#0b6e7a)}
+.wrap{width:min(680px,100%);perspective:1200px}.card{position:relative;border-radius:28px;background:rgba(255,255,255,.98);padding:34px 36px 30px;overflow:hidden;transform-style:preserve-3d;box-shadow:0 30px 70px rgba(0,0,0,.38);transition:transform .18s ease-out}
+.orb{position:absolute;border-radius:50%;pointer-events:none}.orb.a{width:300px;height:300px;right:-110px;top:-130px;background:#b7e26b66}.orb.b{width:220px;height:220px;left:-90px;bottom:-110px;background:#0b6e7a33}
+.shine{position:absolute;inset:-40%;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);transform:translateX(var(--shine,-60%))}
+.layer{position:relative;transform:translateZ(46px)}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:30px;font-weight:900;color:#08294a}.logo span{color:#3f6212}.badge{background:#e7f8ec;color:#065f46;border:2px solid #48a064;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:900;letter-spacing:1.2px}
+.kicker{margin:30px 0 4px;font-size:12px;font-weight:900;letter-spacing:2px;color:#065f46}h1{margin:0;font-size:clamp(38px,8vw,58px);line-height:1.05;color:#08294a}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 16px}.chip{background:#08294a;color:#fff;border-radius:999px;padding:10px 18px;font-weight:800}
+.city{font-size:17px;font-weight:800}.route{margin:26px 0 6px;border-top:4px dotted #0b6e7a;position:relative;height:14px}
+.plane{position:absolute;top:-13px;left:var(--plane,4%);width:24px;height:24px;border-radius:50%;background:#b7e26b;border:3px solid #08294a;display:grid;place-items:center;font-size:11px;color:#08294a}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#243b53;font-size:14px}.actions{display:grid;gap:12px;margin-top:22px}
+.btn{display:block;text-align:center;background:#fff;color:#000;text-decoration:none;font-weight:900;font-size:16px;padding:15px 18px;border-radius:999px;border:2px solid #123a5c}
+.btn.primary{background:#08294a;color:#fff}.hint{text-align:center;color:#fff;font-weight:700;margin:16px 0 0;text-shadow:0 1px 8px #0009}
+@media(max-width:520px){.card{padding:26px 22px}}
+</style></head><body><main class="wrap">
+<section class="card" id="card" aria-label="BuddyRide approved volunteer card">
+<div class="orb a"></div><div class="orb b"></div><div class="shine" id="shine"></div><div class="layer">
+<div class="top"><div class="logo">Buddy<span>Ride</span></div><div class="badge">&#10003; APPROVED VOLUNTEER</div></div>
+<p class="kicker">VOLUNTEER CARD</p><h1 id="name">BuddyRide Volunteer</h1>
+<div class="chips" id="chips"></div><div class="city" id="city"></div>
+<div class="route"><div class="plane" id="plane">&#9654;</div></div>
+<div class="foot"><span>Free airport rides</span><span>Settlement guidance</span></div>
+<div class="actions">
+<a class="btn primary" id="availability" href="../volunteer-availability/">Select my availability</a>
+<a class="btn" href="https://chat.whatsapp.com/DnPo4bGxDDw2jzGWkf71RD?s=cl&amp;p=i&amp;iam=2">Join volunteer WhatsApp group</a>
+</div></div></section>
+<p class="hint">Move your cursor, or touch and drag, to tilt your card.</p></main>
+<script>
+const p=new URLSearchParams(location.hash.slice(1));
+const project=p.get('project')||'Winter 2027';
+const start=p.get('start')||'2026-12-10', end=p.get('end')||'2027-01-31';
+document.getElementById('name').textContent=p.get('name')||'BuddyRide Volunteer';
+document.getElementById('city').textContent=p.get('city')?('City: '+p.get('city')):'';
+(p.get('roles')||'').split('|').filter(Boolean).slice(0,2).forEach(r=>{const s=document.createElement('span');s.className='chip';s.textContent=r;document.getElementById('chips').appendChild(s)});
+const av=new URLSearchParams();
+['t','token','name','city','roles'].forEach(k=>{if(p.get(k))av.set(k,p.get(k))});
+av.set('project',project);av.set('start',start);av.set('end',end);
+const link=document.getElementById('availability');
+link.href='../volunteer-availability/#'+av.toString();
+link.textContent='Select my '+project+' slots';
+const card=document.getElementById('card'),shine=document.getElementById('shine'),plane=document.getElementById('plane');
+function tilt(x0,y0){const r=card.getBoundingClientRect(),x=(x0-r.left)/r.width-.5,y=(y0-r.top)/r.height-.5;
+card.style.transform=`rotateY(${x*16}deg) rotateX(${-y*14}deg) translateY(-4px)`;
+shine.style.setProperty('--shine',`${x*90}%`);plane.style.left=`${4+(x+.5)*88}%`;
+card.querySelector('.orb.a').style.transform=`translate(${x*-26}px,${y*-18}px)`;
+card.querySelector('.orb.b').style.transform=`translate(${x*20}px,${y*14}px)`}
+card.addEventListener('pointermove',e=>tilt(e.clientX,e.clientY));
+card.addEventListener('pointerleave',()=>card.style.transform='');
+</script></body></html>
