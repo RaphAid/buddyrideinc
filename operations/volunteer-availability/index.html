@@ -81,6 +81,17 @@ pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;bor
 .st-Approved{background:#e7f8ec;color:#065f46;border:1px solid #48a064}.st-Completed{background:#eaf3fb;color:#08294a;border:1px solid #7d9db5}.st-Pending{background:#fff7e6;color:#7c2d12;border:1px solid #d97706}
 .name-note{font-size:13px;color:#243b53;line-height:1.55;margin-top:8px}.name-note b{color:#08294a}
 @media(max-width:640px){.grid,.grid3{grid-template-columns:1fr}.roles{grid-template-columns:1fr}.role{min-height:0;padding:22px}.card{padding:17px}.steps{grid-template-columns:1fr 1fr 1fr;gap:6px}.step{padding:9px 4px;font-size:12px}.sticky-inner{grid-template-columns:1fr}.sticky .primary-btn{width:100%}}
+
+.name-search{position:relative}.name-search input{padding-right:52px!important}
+.name-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:50%;background:#eaf3fb;color:#08294a;font-size:22px;font-weight:900;cursor:pointer;display:none;z-index:31;padding:0}
+.name-clear.show{display:grid;place-items:center}
+.name-list{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:2px solid #123a5c;border-radius:16px;box-shadow:0 18px 40px rgba(8,41,74,.25);max-height:360px;overflow:auto;z-index:60;display:none}
+.name-head{padding:10px 14px 6px;font-size:12px;font-weight:900;letter-spacing:1px;color:#075985;text-transform:uppercase}
+.name-opt{display:block;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid #e2e8f0;padding:13px 14px;cursor:pointer;font:inherit;color:#102a43}
+.name-opt:first-of-type{border-top:0}.name-opt:hover,.name-opt.active{background:#eaf3fb;outline:2px solid #0b6e7a;outline-offset:-2px}
+.name-opt b{font-size:17px}.name-opt mark{background:#fde68a;color:#08294a;border-radius:3px;padding:0 1px}
+.name-meta{display:block;margin-top:3px;font-size:13px;color:#243b53;line-height:1.4}
+.status-pill{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;background:#e7f8ec;color:#065f46;border:1px solid #48a064;vertical-align:2px}
 </style></head><body>
 <header><div class="logo">Buddy<span>Ride</span></div><div class="kicker">FREE AIRPORT RIDES · SETTLEMENT GUIDANCE</div></header>
 <main>
@@ -106,9 +117,9 @@ pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;bor
 
 <section class="card"><h2>Your details</h2>
 <div class="grid"><div><label for="name">Your name, search and select</label>
-<div class="name-search"><input id="name" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="nameList" aria-autocomplete="list" placeholder="Start typing your name, example Horlali">
+<div class="name-search"><input id="name" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="nameList" aria-autocomplete="list" placeholder="Type 2 or 3 letters, example Hor" aria-haspopup="listbox"><button type="button" class="name-clear" id="nameClear" aria-label="Clear name">×</button>
 <div class="name-list" id="nameList" role="listbox"></div></div>
-<p class="name-note" id="nameNote">Search the volunteer list and tap your name. Your city and portfolios will fill in if we have them. <b>Not in the list?</b> Type your full name and continue, the team will match you.</p></div>
+<p class="name-note" id="nameNote">Type 2 or 3 letters and tap your name from the suggestions. Your city and portfolios will fill in if we have them. <b>Not in the list?</b> Type your full name and continue, the team will match you.</p></div>
 <div><label for="timezone">Timezone</label><select id="timezone">
 <option>America/Toronto</option><option>America/Winnipeg</option><option>America/Edmonton</option><option>America/Vancouver</option><option>America/Halifax</option><option>UTC</option>
 </select></div></div>
@@ -384,47 +395,81 @@ document.getElementById('timezone').addEventListener('change',review);
 actBox.addEventListener('change',review);
 
 // Searchable volunteer name list, synced from workbook to volunteers.json
-let VOLUNTEERS=[],matchedVolunteer=null,activeOpt=-1;
-const nameInput=document.getElementById('name'),nameList=document.getElementById('nameList'),nameNote=document.getElementById('nameNote');
-function fold(x){return String(x||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
-function nameMatches(q){q=fold(q).trim();if(!q)return VOLUNTEERS.slice(0,12);
- return VOLUNTEERS.filter(v=>fold(v.name).includes(q)||fold(v.city).includes(q))
-  .sort((a,b)=>(fold(a.name).startsWith(q)?0:1)-(fold(b.name).startsWith(q)?0:1)).slice(0,12)}
+let VOLUNTEERS=null,matchedVolunteer=null,activeOpt=-1,currentMatches=[];
+const nameInput=document.getElementById('name'),nameList=document.getElementById('nameList'),nameNote=document.getElementById('nameNote'),nameClear=document.getElementById('nameClear');
+function fold(x){return String(x||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function escHtml(x){return String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function editDist(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let prev=Array.from({length:n+1},(_,i)=>i);
+ for(let i=1;i<=m;i++){let cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}return prev[n]}
+function isSubseq(q,s){let i=0;for(const c of s)if(c===q[i])i++;return i===q.length}
+function tokenScore(q,words,full){
+ if(full===q)return 0; if(full.startsWith(q))return 1;
+ if(words.some(w=>w.startsWith(q)))return 2;
+ if(full.includes(q))return 3;
+ if(words.some(w=>w.includes(q)))return 4;
+ const lim=q.length>=6?2:q.length>=3?1:0;
+ if(lim&&words.some(w=>editDist(q,w)<=lim||editDist(q,w.slice(0,q.length))<=lim))return 5;
+ if(q.length>=2&&isSubseq(q,full.replace(/ /g,'')))return 6;
+ return 99}
+function nameMatches(qRaw){
+ const list=VOLUNTEERS||[],q=fold(qRaw);
+ if(!q)return list.slice(0,8);
+ const toks=q.split(' ').filter(Boolean);
+ return list.map(v=>{const full=fold(v.name),words=full.split(' ');
+   const scores=toks.map(tok=>tokenScore(tok,words,full));
+   const cityScore=toks.every(tok=>fold(v.city).includes(tok))?7:99;
+   const score=scores.some(s=>s===99)?cityScore:Math.max(...scores)+scores.reduce((a,b)=>a+b,0)/100;
+   return{v,score}}).filter(x=>x.score<99)
+  .sort((a,b)=>a.score-b.score||a.v.name.localeCompare(b.v.name)).slice(0,8).map(x=>x.v)}
+function highlight(name,qRaw){
+ const toks=fold(qRaw).split(' ').filter(Boolean); if(!toks.length)return escHtml(name);
+ return name.split(/(\s+|-)/).map(part=>{
+   if(!part.trim()||part==='-')return escHtml(part);
+   const f=fold(part);
+   for(const tok of toks){const i=f.indexOf(tok);
+     if(i>=0&&f.length===part.length)return escHtml(part.slice(0,i))+'<mark>'+escHtml(part.slice(i,i+tok.length))+'</mark>'+escHtml(part.slice(i+tok.length));
+     if(i===0)return '<mark>'+escHtml(part.slice(0,tok.length))+'</mark>'+escHtml(part.slice(tok.length));}
+   return escHtml(part)}).join('')}
+function syncClear(){nameClear.classList.toggle('show',!!nameInput.value)}
 function renderNameList(){
- const items=nameMatches(nameInput.value);activeOpt=-1;
- if(!VOLUNTEERS.length){nameList.style.display='none';nameInput.setAttribute('aria-expanded','false');return}
- nameList.innerHTML=items.length?items.map((v,i)=>'<button type="button" class="name-opt" role="option" data-i="'+VOLUNTEERS.indexOf(v)+'"><b>'+v.name+'</b><span class="status-pill st-'+v.status+'">'+v.status+'</span><span class="name-meta">'+[v.city,(v.portfolios||[]).map(id=>byId[id]?byId[id].name:id).join(' · ')].filter(Boolean).join(' · ')+'</span></button>').join('')
-  :'<div class="name-opt"><b>No match found.</b><span class="name-meta">Type your full name and continue. The team will match you.</span></div>';
+ syncClear();
+ if(VOLUNTEERS===null){nameList.innerHTML='<div class="name-head">Loading names…</div>';nameList.style.display='block';nameInput.setAttribute('aria-expanded','true');return}
+ currentMatches=nameMatches(nameInput.value);activeOpt=-1;
+ const head=nameInput.value.trim()?'<div class="name-head">'+(currentMatches.length?'Tap your name':'No match')+'</div>':'<div class="name-head">Start typing, or tap a name</div>';
+ nameList.innerHTML=head+(currentMatches.length?currentMatches.map((v,i)=>'<button type="button" class="name-opt" role="option" id="nameOpt'+i+'" data-i="'+i+'"><b>'+highlight(v.name,nameInput.value)+'</b><span class="status-pill st-'+escHtml(v.status)+'">'+escHtml(v.status)+'</span><span class="name-meta">'+escHtml([v.city,(v.portfolios||[]).map(id=>byId[id]?byId[id].name:id).join(' · ')].filter(Boolean).join(' · '))+'</span></button>').join('')
+  :'<div class="name-opt"><b>No match found.</b><span class="name-meta">Check the spelling, or type your full name and continue. The team will match you.</span></div>');
  nameList.style.display='block';nameInput.setAttribute('aria-expanded','true');
- nameList.querySelectorAll('.name-opt[data-i]').forEach(b=>b.onclick=()=>selectVolunteer(VOLUNTEERS[Number(b.dataset.i)]));
+ nameList.querySelectorAll('.name-opt[data-i]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();selectVolunteer(currentMatches[Number(b.dataset.i)])})});
 }
+function hideNameList(){nameList.style.display='none';nameInput.setAttribute('aria-expanded','false');activeOpt=-1}
 function selectVolunteer(v){
- if(!v)return;matchedVolunteer=v;nameInput.value=v.name;nameList.style.display='none';
- nameInput.setAttribute('aria-expanded','false');
- nameNote.innerHTML='<b>'+v.name+'</b> selected · '+v.status+(v.city?' · '+v.city:'')+'. Check your portfolios and dates below, change anything that is not right.';
+ if(!v)return;matchedVolunteer=v;nameInput.value=v.name;hideNameList();syncClear();
+ nameNote.innerHTML='<b>'+escHtml(v.name)+'</b> selected · '+escHtml(v.status)+(v.city?' · '+escHtml(v.city):'')+'. Check your portfolios and dates below, change anything that is not right.';
  if(v.city){Object.values(panelState).forEach(st=>{if(!st.city)st.city=v.city})}
  if(!selected.length&&(v.portfolios||[]).length){selected=[...new Set(v.portfolios.filter(id=>byId[id]))].slice(0,2);renderRoles()}
  renderPanels();review();
 }
+nameClear.addEventListener('pointerdown',e=>{e.preventDefault();nameInput.value='';matchedVolunteer=null;nameInput.focus();renderNameList();review()});
 nameInput.addEventListener('focus',renderNameList);
 nameInput.addEventListener('input',()=>{matchedVolunteer=null;
- nameNote.innerHTML='Search the volunteer list and tap your name. <b>Not in the list?</b> Type your full name and continue, the team will match you.';
+ nameNote.innerHTML='Type 2 or 3 letters and tap your name from the suggestions. <b>Not in the list?</b> Type your full name and continue, the team will match you.';
  renderNameList();review()});
 nameInput.addEventListener('keydown',e=>{
  const opts=[...nameList.querySelectorAll('.name-opt[data-i]')];
- if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!opts.length)return;
-  activeOpt=e.key==='ArrowDown'?Math.min(activeOpt+1,opts.length-1):Math.max(activeOpt-1,0);
-  opts.forEach((o,i)=>o.classList.toggle('active',i===activeOpt));opts[activeOpt].scrollIntoView({block:'nearest'})}
- else if(e.key==='Enter'&&activeOpt>=0&&opts[activeOpt]){e.preventDefault();opts[activeOpt].click()}
- else if(e.key==='Escape'){nameList.style.display='none'}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(nameList.style.display==='none')renderNameList();if(!opts.length)return;
+  activeOpt=e.key==='ArrowDown'?(activeOpt+1)%opts.length:(activeOpt-1+opts.length)%opts.length;
+  opts.forEach((o,i)=>o.classList.toggle('active',i===activeOpt));nameInput.setAttribute('aria-activedescendant','nameOpt'+activeOpt);opts[activeOpt].scrollIntoView({block:'nearest'})}
+ else if(e.key==='Enter'&&opts.length){e.preventDefault();selectVolunteer(currentMatches[activeOpt>=0?activeOpt:0])}
+ else if(e.key==='Escape')hideNameList();
 });
-document.addEventListener('click',e=>{if(!e.target.closest('.name-search'))nameList.style.display='none'});
+document.addEventListener('click',e=>{if(!e.target.closest('.name-search'))hideNameList()});
 fetch('volunteers.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
  VOLUNTEERS=d.volunteers||[];
  const pre=VOLUNTEERS.find(v=>fold(v.name)===fold(nameInput.value));
- if(pre)selectVolunteer(pre);
- else if(document.activeElement===nameInput)renderNameList();
-}).catch(()=>{});
+ if(pre&&nameInput.value)selectVolunteer(pre);
+ else if(document.activeElement===nameInput||nameInput.value)renderNameList();
+ syncClear();
+}).catch(()=>{VOLUNTEERS=[];if(document.activeElement===nameInput)renderNameList()});
 
 // Prefill from link, primary first, no duplicates, max two
 (p.get('roles')||p.get('portfolios')||'').split('|').filter(Boolean).forEach(name=>{
