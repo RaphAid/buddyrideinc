@@ -1,0 +1,273 @@
+{
+  "updatedAt": "2026-12-26T13:25:51.387259+00:00",
+  "source": "BuddyRide Dashboard workbook, Volunteer Dashboard 1",
+  "counts": {
+    "Approved": 14,
+    "Completed": 16,
+    "Pending": 0
+  },
+  "volunteers": [
+    {
+      "name": "Addison Konlan",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "driver"
+      ]
+    },
+    {
+      "name": "Anthony Dankwah",
+      "city": "Montréal",
+      "status": "Approved",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "communications_social"
+      ]
+    },
+    {
+      "name": "Chigozie Aniche",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "web_tech_development"
+      ]
+    },
+    {
+      "name": "Daniel Dikio",
+      "city": "",
+      "status": "Approved",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "outreach_people"
+      ]
+    },
+    {
+      "name": "Edmund O Benefo",
+      "city": "Chicago",
+      "status": "Approved",
+      "portfolios": [
+        "driver"
+      ]
+    },
+    {
+      "name": "Emmanuel Tettey",
+      "city": "Montreal",
+      "status": "Approved",
+      "portfolios": [
+        "creative_media",
+        "finance_fundraising"
+      ]
+    },
+    {
+      "name": "Eric Dorkutso Ayitah",
+      "city": "Winnipeg",
+      "status": "Approved",
+      "portfolios": [
+        "welfare_welcome_settlement"
+      ]
+    },
+    {
+      "name": "Evans Kumi",
+      "city": "Montreal",
+      "status": "Approved",
+      "portfolios": [
+        "driver",
+        "web_tech_development"
+      ]
+    },
+    {
+      "name": "Favour Martina Ndu-Kanebi",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "communications_social"
+      ]
+    },
+    {
+      "name": "Fokuo Naomi",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "communications_social",
+        "outreach_people"
+      ]
+    },
+    {
+      "name": "Francis Ala Adjetey",
+      "city": "Winnipeg",
+      "status": "Approved",
+      "portfolios": [
+        "driver"
+      ]
+    },
+    {
+      "name": "Gideon Aggrey",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "finance_fundraising"
+      ]
+    },
+    {
+      "name": "Helena Owusu Ansah",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement"
+      ]
+    },
+    {
+      "name": "Horlali Gadzo",
+      "city": "Montreal",
+      "status": "Approved",
+      "portfolios": [
+        "creative_media"
+      ]
+    },
+    {
+      "name": "Ibrahim Sabiku",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "communications_social",
+        "web_tech_development"
+      ]
+    },
+    {
+      "name": "Ivy Oduro boateng",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "communications_social"
+      ]
+    },
+    {
+      "name": "Joël Mongeon",
+      "city": "Sainte-Anne-de-Bellevue",
+      "status": "Approved",
+      "portfolios": [
+        "driver",
+        "operations_logistics"
+      ]
+    },
+    {
+      "name": "John Logosu",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "communications_social"
+      ]
+    },
+    {
+      "name": "Joseph Ansong",
+      "city": "Accra",
+      "status": "Approved",
+      "portfolios": [
+        "driver",
+        "welfare_welcome_settlement"
+      ]
+    },
+    {
+      "name": "Justina Achiaa Bonsu",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "communications_social"
+      ]
+    },
+    {
+      "name": "Kofi Oduro",
+      "city": "",
+      "status": "Approved",
+      "portfolios": [
+        "finance_fundraising",
+        "web_tech_development"
+      ]
+    },
+    {
+      "name": "Maxwell Enning",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "communications_social"
+      ]
+    },
+    {
+      "name": "Oluwafemi Dare Adaramola",
+      "city": "Sainte-Anne-de-Bellevue",
+      "status": "Approved",
+      "portfolios": [
+        "driver",
+        "operations_logistics"
+      ]
+    },
+    {
+      "name": "Oluwafemi Oke",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "operations_logistics"
+      ]
+    },
+    {
+      "name": "Raphael Aidoo",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "driver",
+        "outreach_people"
+      ]
+    },
+    {
+      "name": "Ray Johnson Konadu Adomako",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "finance_fundraising",
+        "web_tech_development"
+      ]
+    },
+    {
+      "name": "Samira Eliasu",
+      "city": "Winnipeg, Manitoba",
+      "status": "Approved",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "creative_media"
+      ]
+    },
+    {
+      "name": "Shaibu",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "driver"
+      ]
+    },
+    {
+      "name": "Thomas Ohene Gyan",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "communications_social"
+      ]
+    },
+    {
+      "name": "Yayra Tettey",
+      "city": "",
+      "status": "Approved",
+      "portfolios": [
+        "welfare_welcome_settlement"
+      ]
+    }
+  ]
+}
