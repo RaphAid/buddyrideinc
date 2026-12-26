@@ -32,6 +32,17 @@ pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;bor
 .vol.sel{border-color:#15803d;background:#f0fdf4}.vol b{color:#08294a;font-size:17px}.vol span{display:block;color:#243b53;line-height:1.55;font-size:14px;margin-top:4px}
 .chip{display:inline-block;background:#e7f8ec;color:#065f46;border:2px solid #48a064;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:900;margin:4px 4px 0 0}
 .suggest{width:auto;display:inline-block;margin:6px 6px 0 0;background:#fff;color:#000;border:2px solid #123a5c;padding:10px 14px}
+
+.name-search{position:relative}.name-search input{padding-right:52px!important}
+.name-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:50%;background:#eaf3fb;color:#08294a;font-size:22px;font-weight:900;cursor:pointer;display:none;z-index:31;padding:0}
+.name-clear.show{display:grid;place-items:center}
+.name-list{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:2px solid #123a5c;border-radius:16px;box-shadow:0 18px 40px rgba(8,41,74,.25);max-height:360px;overflow:auto;z-index:60;display:none}
+.name-head{padding:10px 14px 6px;font-size:12px;font-weight:900;letter-spacing:1px;color:#075985;text-transform:uppercase}
+.name-opt{display:block;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid #e2e8f0;padding:13px 14px;cursor:pointer;font:inherit;color:#102a43}
+.name-opt:first-of-type{border-top:0}.name-opt:hover,.name-opt.active{background:#eaf3fb;outline:2px solid #0b6e7a;outline-offset:-2px}
+.name-opt b{font-size:17px}.name-opt mark{background:#fde68a;color:#08294a;border-radius:3px;padding:0 1px}
+.name-meta{display:block;margin-top:3px;font-size:13px;color:#243b53;line-height:1.4}
+.status-pill{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;background:#e7f8ec;color:#065f46;border:1px solid #48a064;vertical-align:2px}
 </style></head><body>
 <header><div class="logo">Buddy<span>Ride</span></div><div class="kicker">FREE AIRPORT RIDES · SETTLEMENT GUIDANCE</div></header>
 <main>
@@ -47,10 +58,9 @@ pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;bor
 <div id="parties"></div></section>
 
 <section class="card"><h2>Who is making this booking?</h2>
-<p class="muted">Start typing the student name and choose it. If the name is not there, type the full name.</p>
+<p class="muted">Type 2 or 3 letters and tap the student name from the suggestions. If the name is not there, type the full name.</p>
 <label for="bookingPerson">Name of the person making the booking (required)</label>
-<input id="bookingPerson" list="riderList" autocomplete="off" placeholder="Search student name">
-<datalist id="riderList"></datalist>
+<div class="name-search"><input id="bookingPerson" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="riderList" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Type 2 or 3 letters, example Sam"><button type="button" class="name-clear" id="riderClear" aria-label="Clear name">×</button><div class="name-list" id="riderList" role="listbox"></div></div>
 <p class="small" id="riderHint">Choosing a name fills the city, driver and welfare volunteer when we know them.</p></section>
 
 <section class="card"><h2>1. Choose your settlement activities</h2>
@@ -183,11 +193,55 @@ async function loadIndexes(){
  if(Array.isArray(data.riders))ridersIndex=data.riders.concat(ridersIndex);
  if(Array.isArray(data.availability))availIndex=data.availability.concat(availIndex);
  if(Array.isArray(data.availableVolunteers))availIndex=data.availableVolunteers.concat(availIndex);
- $('riderList').innerHTML=ridersIndex.map(r=>'<option value="'+esc(r.name)+'">'+esc(r.city||'')+'</option>').join('');
+ syncRiderClear(); if(document.activeElement===$('bookingPerson')||$('bookingPerson').value)renderRiderList();
  if(student&&!$('bookingPerson').value)$('bookingPerson').value=student;
  if(city)$('bookingCity').value=[...$('bookingCity').options].some(o=>o.value===city)?city:'Other';
  applyRider();render();
 }
+
+let riderMatches=[],riderActive=-1;
+function editDist2(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let prev=Array.from({length:n+1},(_,i)=>i);
+ for(let i=1;i<=m;i++){let cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}return prev[n]}
+function isSubseq2(q,s){let i=0;for(const c of s)if(c===q[i])i++;return i===q.length}
+function riderTokenScore(q,words,full){
+ if(full===q)return 0; if(full.startsWith(q))return 1;
+ if(words.some(w=>w.startsWith(q)))return 2;
+ if(full.includes(q))return 3;
+ if(words.some(w=>w.includes(q)))return 4;
+ const lim=q.length>=6?2:q.length>=3?1:0;
+ if(lim&&words.some(w=>editDist2(q,w)<=lim||editDist2(q,w.slice(0,q.length))<=lim))return 5;
+ if(q.length>=2&&isSubseq2(q,full.replace(/ /g,'')))return 6;
+ return 99}
+function riderNameMatches(qRaw){
+ const q=normName(qRaw); if(!q)return ridersIndex.slice(0,8);
+ const toks=q.split(' ').filter(Boolean);
+ return ridersIndex.map(r=>{const full=normName(r.name),words=full.split(' ');
+   const scores=toks.map(tok=>riderTokenScore(tok,words,full));
+   const cityScore=toks.every(tok=>normName(r.city).includes(tok))?7:99;
+   const score=scores.some(s=>s===99)?cityScore:Math.max(...scores)+scores.reduce((a,b)=>a+b,0)/100;
+   return{r,score}}).filter(x=>x.score<99)
+  .sort((a,b)=>a.score-b.score||a.r.name.localeCompare(b.r.name)).slice(0,8).map(x=>x.r)}
+function highlightRider(name,qRaw){
+ const toks=normName(qRaw).split(' ').filter(Boolean); if(!toks.length)return esc(name);
+ return name.split(/(\s+|-)/).map(part=>{
+   if(!part.trim()||part==='-')return esc(part);
+   const f=normName(part);
+   for(const tok of toks){const i=f.indexOf(tok);
+     if(i>=0&&f.length===part.length)return esc(part.slice(0,i))+'<mark>'+esc(part.slice(i,i+tok.length))+'</mark>'+esc(part.slice(i+tok.length));
+     if(i===0)return '<mark>'+esc(part.slice(0,tok.length))+'</mark>'+esc(part.slice(tok.length));}
+   return esc(part)}).join('')}
+function syncRiderClear(){const b=$('riderClear');if(b)b.classList.toggle('show',!!$('bookingPerson').value)}
+function hideRiderList(){const l=$('riderList');if(l)l.style.display='none';$('bookingPerson').setAttribute('aria-expanded','false');riderActive=-1}
+function renderRiderList(){
+ syncRiderClear(); const input=$('bookingPerson'),list=$('riderList');
+ riderMatches=riderNameMatches(input.value); riderActive=-1;
+ const head=input.value.trim()?'<div class="name-head">'+(riderMatches.length?'Tap the student name':'No match')+'</div>':'<div class="name-head">Start typing, or tap a name</div>';
+ list.innerHTML=head+(riderMatches.length?riderMatches.map((r,i)=>'<button type="button" class="name-opt" role="option" id="riderOpt'+i+'" data-i="'+i+'"><b>'+highlightRider(r.name,input.value)+'</b>'+(r.status?'<span class="status-pill">'+esc(r.status)+'</span>':'')+'<span class="name-meta">'+esc([r.city,r.driver?'Driver '+r.driver:'',r.welfare?'Welfare '+r.welfare:''].filter(Boolean).join(' · '))+'</span></button>').join('')
+  :'<div class="name-opt"><b>No match found.</b><span class="name-meta">Check the spelling, or type the full name and continue. The team will match it.</span></div>');
+ list.style.display='block';input.setAttribute('aria-expanded','true');
+ list.querySelectorAll('.name-opt[data-i]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();selectRider(riderMatches[Number(b.dataset.i)])}));
+}
+function selectRider(r){if(!r)return;$('bookingPerson').value=r.name;hideRiderList();syncRiderClear();applyRider();review()}
 function applyRider(){
  const r=ridersIndex.find(x=>normName(x.name)===normName($('bookingPerson').value));
  if(r){if(r.city&&[...$('bookingCity').options].some(o=>o.value===r.city))$('bookingCity').value=r.city;
@@ -311,5 +365,18 @@ $('copyBtn').onclick=async()=>{const d=payload('book'),err=validate('book',d);if
 ['date','time','timezone','place','note','bookingPerson','bookingCity','locationMode'].forEach(id=>$(id).addEventListener('input',()=>{applyRider();review()}));
 $('teamAssignBtn').onclick=()=>{teamAssign=true;selectedVolunteer=null;render()};
 $('teamAssignDriverBtn').onclick=()=>{teamAssignDriver=true;selectedDriver=null;render()};
+
+$('bookingPerson').addEventListener('focus',renderRiderList);
+$('bookingPerson').addEventListener('input',renderRiderList);
+$('bookingPerson').addEventListener('keydown',e=>{
+ const opts=[...$('riderList').querySelectorAll('.name-opt[data-i]')];
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if($('riderList').style.display==='none')renderRiderList();if(!opts.length)return;
+  riderActive=e.key==='ArrowDown'?(riderActive+1)%opts.length:(riderActive-1+opts.length)%opts.length;
+  opts.forEach((o,i)=>o.classList.toggle('active',i===riderActive));$('bookingPerson').setAttribute('aria-activedescendant','riderOpt'+riderActive);opts[riderActive].scrollIntoView({block:'nearest'})}
+ else if(e.key==='Enter'&&opts.length&&$('riderList').style.display!=='none'){e.preventDefault();selectRider(riderMatches[riderActive>=0?riderActive:0])}
+ else if(e.key==='Escape')hideRiderList();
+});
+$('riderClear').addEventListener('pointerdown',e=>{e.preventDefault();$('bookingPerson').value='';$('bookingPerson').focus();applyRider();renderRiderList();review()});
+document.addEventListener('click',e=>{if(!e.target.closest('.name-search'))hideRiderList()});
 review();loadIndexes();
 </script></body></html>
