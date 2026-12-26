@@ -73,6 +73,13 @@ pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;bor
 .sel-row{display:grid;grid-template-columns:1.2fr .8fr .8fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #e3eef5}
 .sel-row input{padding:9px}.sel-row button{width:auto;padding:9px 12px}
 @media(max-width:640px){.sel-row{grid-template-columns:1fr 1fr}.day{padding:10px 0}}
+.name-search{position:relative}.name-list{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:2px solid #123a5c;border-radius:16px;box-shadow:0 18px 40px rgba(8,41,74,.22);max-height:340px;overflow:auto;z-index:30;display:none}
+.name-opt{display:block;width:100%;text-align:left;background:#fff;color:#102a43;border:0;border-bottom:1px solid #e3eef5;border-radius:0;padding:13px 15px;cursor:pointer}
+.name-opt:last-child{border-bottom:0}.name-opt:hover,.name-opt.active{background:#eaf3fb}
+.name-opt b{color:#08294a;font-size:16px}.name-meta{display:block;font-size:13px;color:#243b53;margin-top:3px;line-height:1.45}
+.status-pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900;margin-left:7px;vertical-align:2px}
+.st-Approved{background:#e7f8ec;color:#065f46;border:1px solid #48a064}.st-Completed{background:#eaf3fb;color:#08294a;border:1px solid #7d9db5}.st-Pending{background:#fff7e6;color:#7c2d12;border:1px solid #d97706}
+.name-note{font-size:13px;color:#243b53;line-height:1.55;margin-top:8px}.name-note b{color:#08294a}
 @media(max-width:640px){.grid,.grid3{grid-template-columns:1fr}.roles{grid-template-columns:1fr}.role{min-height:0;padding:22px}.card{padding:17px}.steps{grid-template-columns:1fr 1fr 1fr;gap:6px}.step{padding:9px 4px;font-size:12px}.sticky-inner{grid-template-columns:1fr}.sticky .primary-btn{width:100%}}
 </style></head><body>
 <header><div class="logo">Buddy<span>Ride</span></div><div class="kicker">FREE AIRPORT RIDES · SETTLEMENT GUIDANCE</div></header>
@@ -98,7 +105,10 @@ pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;bor
 </section>
 
 <section class="card"><h2>Your details</h2>
-<div class="grid"><div><label for="name">Name</label><input id="name" autocomplete="name"></div>
+<div class="grid"><div><label for="name">Your name, search and select</label>
+<div class="name-search"><input id="name" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="nameList" aria-autocomplete="list" placeholder="Start typing your name, example Horlali">
+<div class="name-list" id="nameList" role="listbox"></div></div>
+<p class="name-note" id="nameNote">Search the volunteer list and tap your name. Your city and portfolios will fill in if we have them. <b>Not in the list?</b> Type your full name and continue, the team will match you.</p></div>
 <div><label for="timezone">Timezone</label><select id="timezone">
 <option>America/Toronto</option><option>America/Winnipeg</option><option>America/Edmonton</option><option>America/Vancouver</option><option>America/Halifax</option><option>UTC</option>
 </select></div></div>
@@ -330,7 +340,7 @@ function collect(){
  });
  const activities=[...actBox.querySelectorAll('input:checked')].map(x=>x.value);
  return {type:'buddyride_availability_submission',version:5,portfolioModel:'8_portfolios_dec26_v2',token,project,start,end,wholeTimeline:true,updateAnytime:true,
-  name:document.getElementById('name').value.trim(),
+  name:document.getElementById('name').value.trim(),nameMatched:!!matchedVolunteer,matchedVolunteer:matchedVolunteer||null,
   timezone:document.getElementById('timezone').value,
   primaryRole:selected[0]||'',secondaryRole:selected[1]||'',primaryPortfolio:selected[0]||'',secondaryPortfolio:selected[1]||'',portfolios:selected.slice(),
   roles:selected.slice(),roleProfiles,activities,
@@ -372,6 +382,50 @@ function review(){
 document.getElementById('name').addEventListener('input',review);
 document.getElementById('timezone').addEventListener('change',review);
 actBox.addEventListener('change',review);
+
+// Searchable volunteer name list, synced from workbook to volunteers.json
+let VOLUNTEERS=[],matchedVolunteer=null,activeOpt=-1;
+const nameInput=document.getElementById('name'),nameList=document.getElementById('nameList'),nameNote=document.getElementById('nameNote');
+function fold(x){return String(x||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function nameMatches(q){q=fold(q).trim();if(!q)return VOLUNTEERS.slice(0,12);
+ return VOLUNTEERS.filter(v=>fold(v.name).includes(q)||fold(v.city).includes(q))
+  .sort((a,b)=>(fold(a.name).startsWith(q)?0:1)-(fold(b.name).startsWith(q)?0:1)).slice(0,12)}
+function renderNameList(){
+ const items=nameMatches(nameInput.value);activeOpt=-1;
+ if(!VOLUNTEERS.length){nameList.style.display='none';nameInput.setAttribute('aria-expanded','false');return}
+ nameList.innerHTML=items.length?items.map((v,i)=>'<button type="button" class="name-opt" role="option" data-i="'+VOLUNTEERS.indexOf(v)+'"><b>'+v.name+'</b><span class="status-pill st-'+v.status+'">'+v.status+'</span><span class="name-meta">'+[v.city,(v.portfolios||[]).map(id=>byId[id]?byId[id].name:id).join(' · ')].filter(Boolean).join(' · ')+'</span></button>').join('')
+  :'<div class="name-opt"><b>No match found.</b><span class="name-meta">Type your full name and continue. The team will match you.</span></div>';
+ nameList.style.display='block';nameInput.setAttribute('aria-expanded','true');
+ nameList.querySelectorAll('.name-opt[data-i]').forEach(b=>b.onclick=()=>selectVolunteer(VOLUNTEERS[Number(b.dataset.i)]));
+}
+function selectVolunteer(v){
+ if(!v)return;matchedVolunteer=v;nameInput.value=v.name;nameList.style.display='none';
+ nameInput.setAttribute('aria-expanded','false');
+ nameNote.innerHTML='<b>'+v.name+'</b> selected · '+v.status+(v.city?' · '+v.city:'')+'. Check your portfolios and dates below, change anything that is not right.';
+ if(v.city){Object.values(panelState).forEach(st=>{if(!st.city)st.city=v.city})}
+ if(!selected.length&&(v.portfolios||[]).length){selected=[...new Set(v.portfolios.filter(id=>byId[id]))].slice(0,2);renderRoles()}
+ renderPanels();review();
+}
+nameInput.addEventListener('focus',renderNameList);
+nameInput.addEventListener('input',()=>{matchedVolunteer=null;
+ nameNote.innerHTML='Search the volunteer list and tap your name. <b>Not in the list?</b> Type your full name and continue, the team will match you.';
+ renderNameList();review()});
+nameInput.addEventListener('keydown',e=>{
+ const opts=[...nameList.querySelectorAll('.name-opt[data-i]')];
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!opts.length)return;
+  activeOpt=e.key==='ArrowDown'?Math.min(activeOpt+1,opts.length-1):Math.max(activeOpt-1,0);
+  opts.forEach((o,i)=>o.classList.toggle('active',i===activeOpt));opts[activeOpt].scrollIntoView({block:'nearest'})}
+ else if(e.key==='Enter'&&activeOpt>=0&&opts[activeOpt]){e.preventDefault();opts[activeOpt].click()}
+ else if(e.key==='Escape'){nameList.style.display='none'}
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.name-search'))nameList.style.display='none'});
+fetch('volunteers.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ VOLUNTEERS=d.volunteers||[];
+ const pre=VOLUNTEERS.find(v=>fold(v.name)===fold(nameInput.value));
+ if(pre)selectVolunteer(pre);
+ else if(document.activeElement===nameInput)renderNameList();
+}).catch(()=>{});
+
 // Prefill from link, primary first, no duplicates, max two
 (p.get('roles')||p.get('portfolios')||'').split('|').filter(Boolean).forEach(name=>{
  const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');const exact=ROLES.find(r=>norm(r.name)===norm(name));
