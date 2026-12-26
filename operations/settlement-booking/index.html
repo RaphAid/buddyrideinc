@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BuddyRide settlement booking</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif;color:#102a43;background:#eef4f8}
+header{background:#08294a;color:#fff;padding:22px 18px}.logo{font-size:30px;font-weight:900;color:#fff}.logo span{color:#b7e26b}
+.kicker{font-size:11px;letter-spacing:2px;font-weight:900;margin-top:6px;color:#fff}
+main{width:min(920px,100%);margin:0 auto;padding:18px 14px 60px}
+.hero,.card{background:#fff;border:1px solid #cbdceb;border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 10px 30px rgba(8,41,74,.08)}
+h1{color:#08294a;background:#fff;font-size:clamp(28px,6vw,42px);line-height:1.1;margin:10px 0 8px}
+h2{color:#08294a;margin:0 0 8px;font-size:22px}.muted{color:#243b53;line-height:1.6}.small{font-size:13px;color:#243b53;line-height:1.55}
+.badge{display:inline-block;background:#e7f8ec;color:#065f46;border:2px solid #48a064;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;letter-spacing:1px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:620px){.acts{grid-template-columns:1fr}}
+.act{text-align:left;background:#fff;border:3px solid #cbdceb;border-radius:18px;padding:16px;cursor:pointer;font:inherit;color:#102a43;width:100%}
+.act.sel{border-color:#15803d;background:#f0fdf4}.act b{display:block;font-size:17px;color:#08294a;margin-bottom:5px}
+.act span{color:#243b53;line-height:1.5;font-size:14px}.act .pick{display:block;margin-top:10px;font-weight:900;color:#065f46}
+label{display:block;font-weight:900;color:#08294a;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:13px 14px;border:2px solid #7d9db5;border-radius:12px;font:inherit;color:#102a43;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:620px){.grid{grid-template-columns:1fr}}
+button{display:block;width:100%;text-align:center;border-radius:999px;padding:15px 18px;font:inherit;font-weight:900;cursor:pointer;margin-top:12px}
+.primary{background:#08294a;color:#fff;border:2px solid #08294a}.secondary{background:#fff;color:#000;border:2px solid #123a5c}
+.danger{background:#fff;color:#881337;border:2px solid #be123c}
+.party{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #d7e8f2}
+.party b{color:#08294a}.status{font-weight:900;white-space:nowrap}.ok{color:#065f46}.wait{color:#7c2d12}.no{color:#881337}
+.notice{background:#fff7e6;border:2px solid #d97706;color:#7c2d12;border-radius:16px;padding:14px 16px;font-weight:700;line-height:1.55}
+.success{background:#e7f8ec;border:2px solid #15803d;color:#14532d;border-radius:14px;padding:14px;font-weight:900;display:none;line-height:1.55}
+.error{background:#fff1f2;border:2px solid #be123c;color:#881337;border-radius:14px;padding:14px;font-weight:900;display:none;line-height:1.55}
+pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;border-radius:14px;padding:16px;line-height:1.55}
+.slotrow{display:flex;gap:8px;flex-wrap:wrap}.slot{width:auto;margin:0;background:#fff;color:#000;border:2px solid #123a5c;padding:11px 15px}
+.slot.sel{background:#08294a;color:#fff;border-color:#08294a}
+</style></head><body>
+<header><div class="logo">Buddy<span>Ride</span></div><div class="kicker">FREE AIRPORT RIDES · SETTLEMENT GUIDANCE</div></header>
+<main>
+<section class="hero"><span class="badge" id="badge">SETTLEMENT BOOKING</span>
+<h1 id="title">Book your settlement visit</h1>
+<p class="muted" id="intro">Choose the help you need and a time that works for you. Everyone involved confirms the same plan before it is booked.</p>
+<div class="notice" id="partyNotice">The student is the main person on this booking. The driver and welfare volunteer are copied. A settlement volunteer is included when one is assigned. The driver mainly suggests times. Nothing is final until every person confirms the same version.</div>
+</section>
+<div class="error" id="error" role="alert"></div><div class="success" id="success"></div>
+
+<section class="card"><h2>Who has confirmed?</h2>
+<p class="muted">This shows the latest status sent with your private link.</p>
+<div id="parties"></div></section>
+
+<section class="card"><h2>1. Choose your settlement activities</h2>
+<p class="muted">Tap to add or remove activities. You can choose more than one for the same visit.</p>
+<div class="acts" id="acts"></div></section>
+
+<section class="card"><h2>2. Choose a time</h2>
+<p class="muted" id="slotHelp">Pick one of the suggested times, or suggest a new time below.</p>
+<div class="slotrow" id="slots"></div>
+<div class="grid"><div><label for="date">Or suggest a date</label><input type="date" id="date"></div>
+<div><label for="time">Suggest a start time</label><input type="time" id="time"></div></div>
+<label for="timezone">Timezone</label><select id="timezone">
+<option>America/Toronto</option><option>America/Winnipeg</option><option>America/Edmonton</option><option>America/Vancouver</option><option>America/Halifax</option><option>UTC</option></select>
+<label for="place">Meeting place</label><input id="place" placeholder="Example: Downtown, near your home, or online">
+<label for="note">Note for the team (optional)</label><textarea id="note" rows="3" placeholder="Example: I finish class at 11. Downtown works best."></textarea>
+</section>
+
+<section class="card"><h2>3. Review and send your answer</h2>
+<div id="review"></div>
+<button class="primary" id="bookBtn" type="button">Book these activities and this time</button>
+<button class="secondary" id="confirmBtn" type="button">Confirm this plan</button>
+<button class="secondary" id="proposeBtn" type="button">Suggest this new time</button>
+<button class="danger" id="declineBtn" type="button">Decline this plan</button>
+<button class="secondary" id="copyBtn" type="button">Copy my answer instead</button>
+<p class="small">Sending opens your email app with a structured message to BuddyRide. Press send in your email app to submit. The BuddyRide dashboard reads that message and updates this booking. Keep your private link safe. Do not share it.</p>
+</section>
+</main>
+<script>
+const p=new URLSearchParams(location.hash.slice(1));
+let data={};
+const raw=p.get('data')||p.get('saved')||'';
+if(raw){try{data=JSON.parse(decodeURIComponent(escape(atob(raw.replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){}}
+const token=p.get('t')||p.get('token')||data.token||'';
+const partyRole=(p.get('role')||p.get('party')||data.partyRole||data.role||'student').toLowerCase();
+const student=p.get('student')||p.get('name')||data.student||data.studentName||'';
+const city=p.get('city')||data.city||'';
+const version=p.get('version')||data.version||data.appointmentVersion||'';
+const test=(p.get('test')==='1'||data.test===true);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(student)$('title').textContent=student+', book your settlement visit';
+$('badge').textContent=('SETTLEMENT BOOKING'+(city?' · '+city:'')+(test?' · TEST ONLY':'')).toUpperCase();
+const roleLabel={student:'Student (main person)',driver:'Driver',welfare:'Welfare volunteer',settlement:'Settlement volunteer',settlement_volunteer:'Settlement volunteer'};
+$('partyNotice').innerHTML='You are answering as: <b>'+esc(roleLabel[partyRole]||partyRole)+'</b>. The student is the main person on this booking. The driver and welfare volunteer are copied. A settlement volunteer is included when one is assigned. The driver mainly suggests times. Nothing is final until every person confirms the same version.';
+if(partyRole==='driver'){$('bookBtn').textContent='Suggest these activities and this time';$('slotHelp').textContent='As the driver, mainly suggest a time that works. The student, welfare volunteer and any settlement volunteer still confirm the same plan.'}
+
+const ACTIVITIES=[
+{id:'housing_documents',name:'Housing and documents',mins:40,desc:'Lease basics, keys, utilities and mail.'},
+{id:'study_permit_university',name:'Study permit and university',mins:40,desc:'Campus check in, ID card and enrolment.'},
+{id:'phone_plan',name:'Phone plan',mins:30,desc:'SIM, eSIM and a Canadian number.'},
+{id:'bank_account',name:'Bank account',mins:45,desc:'Open an account and set up your debit card.'},
+{id:'sin_documents',name:'SIN and documents',mins:30,desc:'Social Insurance Number, step by step.'},
+{id:'transit_winter',name:'Transit and winter basics',mins:30,desc:'Bus pass, routes and dressing for winter.'},
+{id:'health_coverage',name:'Health coverage',mins:30,desc:'Health card and where to get care.'},
+{id:'groceries_community',name:'Groceries and community',mins:35,desc:'Affordable stores and meeting your community.'}];
+const byId=Object.fromEntries(ACTIVITIES.map(a=>[a.id,a]));
+function normAct(x){const k=String(x||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+ const aliases={bank:'bank_account',phone:'phone_plan',sin:'sin_documents',housing:'housing_documents',study:'study_permit_university',transit:'transit_winter',health:'health_coverage',groceries:'groceries_community'};
+ if(byId[k])return k;if(aliases[k])return aliases[k];
+ const found=ACTIVITIES.find(a=>a.name.toLowerCase().replace(/[^a-z0-9]+/g,'_')===k);return found?found.id:''}
+let selected=new Set();
+(data.activities||data.selectedActivities||[]).forEach(x=>{const id=normAct(x&&x.id?x.id:x);if(id)selected.add(id)});
+(p.get('activities')||'').split('|').filter(Boolean).forEach(x=>{const id=normAct(x);if(id)selected.add(id)});
+
+let slots=[];
+if(Array.isArray(data.slots))slots=data.slots.map(s=>typeof s==='string'?s:(s.label||((s.date||'')+' '+(s.time||s.start||'')).trim())).filter(Boolean);
+(p.get('slots')||'').split('|').filter(Boolean).forEach(s=>slots.push(s));
+let chosenSlot=p.get('slot')||data.slot||data.suggestedSlot||slots[0]||'';
+if(chosenSlot&&!slots.includes(chosenSlot))slots.unshift(chosenSlot);
+$('place').value=p.get('place')||data.place||data.meetingPlace||'';
+$('timezone').value=p.get('timezone')||data.timezone||'America/Toronto';
+if(data.date)$('date').value=data.date;if(p.get('date'))$('date').value=p.get('date');
+if(data.time)$('time').value=data.time;if(p.get('time'))$('time').value=p.get('time');
+
+function partiesList(){
+ if(Array.isArray(data.parties)&&data.parties.length)return data.parties;
+ const out=[{role:'student',name:student||'Student',status:p.get('status_student')||'pending'},
+  {role:'driver',name:p.get('driver')||data.driver||'Driver',status:p.get('status_driver')||'pending'},
+  {role:'welfare',name:p.get('welfare')||data.welfare||'Welfare volunteer',status:p.get('status_welfare')||'pending'}];
+ const sv=p.get('settlement')||data.settlementVolunteer||data.settlement||'';
+ if(sv)out.push({role:'settlement',name:sv,status:p.get('status_settlement')||'pending'});
+ return out;
+}
+function statusText(s){s=String(s||'pending').toLowerCase();
+ if(['confirmed','confirm','accepted','yes'].includes(s))return['Confirmed','ok'];
+ if(['declined','decline','rejected','no'].includes(s))return['Declined','no'];
+ if(['proposed','suggested','counter'].includes(s))return['Suggested a new time','wait'];
+ return['Waiting to confirm','wait']}
+function renderParties(){
+ $('parties').innerHTML=partiesList().map(x=>{const st=statusText(x.status);
+  return '<div class="party"><div><b>'+esc(x.name||roleLabel[x.role]||x.role)+'</b><br><span class="small">'+esc(roleLabel[x.role]||x.role)+(x.role==='student'?' · main person, To':' · copied, cc')+'</span></div><span class="status '+st[1]+'">'+st[0]+'</span></div>'}).join('');
+}
+function renderActs(){
+ $('acts').innerHTML=ACTIVITIES.map(a=>'<button type="button" class="act'+(selected.has(a.id)?' sel':'')+'" data-id="'+a.id+'" aria-pressed="'+selected.has(a.id)+'"><b>'+a.name+'</b><span>'+a.desc+'</span><span class="pick">'+(selected.has(a.id)?'Chosen · ':'Tap to choose · ')+a.mins+' min</span></button>').join('');
+ document.querySelectorAll('.act').forEach(el=>el.onclick=()=>{selected.has(el.dataset.id)?selected.delete(el.dataset.id):selected.add(el.dataset.id);render()});
+}
+function renderSlots(){
+ $('slots').innerHTML=slots.length?slots.map(s=>'<button type="button" class="slot'+(s===chosenSlot?' sel':'')+'" data-s="'+esc(s)+'">'+esc(s)+'</button>').join(''):'<p class="muted">No suggested times were sent with this link. Suggest a date and time below.</p>';
+ document.querySelectorAll('.slot').forEach(el=>el.onclick=()=>{chosenSlot=el.dataset.s;render()});
+}
+function payload(action){
+ const acts=[...selected];
+ const proposed=($('date').value||$('time').value)?{date:$('date').value,time:$('time').value,timezone:$('timezone').value}:null;
+ return {type:'buddyride_settlement_booking',version:1,token:token,action:action,partyRole:partyRole,
+  student:student,city:city,appointmentVersion:version,test:test,
+  activities:acts,activityNames:acts.map(id=>byId[id].name),
+  slot:chosenSlot||'',proposedTime:proposed,timezone:$('timezone').value,
+  place:$('place').value.trim(),note:$('note').value.trim(),
+  parties:partiesList(),submittedAt:new Date().toISOString()};
+}
+function review(){
+ renderActs();renderSlots();renderParties();
+ const d=payload('review');const mins=d.activities.reduce((n,id)=>n+byId[id].mins,0);
+ $('review').innerHTML='<pre>Answering as: '+(roleLabel[partyRole]||partyRole)+
+  '\nActivities: '+(d.activityNames.join(', ')||'None chosen yet')+
+  '\nTime needed: '+(mins?mins+' minutes':'Not set')+
+  '\nChosen time: '+(d.slot||'None chosen yet')+
+  (d.proposedTime?'\nSuggested new time: '+d.proposedTime.date+' '+d.proposedTime.time+' '+d.proposedTime.timezone:'')+
+  '\nPlace: '+(d.place||'To be agreed')+'</pre>';
+ return d;
+}
+function showError(m){const e=$('error');e.textContent=m;e.style.display='block';e.scrollIntoView({behavior:'smooth',block:'center'})}
+function validate(action,d){
+ if(!token)return 'This private link is missing its booking code. Please open the full link from your BuddyRide email, or reply to that email for help.';
+ if(action!=='decline'&&!d.activities.length)return 'Choose at least one settlement activity first.';
+ if(action==='book'&&!d.slot&&!d.proposedTime)return 'Choose a suggested time, or suggest a date and time.';
+ if(action==='propose'&&!d.proposedTime&&!d.slot)return 'Suggest a date and time first.';
+ if(action==='propose'&&d.proposedTime&&(!d.proposedTime.date||!d.proposedTime.time))return 'Add both a date and a start time for your suggestion.';
+ return '';
+}
+function submissionText(d){
+ return 'Hello BuddyRide team,\n\nSettlement booking answer: '+d.action+'\nAnswering as: '+(roleLabel[d.partyRole]||d.partyRole)+'\n\n'+
+ 'BUDDYRIDE_SETTLEMENT_JSON_START\n'+JSON.stringify(d,null,2)+'\nBUDDYRIDE_SETTLEMENT_JSON_END\n\nThank you.';
+}
+function send(action){
+ const d=payload(action),err=validate(action,d);
+ if(err){showError(err);return}
+ $('error').style.display='none';
+ const subject='BUDDYRIDE_SETTLEMENT_BOOKING '+action+' '+(student||partyRole)+(test?' TEST':'');
+ location.href='mailto:buddyrideinc@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(submissionText(d));
+ const s=$('success');s.textContent='Your email app should open. Press send there to submit. Everyone must confirm the same version before this visit is final.';s.style.display='block';
+}
+$('bookBtn').onclick=()=>send(partyRole==='driver'?'propose':'book');
+$('confirmBtn').onclick=()=>send('confirm');
+$('proposeBtn').onclick=()=>send('propose');
+$('declineBtn').onclick=()=>send('decline');
+$('copyBtn').onclick=async()=>{const d=payload('book'),err=validate('book',d);if(err){showError(err);return}
+ await navigator.clipboard.writeText(submissionText(d));alert('Your answer is copied. Email it to buddyrideinc@gmail.com.');};
+['date','time','timezone','place','note'].forEach(id=>$(id).addEventListener('input',review));
+review();
+</script></body></html>
