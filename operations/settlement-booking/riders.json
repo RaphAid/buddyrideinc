@@ -1,0 +1,244 @@
+{
+  "updatedAt": "2026-12-26T13:28:35.047603+00:00",
+  "source": "BuddyRide Dashboard workbook, Ride Request Dashboard",
+  "riders": [
+    {
+      "name": "Abdul Mugis Yussif",
+      "city": "Toronto",
+      "status": "Rejected",
+      "driver": "",
+      "welfare": ""
+    },
+    {
+      "name": "Abdulbaki Samah",
+      "city": "Montreal",
+      "status": "Completed",
+      "driver": "Derrick Allotey",
+      "welfare": "John Logosu"
+    },
+    {
+      "name": "Anthony Dankwah",
+      "city": "Montreal",
+      "status": "Completed",
+      "driver": "Raphael Aidoo",
+      "welfare": ""
+    },
+    {
+      "name": "Ataminyo Efe",
+      "city": "Toronto",
+      "status": "Approved",
+      "driver": "",
+      "welfare": "Emma Kwarteng"
+    },
+    {
+      "name": "Benedicta Mawunyo Adade",
+      "city": "Winnipeg",
+      "status": "Approved",
+      "driver": "Francis Ala Adjetey",
+      "welfare": ""
+    },
+    {
+      "name": "Boluwatife Adesanya",
+      "city": "Edmonton",
+      "status": "Cancelled",
+      "driver": "Raphael Aidoo",
+      "welfare": ""
+    },
+    {
+      "name": "Bongwe Buhle Ngwenyama",
+      "city": "Montreal",
+      "status": "Completed",
+      "driver": "Raphael Aidoo",
+      "welfare": "Ray Adomako"
+    },
+    {
+      "name": "Crystal Chochoe Hammond",
+      "city": "Montreal",
+      "status": "Completed",
+      "driver": "Derrick Allotey",
+      "welfare": "Justina Achiaa"
+    },
+    {
+      "name": "Daniel Quarshie",
+      "city": "Winnipeg",
+      "status": "Approved",
+      "driver": "Francis Ala Adjetey",
+      "welfare": ""
+    },
+    {
+      "name": "Daniella Frimpomaa Nyame",
+      "city": "north carolina",
+      "status": "Under Review",
+      "driver": "",
+      "welfare": ""
+    },
+    {
+      "name": "Elise Trouilloud",
+      "city": "Montreal",
+      "status": "Completed",
+      "driver": "Derrick Allotey",
+      "welfare": ""
+    },
+    {
+      "name": "Emmanuel oduro",
+      "city": "ohio",
+      "status": "Rejected",
+      "driver": "",
+      "welfare": ""
+    },
+    {
+      "name": "Emmanuel Tettey",
+      "city": "Montreal",
+      "status": "Completed",
+      "driver": "Derrick Allotey",
+      "welfare": "Jecholiah Helena"
+    },
+    {
+      "name": "Evans Kumi",
+      "city": "Montreal",
+      "status": "Completed",
+      "driver": "Derrick Allotey",
+      "welfare": "Jecholiah Helena"
+    },
+    {
+      "name": "Haastrup Adebayo Ibukun",
+      "city": "Montreal",
+      "status": "Completed",
+      "driver": "Oluwafemi Dare Adaramola",
+      "welfare": ""
+    },
+    {
+      "name": "Hao-Xuan Chen",
+      "city": "Montreal",
+      "status": "Cancelled",
+      "driver": "Derrick Allotey",
+      "welfare": ""
+    },
+    {
+      "name": "Jeff Oppong",
+      "city": "Montreal",
+      "status": "Completed",
+      "driver": "Raphael Aidoo",
+      "welfare": "Oluwafemi Oke"
+    },
+    {
+      "name": "Jemima Owusuah Asante",
+      "city": "Montreal",
+      "status": "Approved",
+      "driver": "Derrick Allotey",
+      "welfare": "Jecholiah Helena"
+    },
+    {
+      "name": "Jessica Dickson",
+      "city": "Vancouver",
+      "status": "Completed",
+      "driver": "Derrick Allotey",
+      "welfare": "Chigozie Aniche"
+    },
+    {
+      "name": "JONAS KAFUI FOLI",
+      "city": "ohio",
+      "status": "Rejected",
+      "driver": "",
+      "welfare": ""
+    },
+    {
+      "name": "María Guadalupe Marmolejo Rocha",
+      "city": "Montreal",
+      "status": "Completed",
+      "driver": "Derrick Allotey",
+      "welfare": ""
+    },
+    {
+      "name": "Mavis Asamoah",
+      "city": "illinois",
+      "status": "Rejected",
+      "driver": "",
+      "welfare": ""
+    },
+    {
+      "name": "Michael Kumaglo",
+      "city": "Montreal",
+      "status": "Completed",
+      "driver": "Derrick Allotey",
+      "welfare": "Jecholiah Helena"
+    },
+    {
+      "name": "Michael okey",
+      "city": "california",
+      "status": "Rejected",
+      "driver": "",
+      "welfare": ""
+    },
+    {
+      "name": "Newman Ogbo Soromtochukwu",
+      "city": "Montreal",
+      "status": "Completed",
+      "driver": "Derrick Allotey",
+      "welfare": ""
+    },
+    {
+      "name": "Oluwanifemi Fashakin",
+      "city": "Winnipeg",
+      "status": "Approved",
+      "driver": "Francis Ala Adjetey",
+      "welfare": "Eric Dorkutso Ayitah"
+    },
+    {
+      "name": "OSCAR AMPONSAH",
+      "city": "Winnipeg",
+      "status": "Completed",
+      "driver": "Francis Ala Adjetey",
+      "welfare": ""
+    },
+    {
+      "name": "Samira Eliasu",
+      "city": "Winnipeg",
+      "status": "Completed",
+      "driver": "Francis Ala Adjetey",
+      "welfare": "Eric Dorkutso Ayitah"
+    },
+    {
+      "name": "Sarah Dadson",
+      "city": "Montreal",
+      "status": "Completed",
+      "driver": "Derrick Allotey",
+      "welfare": ""
+    },
+    {
+      "name": "Solomon Amoabeng Nimako",
+      "city": "Montreal",
+      "status": "Approved",
+      "driver": "Raphael Aidoo",
+      "welfare": ""
+    },
+    {
+      "name": "TEST Horlalielly (Operations Test 2)",
+      "city": "Montreal",
+      "status": "TEST Completed",
+      "driver": "Raphael Aidoo (TEST driver)",
+      "welfare": "John Logosu (TEST welfare, not contacted)"
+    },
+    {
+      "name": "TEST Raphael Aidoo (Operations Test)",
+      "city": "Montreal",
+      "status": "TEST Completed",
+      "driver": "Raphael Aidoo (TEST driver)",
+      "welfare": "John Logosu (TEST welfare, not contacted)"
+    },
+    {
+      "name": "VIDA MARFO",
+      "city": "Toronto",
+      "status": "Rejected",
+      "driver": "",
+      "welfare": ""
+    },
+    {
+      "name": "YAKUBU BUNYAMINU",
+      "city": "Toronto",
+      "status": "Rejected",
+      "driver": "",
+      "welfare": ""
+    }
+  ]
+}
