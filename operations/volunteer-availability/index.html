@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Select your BuddyRide volunteer slots</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif;color:#102a43;background:#eef4f8}
+header{background:linear-gradient(90deg,#08294a,#0b6e7a);color:#fff;padding:24px 18px}
+.logo{font-size:30px;font-weight:900;color:#fff}.logo span{color:#b7e26b}
+.kicker{font-size:11px;letter-spacing:2px;font-weight:900;margin-top:6px;color:#fff}
+main{width:min(860px,100%);margin:0 auto;padding:22px 16px 44px}
+h1{color:#08294a;font-size:clamp(28px,6vw,42px);line-height:1.12;margin:8px 0}
+.card{background:#fff;border:1px solid #cbdceb;border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 10px 30px rgba(8,41,74,.08)}
+h2{color:#08294a;margin:0 0 6px}.muted{color:#243b53;line-height:1.6}
+label{display:block;font-weight:800;color:#08294a;margin:16px 0 7px}
+input,select,textarea{width:100%;padding:13px 14px;border:2px solid #7d9db5;border-radius:12px;font:inherit;color:#102a43;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+@media(max-width:640px){.grid,.grid3{grid-template-columns:1fr}.card{padding:18px}}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.check{display:flex;gap:10px;align-items:center;border:2px solid #cbdceb;border-radius:14px;padding:12px;font-weight:700;color:#102a43;margin:0}
+.check input{width:auto;transform:scale(1.25)}
+.window{border:1px solid #d7e8f2;border-radius:16px;padding:14px;margin:12px 0;background:#f8fbfd}
+button,.btn{display:block;width:100%;text-align:center;border-radius:999px;padding:15px 18px;font:inherit;font-weight:900;cursor:pointer;text-decoration:none}
+.primary{background:#08294a;color:#fff;border:2px solid #08294a}.secondary{background:#fff;color:#000;border:2px solid #123a5c;margin-top:10px}
+.small{width:auto;padding:10px 16px}.error{background:#fff1f2;border:2px solid #be123c;color:#881337;border-radius:14px;padding:14px;font-weight:800;display:none}
+.success{background:#e7f8ec;border:2px solid #15803d;color:#14532d;border-radius:14px;padding:14px;font-weight:800;display:none}
+pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;border-radius:14px;padding:16px;line-height:1.5}
+.badge{display:inline-block;background:#e7f8ec;color:#065f46;border:2px solid #48a064;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;letter-spacing:1px}
+</style></head><body>
+<header><div class="logo">Buddy<span>Ride</span></div><div class="kicker">FREE AIRPORT RIDES · SETTLEMENT GUIDANCE</div></header>
+<main>
+<span class="badge" id="projectBadge">WINTER 2027</span>
+<h1 id="title">Select your Winter 2027 slots</h1>
+<p class="muted" id="intro">Choose up to two roles. Fill each role separately, review both, then confirm both together. This helps BuddyRide assign rides, settlement appointments and weekly tasks fairly, only when you are available.</p>
+<div class="error" id="error"></div><div class="success" id="success"></div>
+
+<section class="card"><h2>Your details</h2>
+<div class="grid"><div><label for="name">Name</label><input id="name" autocomplete="name"></div>
+<div><label for="timezone">Timezone</label><select id="timezone">
+<option>America/Toronto</option><option>America/Winnipeg</option><option>America/Edmonton</option><option>America/Vancouver</option><option>America/Halifax</option><option>UTC</option>
+</select></div></div>
+<label>Settlement activities you can help with</label><div class="checks" id="activities"></div>
+</section>
+
+<div id="roles"></div>
+<button class="secondary" id="addRole" type="button">Add second role</button>
+
+<section class="card"><h2>Review and confirm both</h2>
+<p class="muted">Confirming opens your email app with a structured message to BuddyRide. Press send in your email app to submit. BuddyRide records it in the dashboard and matches assignments to your availability.</p>
+<div id="review"></div>
+<button class="primary" id="confirm" type="button">Confirm both and submit by email</button>
+<button class="secondary" id="copy" type="button">Copy submission instead</button>
+</section>
+</main>
+<script>
+const p=new URLSearchParams(location.hash.slice(1));
+const project=p.get('project')||'Winter 2027';
+const start=p.get('start')||'2026-12-10', end=p.get('end')||'2027-01-31';
+const token=p.get('t')||p.get('token')||'';
+document.title='Select your '+project+' BuddyRide slots';
+document.getElementById('projectBadge').textContent=project.toUpperCase()+' · '+start+' TO '+end;
+document.getElementById('title').textContent='Select your '+project+' slots';
+document.getElementById('name').value=p.get('name')||'';
+const ROLE_OPTIONS=[
+['driver','Driver'],['welfare','Welfare'],['settlement','Settlement guidance'],['communications','Communications'],
+['graphic_design','Graphic design'],['photo_video','Photography / Videography'],['social_media','Social media'],
+['outreach_partnerships','Outreach / Partnerships'],['finance','Finance'],['hr','Human resources'],
+['operations_logistics','Operations / Logistics'],['fundraising','Fundraising'],['tech_web','Tech / Web'],
+['translation','Translation'],['event_support','Event support'],['other','Other']];
+const ACTIVITY_OPTIONS=['Housing and documents','Study permit and university','Phone plan','Bank account','SIN and documents','Transit and winter basics','Health coverage','Groceries and community'];
+const actBox=document.getElementById('activities');
+ACTIVITY_OPTIONS.forEach(a=>{const l=document.createElement('label');l.className='check';
+l.innerHTML='<input type="checkbox" value="'+a+'"> '+a;actBox.appendChild(l)});
+let roleCount=0;
+function windowHtml(){return `<div class="window"><div class="grid3">
+<div><label>Date</label><input type="date" class="w-date" min="${start}" max="${end}"></div>
+<div><label>Start</label><input type="time" class="w-start" value="10:00"></div>
+<div><label>End</label><input type="time" class="w-end" value="12:00"></div></div>
+<button type="button" class="secondary small remove-window">Remove this slot</button></div>`}
+function addRole(prefill){
+ if(roleCount>=2)return; roleCount++;
+ const n=roleCount, sec=document.createElement('section');sec.className='card role-card';
+ sec.innerHTML=`<h2>${n===1?'Primary role':'Secondary role'}</h2>
+ <label>Role</label><select class="role">${ROLE_OPTIONS.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('')}</select>
+ <div class="grid"><div><label>City</label><input class="city" placeholder="Montreal"></div>
+ <div><label>Max tasks per week</label><input class="max" type="number" min="1" max="14" value="2"></div></div>
+ <label class="check" style="margin-top:14px"><input type="checkbox" class="online"> I can help online</label>
+ <label>Skills or notes for this role</label><textarea class="skills" rows="3" placeholder="Example: Canva, driving, French, campus tours"></textarea>
+ <h3 style="color:#08294a">Available slots for this role</h3><div class="windows">${windowHtml()}</div>
+ <button type="button" class="secondary add-window">Add another slot for this role</button>`;
+ document.getElementById('roles').appendChild(sec);
+ if(prefill){const found=ROLE_OPTIONS.find(r=>r[1].toLowerCase()===prefill.toLowerCase());if(found)sec.querySelector('.role').value=found[0]}
+ sec.querySelector('.city').value=p.get('city')||'';
+ sec.querySelector('.add-window').onclick=()=>{sec.querySelector('.windows').insertAdjacentHTML('beforeend',windowHtml());bindRemove(sec);review()};
+ bindRemove(sec);
+ sec.addEventListener('input',review);sec.addEventListener('change',review);
+ document.getElementById('addRole').style.display=roleCount>=2?'none':'block';
+ review();
+}
+function bindRemove(scope){scope.querySelectorAll('.remove-window').forEach(b=>b.onclick=()=>{b.closest('.window').remove();review()})}
+const preRoles=(p.get('roles')||'').split('|').filter(Boolean);
+addRole(preRoles[0]); if(preRoles[1])addRole(preRoles[1]);
+document.getElementById('addRole').onclick=()=>addRole();
+function collect(){
+ const roleProfiles=[...document.querySelectorAll('.role-card')].map(card=>({
+  role:card.querySelector('.role').value,
+  city:card.querySelector('.city').value.trim(),
+  online:card.querySelector('.online').checked,
+  skills:card.querySelector('.skills').value.trim(),
+  maxPerWeek:Number(card.querySelector('.max').value||2),
+  windows:[...card.querySelectorAll('.window')].map(w=>({
+   date:w.querySelector('.w-date').value,start:w.querySelector('.w-start').value,end:w.querySelector('.w-end').value
+  })).filter(w=>w.date&&w.start&&w.end)
+ }));
+ const activities=[...actBox.querySelectorAll('input:checked')].map(x=>x.value);
+ return {type:'buddyride_availability_submission',version:1,token,project,start,end,
+  name:document.getElementById('name').value.trim(),
+  timezone:document.getElementById('timezone').value,
+  roles:roleProfiles.map(r=>r.role),roleProfiles,activities,
+  windows:roleProfiles.flatMap(r=>r.windows),
+  maxPerWeek:Math.max(...roleProfiles.map(r=>r.maxPerWeek),1),
+  city:roleProfiles[0]?.city||'',online:roleProfiles.some(r=>r.online),
+  notes:roleProfiles.map(r=>r.skills).filter(Boolean).join(' | '),
+  submittedAt:new Date().toISOString()};
+}
+function validate(d){
+ if(!d.name)return 'Please add your name.';
+ if(!d.roleProfiles.length)return 'Please choose at least one role.';
+ for(const r of d.roleProfiles){
+  if(!r.windows.length)return 'Please add at least one dated slot for each role.';
+  for(const w of r.windows){if(w.date<start||w.date>end)return 'Slots must be inside '+project+' ('+start+' to '+end+').';
+   if(w.end<=w.start)return 'Each slot end time must be after its start time.'}
+ }
+ return '';
+}
+function review(){
+ const d=collect(), labels=Object.fromEntries(ROLE_OPTIONS);
+ document.getElementById('review').innerHTML='<pre>'+d.roleProfiles.map((r,i)=>
+  (i===0?'Primary: ':'Secondary: ')+(labels[r.role]||r.role)+' · '+(r.city||'City not set')+(r.online?' · Online':'')+
+  '\n'+(r.windows.map(w=>w.date+' '+w.start+'-'+w.end).join('\n')||'No slots yet')).join('\n\n')+'</pre>';
+ return d;
+}
+document.getElementById('name').addEventListener('input',review);
+document.getElementById('timezone').addEventListener('change',review);
+actBox.addEventListener('change',review);review();
+function submissionText(d){
+ return 'Hello BuddyRide team,\n\nI confirm my '+project+' volunteer availability below.\n\n'+
+ 'BUDDYRIDE_AVAILABILITY_JSON_START\n'+JSON.stringify(d,null,2)+'\nBUDDYRIDE_AVAILABILITY_JSON_END\n\nThank you.';
+}
+document.getElementById('confirm').onclick=()=>{
+ const d=review(),err=validate(d),box=document.getElementById('error');
+ if(err){box.textContent=err;box.style.display='block';box.scrollIntoView({behavior:'smooth'});return}
+ box.style.display='none';
+ const subject='BUDDYRIDE_AVAILABILITY_SUBMISSION '+project+' '+d.name;
+ location.href='mailto:buddyrideinc@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(submissionText(d));
+ const s=document.getElementById('success');s.textContent='Your email app should open. Press send there to submit your confirmed slots.';s.style.display='block';
+};
+document.getElementById('copy').onclick=async()=>{
+ const d=review(),err=validate(d);if(err){alert(err);return}
+ await navigator.clipboard.writeText(submissionText(d));alert('Submission copied. Email it to buddyrideinc@gmail.com.');
+};
+</script></body></html>
