@@ -1,36 +1,89 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Select your BuddyRide volunteer slots</title>
+<title>Select your BuddyRide volunteer roles and slots</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif;color:#102a43;background:#eef4f8}
-header{background:#08294a;color:#fff;padding:24px 18px}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif;color:#102a43;background:#eef4f8}
+header{background:#08294a;color:#fff;padding:22px 18px}
 .logo{font-size:30px;font-weight:900;color:#fff}.logo span{color:#b7e26b}
 .kicker{font-size:11px;letter-spacing:2px;font-weight:900;margin-top:6px;color:#fff}
-main{width:min(860px,100%);margin:0 auto;padding:22px 16px 44px}
-h1{color:#08294a;font-size:clamp(28px,6vw,42px);line-height:1.12;margin:8px 0}
-.card{background:#fff;border:1px solid #cbdceb;border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 10px 30px rgba(8,41,74,.08)}
-h2{color:#08294a;margin:0 0 6px}.muted{color:#243b53;line-height:1.6}
-label{display:block;font-weight:800;color:#08294a;margin:16px 0 7px}
+main{width:min(980px,100%);margin:0 auto;padding:20px 14px 150px}
+h1{color:#08294a;font-size:clamp(28px,6vw,42px);line-height:1.1;margin:10px 0 8px}
+h2{color:#08294a;margin:0 0 6px;font-size:22px}h3{color:#08294a;margin:18px 0 8px}
+.muted{color:#243b53;line-height:1.6}.small{font-size:13px;color:#243b53;line-height:1.55}
+.badge{display:inline-block;background:#e7f8ec;color:#065f46;border:2px solid #48a064;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;letter-spacing:1px}
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:18px 0}
+.step{background:#fff;border:2px solid #cbdceb;border-radius:16px;padding:12px;text-align:center;font-weight:900;color:#243b53}
+.step b{display:block;font-size:20px;color:#08294a}.step.active{border-color:#08294a;background:#eaf3fb;color:#08294a}
+.step.done{border-color:#15803d;background:#e7f8ec;color:#14532d}
+.card{background:#fff;border:1px solid #cbdceb;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 10px 30px rgba(8,41,74,.08)}
+.required{background:#fff7e6;border:2px solid #d97706;color:#7c2d12;border-radius:16px;padding:14px 16px;font-weight:800;line-height:1.55}
+label{display:block;font-weight:900;color:#08294a;margin:14px 0 7px}
 input,select,textarea{width:100%;padding:13px 14px;border:2px solid #7d9db5;border-radius:12px;font:inherit;color:#102a43;background:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
-@media(max-width:640px){.grid,.grid3{grid-template-columns:1fr}.card{padding:18px}}
+.search{position:relative}.search input{padding-left:44px;font-size:16px}
+.search:before{content:"⌕";position:absolute;left:16px;top:10px;font-size:24px;font-weight:900;color:#08294a}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.cat{width:auto;padding:10px 16px;border-radius:999px;border:2px solid #123a5c;background:#fff;color:#000;font-weight:900;cursor:pointer}
+.cat.on{background:#08294a;color:#fff}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.role{position:relative;text-align:left;background:#fff;border:3px solid #cbdceb;border-radius:20px;padding:18px;cursor:pointer;transition:transform .15s,border-color .15s,background .15s;width:100%;font:inherit;color:#102a43}
+.role:hover{transform:translateY(-2px);border-color:#0b6e7a}
+.role .tile{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#eaf3fb;color:#08294a;margin-bottom:12px}
+.role .tile svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.role h3{margin:0 0 6px;font-size:18px}.role p{margin:0 0 8px;color:#243b53;line-height:1.5;font-size:14px}
+.task{font-size:13px;background:#f2f7fb;border-radius:12px;padding:9px 11px;color:#102a43;line-height:1.45}
+.tag{display:inline-block;margin-top:10px;background:#e7f8ec;color:#065f46;border:1px solid #48a064;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:900}
+.pick{position:absolute;top:14px;right:14px;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:900;background:#fff;color:#000;border:2px solid #123a5c}
+.role.primary{background:#08294a;border-color:#08294a;color:#fff}
+.role.primary h3,.role.primary p{color:#fff}.role.primary .task{background:#123a5c;color:#fff}
+.role.primary .tile{background:#b7e26b;color:#08294a}.role.primary .pick{background:#b7e26b;color:#08294a;border-color:#b7e26b}
+.role.primary .tag{background:#fff;color:#065f46}
+.role.secondary{border-color:#15803d;background:#f0fdf4}
+.role.secondary .pick{background:#15803d;color:#fff;border-color:#15803d}
+.role.secondary .tile{background:#dcfce7;color:#14532d}
 .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.check{display:flex;gap:10px;align-items:center;border:2px solid #cbdceb;border-radius:14px;padding:12px;font-weight:700;color:#102a43;margin:0}
+.check{display:flex;gap:10px;align-items:center;border:2px solid #cbdceb;border-radius:14px;padding:12px;font-weight:700;color:#102a43;margin:0;background:#fff}
 .check input{width:auto;transform:scale(1.25)}
 .window{border:1px solid #d7e8f2;border-radius:16px;padding:14px;margin:12px 0;background:#f8fbfd}
 button,.btn{display:block;width:100%;text-align:center;border-radius:999px;padding:15px 18px;font:inherit;font-weight:900;cursor:pointer;text-decoration:none}
-.primary{background:#08294a;color:#fff;border:2px solid #08294a}.secondary{background:#fff;color:#000;border:2px solid #123a5c;margin-top:10px}
-.small{width:auto;padding:10px 16px}.error{background:#fff1f2;border:2px solid #be123c;color:#881337;border-radius:14px;padding:14px;font-weight:800;display:none}
-.success{background:#e7f8ec;border:2px solid #15803d;color:#14532d;border-radius:14px;padding:14px;font-weight:800;display:none}
-pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;border-radius:14px;padding:16px;line-height:1.5}
-.badge{display:inline-block;background:#e7f8ec;color:#065f46;border:2px solid #48a064;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;letter-spacing:1px}
+.primary-btn{background:#08294a;color:#fff;border:2px solid #08294a}
+.secondary-btn{background:#fff;color:#000;border:2px solid #123a5c;margin-top:10px}
+.small-btn{width:auto;padding:10px 16px}
+.role-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.role-actions button{width:auto;padding:10px 14px}
+.error{background:#fff1f2;border:2px solid #be123c;color:#881337;border-radius:14px;padding:14px;font-weight:900;display:none;line-height:1.55}
+.success{background:#e7f8ec;border:2px solid #15803d;color:#14532d;border-radius:14px;padding:14px;font-weight:900;display:none;line-height:1.55}
+pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;border-radius:14px;padding:16px;line-height:1.55}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #cbdceb;box-shadow:0 -10px 30px rgba(8,41,74,.14);padding:12px 14px;z-index:20}
+.sticky-inner{width:min(980px,100%);margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.sticky b{color:#08294a}.sticky .primary-btn{width:auto;padding:14px 22px}
+.locked{opacity:.55}
+@media(max-width:640px){.grid,.grid3{grid-template-columns:1fr}.roles{grid-template-columns:1fr}.card{padding:17px}.steps{grid-template-columns:1fr 1fr 1fr;gap:6px}.step{padding:9px 4px;font-size:12px}.sticky-inner{grid-template-columns:1fr}.sticky .primary-btn{width:100%}}
 </style></head><body>
 <header><div class="logo">Buddy<span>Ride</span></div><div class="kicker">FREE AIRPORT RIDES · SETTLEMENT GUIDANCE</div></header>
 <main>
 <span class="badge" id="projectBadge">WINTER 2027</span>
-<h1 id="title">Select your Winter 2027 slots</h1>
-<p class="muted" id="intro">Choose up to two roles. Fill each role separately, review both, then confirm both together. This helps BuddyRide assign rides, settlement appointments and weekly tasks fairly, only when you are available.</p>
-<div class="error" id="error"></div><div class="success" id="success"></div>
+<h1 id="title">Choose your volunteer roles</h1>
+<p class="muted" id="intro">Pick your main role first. Then add your available slots. This helps BuddyRide assign rides, settlement appointments and weekly tasks fairly, only when you are available.</p>
+
+<div class="steps" aria-label="Progress">
+<div class="step active" id="step1"><b>1</b>Roles</div>
+<div class="step" id="step2"><b>2</b>Availability</div>
+<div class="step" id="step3"><b>3</b>Review and confirm</div>
+</div>
+<div class="error" id="error" role="alert"></div><div class="success" id="success"></div>
+
+<section class="card" id="rolesSection">
+<h2>Step 1: Choose your main role</h2>
+<div class="required"><b>Primary role is required.</b> Choose your main role first. This is the role BuddyRide will match you to most often.<br>
+<span style="font-weight:700">Second role is optional. Add a second role only if you want to help in two ways.</span></div>
+<label for="search">Search roles</label>
+<div class="search"><input id="search" type="search" placeholder="Search driver, design, welfare, finance..."></div>
+<div class="cats" id="cats"></div>
+<div class="roles" id="roleGrid"></div>
+<p class="small" id="roleHint">Tap a card to make it your primary role. Tap another card to add it as your optional second role. You cannot pick the same role twice.</p>
+</section>
 
 <section class="card"><h2>Your details</h2>
 <div class="grid"><div><label for="name">Name</label><input id="name" autocomplete="name"></div>
@@ -40,121 +93,239 @@ pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;bor
 <label>Settlement activities you can help with</label><div class="checks" id="activities"></div>
 </section>
 
-<div id="roles"></div>
-<button class="secondary" id="addRole" type="button">Add second role</button>
+<section class="card" id="availabilitySection">
+<h2>Step 2: Add availability for each role</h2>
+<p class="muted" id="availabilityHelp">Choose your primary role above first. Then add at least one available slot for it.</p>
+<div id="rolePanels"></div>
+</section>
 
-<section class="card"><h2>Review and confirm both</h2>
-<p class="muted">Confirming opens your email app with a structured message to BuddyRide. Press send in your email app to submit. BuddyRide records it in the dashboard and matches assignments to your availability.</p>
+<section class="card" id="reviewSection"><h2>Step 3: Review and confirm both</h2>
+<p class="muted">Check your primary role, optional second role and slots. Confirming opens your email app with a structured message to BuddyRide. Press send in your email app to submit.</p>
 <div id="review"></div>
-<button class="primary" id="confirm" type="button">Confirm both and submit by email</button>
-<button class="secondary" id="copy" type="button">Copy submission instead</button>
+<button class="primary-btn" id="confirm" type="button">Confirm both and submit by email</button>
+<button class="secondary-btn" id="copy" type="button">Copy submission instead</button>
 </section>
 </main>
+
+<div class="sticky"><div class="sticky-inner">
+<div id="summary"><b>Primary role required.</b><br><span class="small">Choose your main role first.</span></div>
+<button class="primary-btn" id="stickyConfirm" type="button">Review and confirm</button>
+</div></div>
+
 <script>
 const p=new URLSearchParams(location.hash.slice(1));
 const project=p.get('project')||'Winter 2027';
 const start=p.get('start')||'2026-12-10', end=p.get('end')||'2027-01-31';
 const token=p.get('t')||p.get('token')||'';
-document.title='Select your '+project+' BuddyRide slots';
+document.title='Select your '+project+' BuddyRide roles and slots';
 document.getElementById('projectBadge').textContent=project.toUpperCase()+' · '+start+' TO '+end;
-document.getElementById('title').textContent='Select your '+project+' slots';
+document.getElementById('title').textContent='Choose your '+project+' volunteer roles';
 document.getElementById('name').value=p.get('name')||'';
-const ROLE_OPTIONS=[
-['driver','Driver'],['welfare','Welfare'],['settlement','Settlement guidance'],['communications','Communications'],
-['graphic_design','Graphic design'],['photo_video','Photography / Videography'],['social_media','Social media'],
-['outreach_partnerships','Outreach / Partnerships'],['finance','Finance'],['hr','Human resources'],
-['operations_logistics','Operations / Logistics'],['fundraising','Fundraising'],['tech_web','Tech / Web'],
-['translation','Translation'],['event_support','Event support'],['other','Other']];
+
+const ICONS={
+car:'<path d="M4 16l2-6h12l2 6M5 16h14v4H5zM7 20v-2M17 20v-2"/><circle cx="7.5" cy="17.5" r="1"/><circle cx="16.5" cy="17.5" r="1"/>',
+heart:'<path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="M15 9l-2 5-4 1 2-5z"/>',
+mega:'<path d="M4 11v3l11 5V6L4 11zM15 9a4 4 0 0 1 0 7M7 14v5"/>',
+palette:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16" cy="10" r="1"/><path d="M12 21c4 0 3-4 6-4"/>',
+camera:'<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 7l1.5-3h5L16 7"/>',
+phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+hands:'<path d="M8 12l4 4 4-4M12 16V4M5 20h14"/>',
+calc:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 12h.1M12 12h.1M15 12h.1M9 16h.1M12 16h.1M15 16h.1"/>',
+people:'<circle cx="9" cy="8" r="3"/><path d="M3 20c1-4 11-4 12 0M16 5a3 3 0 0 1 0 6M18 14c2 1 3 3 3 6"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+gift:'<rect x="4" y="10" width="16" height="10"/><path d="M12 10v10M4 6h16v4H4zM12 6a3 3 0 1 1 3-3c0 2-3 3-3 3zM12 6a3 3 0 1 0-3-3c0 2 3 3 3 3z"/>',
+code:'<path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/>',
+lang:'<path d="M4 6h9M8 4v2c0 5-3 9-6 11M6 9c2 4 6 8 10 10M13 20l4-9 4 9M14.5 16h5"/>',
+cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/>'};
+const ROLES=[
+{id:'driver',name:'Driver',cat:'People',icon:'car',tag:'In person · City',desc:'Pick students up at the airport and get them home safely.',task:'Weekly task: one airport pickup in your city.'},
+{id:'welfare',name:'Welfare',cat:'People',icon:'heart',tag:'In person or online',desc:'Check in on new students and help them feel welcome.',task:'Weekly task: welfare check-ins for arriving students.'},
+{id:'settlement',name:'Settlement guidance',cat:'People',icon:'compass',tag:'In person or online',desc:'Help with bank, SIN, phone, transit and first-week steps.',task:'Weekly task: one settlement appointment visit.'},
+{id:'communications',name:'Communications',cat:'Creative',icon:'mega',tag:'Online',desc:'Write clear messages, captions and announcements.',task:'Weekly task: draft one welcome or update message.'},
+{id:'graphic_design',name:'Graphic design',cat:'Creative',icon:'palette',tag:'Online',desc:'Design flyers, covers and social graphics.',task:'Weekly task: design one flyer or carousel cover.'},
+{id:'photo_video',name:'Photography / Videography',cat:'Creative',icon:'camera',tag:'In person or online',desc:'Capture pickups, events and student stories.',task:'Weekly task: edit one short video or photo set.'},
+{id:'social_media',name:'Social media',cat:'Creative',icon:'phone',tag:'Online',desc:'Plan posts, reply to comments and grow reach.',task:'Weekly task: plan one week of posts.'},
+{id:'outreach_partnerships',name:'Outreach / Partnerships',cat:'Growth',icon:'hands',tag:'Online or in person',desc:'Connect with student groups, churches and partners.',task:'Weekly task: contact two partner groups.'},
+{id:'fundraising',name:'Fundraising',cat:'Growth',icon:'gift',tag:'Online',desc:'Help thank donors and grow support for free rides.',task:'Weekly task: prepare one donor thank-you batch.'},
+{id:'finance',name:'Finance',cat:'Operations',icon:'calc',tag:'Online',desc:'Track fuel, settlement costs and reimbursements.',task:'Weekly task: reconcile one week of expenses.'},
+{id:'hr',name:'Human resources',cat:'Operations',icon:'people',tag:'Online',desc:'Support volunteers, check-ins and team wellbeing.',task:'Weekly task: check in with five volunteers.'},
+{id:'operations_logistics',name:'Operations / Logistics',cat:'Operations',icon:'gear',tag:'Online or in person',desc:'Coordinate rides, rosters and weekly assignments.',task:'Weekly task: audit next week ride roster.'},
+{id:'tech_web',name:'Tech / Web',cat:'Operations',icon:'code',tag:'Online',desc:'Improve the dashboard, website and booking pages.',task:'Weekly task: ship one page or dashboard fix.'},
+{id:'translation',name:'Translation',cat:'People',icon:'lang',tag:'Online',desc:'Translate emails and guides so students understand.',task:'Weekly task: review one translated email.'},
+{id:'event_support',name:'Event support',cat:'Growth',icon:'cal',tag:'In person · City',desc:'Help at welcome events and community gatherings.',task:'Weekly task: prepare one event checklist.'},
+{id:'other',name:'Other',cat:'Growth',icon:'star',tag:'Tell us more',desc:'Another skill that can help new students settle.',task:'Weekly task: agreed with the team.'}];
+const byId=Object.fromEntries(ROLES.map(r=>[r.id,r]));
 const ACTIVITY_OPTIONS=['Housing and documents','Study permit and university','Phone plan','Bank account','SIN and documents','Transit and winter basics','Health coverage','Groceries and community'];
 const actBox=document.getElementById('activities');
 ACTIVITY_OPTIONS.forEach(a=>{const l=document.createElement('label');l.className='check';
 l.innerHTML='<input type="checkbox" value="'+a+'"> '+a;actBox.appendChild(l)});
-let roleCount=0;
+
+let selected=[]; // [primaryId, secondaryId?]
+let activeCat='All';
+const cats=['All','People','Creative','Operations','Growth'];
+const catBox=document.getElementById('cats');
+cats.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='cat'+(c==='All'?' on':'');b.textContent=c;
+b.onclick=()=>{activeCat=c;[...catBox.children].forEach(x=>x.classList.toggle('on',x===b));renderRoles()};catBox.appendChild(b)});
+document.getElementById('search').addEventListener('input',renderRoles);
+
+function renderRoles(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const grid=document.getElementById('roleGrid');grid.innerHTML='';
+ ROLES.filter(r=>(activeCat==='All'||r.cat===activeCat)&&(!q||(r.name+' '+r.desc+' '+r.task+' '+r.cat).toLowerCase().includes(q)))
+ .forEach(r=>{
+  const idx=selected.indexOf(r.id);
+  const b=document.createElement('button');b.type='button';
+  b.className='role'+(idx===0?' primary':idx===1?' secondary':'');
+  b.setAttribute('aria-pressed',idx>=0?'true':'false');
+  b.innerHTML='<span class="pick">'+(idx===0?'✓ Primary role':idx===1?'✓ Second role':'Tap to choose')+'</span>'+
+   '<span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[r.icon]+'</svg></span>'+
+   '<h3>'+r.name+'</h3><p>'+r.desc+'</p><div class="task">'+r.task+'</div><span class="tag">'+r.tag+'</span>';
+  b.onclick=()=>toggleRole(r.id);
+  grid.appendChild(b);
+ });
+ if(!grid.children.length)grid.innerHTML='<p class="muted">No roles match your search. Try another word.</p>';
+}
+function toggleRole(id){
+ const idx=selected.indexOf(id);
+ if(idx>=0){selected.splice(idx,1)}
+ else{
+  if(selected.length>=2){showError('You already chose two roles. Remove one role first, then choose another. Primary role is required, second role is optional.');return}
+  selected.push(id);
+ }
+ hideError();renderRoles();renderPanels();review();
+}
 function windowHtml(){return `<div class="window"><div class="grid3">
 <div><label>Date</label><input type="date" class="w-date" min="${start}" max="${end}"></div>
 <div><label>Start</label><input type="time" class="w-start" value="10:00"></div>
 <div><label>End</label><input type="time" class="w-end" value="12:00"></div></div>
-<button type="button" class="secondary small remove-window">Remove this slot</button></div>`}
-function addRole(prefill){
- if(roleCount>=2)return; roleCount++;
- const n=roleCount, sec=document.createElement('section');sec.className='card role-card';
- sec.innerHTML=`<h2>${n===1?'Primary role':'Secondary role'}</h2>
- <label>Role</label><select class="role">${ROLE_OPTIONS.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('')}</select>
- <div class="grid"><div><label>City</label><input class="city" placeholder="Montreal"></div>
- <div><label>Max tasks per week</label><input class="max" type="number" min="1" max="14" value="2"></div></div>
- <label class="check" style="margin-top:14px"><input type="checkbox" class="online"> I can help online</label>
- <label>Skills or notes for this role</label><textarea class="skills" rows="3" placeholder="Example: Canva, driving, French, campus tours"></textarea>
- <h3 style="color:#08294a">Available slots for this role</h3><div class="windows">${windowHtml()}</div>
- <button type="button" class="secondary add-window">Add another slot for this role</button>`;
- document.getElementById('roles').appendChild(sec);
- if(prefill){const found=ROLE_OPTIONS.find(r=>r[1].toLowerCase()===prefill.toLowerCase());if(found)sec.querySelector('.role').value=found[0]}
- sec.querySelector('.city').value=p.get('city')||'';
- sec.querySelector('.add-window').onclick=()=>{sec.querySelector('.windows').insertAdjacentHTML('beforeend',windowHtml());bindRemove(sec);review()};
- bindRemove(sec);
- sec.addEventListener('input',review);sec.addEventListener('change',review);
- document.getElementById('addRole').style.display=roleCount>=2?'none':'block';
- review();
+<button type="button" class="secondary-btn small-btn remove-window">Remove this slot</button></div>`}
+const panelState={};
+function savePanels(){
+ document.querySelectorAll('.role-panel').forEach(sec=>{
+  panelState[sec.dataset.role]={
+   city:sec.querySelector('.city').value,online:sec.querySelector('.online').checked,
+   max:sec.querySelector('.max').value,skills:sec.querySelector('.skills').value,
+   windows:[...sec.querySelectorAll('.window')].map(w=>({date:w.querySelector('.w-date').value,start:w.querySelector('.w-start').value,end:w.querySelector('.w-end').value}))};
+ });
+}
+function renderPanels(){
+ savePanels();
+ const box=document.getElementById('rolePanels');box.innerHTML='';
+ document.getElementById('availabilityHelp').textContent=selected.length?
+  'Add at least one available slot for your primary role'+(selected[1]?' and for your second role':'')+'. Each role is filled separately.':
+  'Choose your primary role above first. Then add at least one available slot for it.';
+ selected.forEach((id,i)=>{
+  const r=byId[id],st=panelState[id]||{};
+  const sec=document.createElement('section');sec.className='card role-panel';sec.dataset.role=id;
+  sec.innerHTML='<span class="badge">'+(i===0?'PRIMARY ROLE · REQUIRED':'SECOND ROLE · OPTIONAL')+'</span>'+
+  '<h3 style="font-size:20px">'+r.name+'</h3><p class="small">'+r.task+'</p>'+
+  '<div class="grid"><div><label>City</label><input class="city" placeholder="Montreal"></div>'+
+  '<div><label>Max tasks per week</label><input class="max" type="number" min="1" max="14" value="2"></div></div>'+
+  '<label class="check" style="margin-top:14px"><input type="checkbox" class="online"> I can help online</label>'+
+  '<label>Skills or notes for this role</label><textarea class="skills" rows="3" placeholder="Example: Canva, driving, French, campus tours"></textarea>'+
+  '<h3>Available slots for '+r.name+'</h3><div class="windows"></div>'+
+  '<button type="button" class="secondary-btn add-window">Add another slot for this role</button>'+
+  '<div class="role-actions">'+(i===1?'<button type="button" class="secondary-btn make-primary">Make this my primary role</button>':'')+
+  '<button type="button" class="secondary-btn remove-role">Remove this role</button></div>';
+  box.appendChild(sec);
+  sec.querySelector('.city').value=st.city||p.get('city')||'';
+  sec.querySelector('.online').checked=!!st.online;
+  sec.querySelector('.max').value=st.max||2;
+  sec.querySelector('.skills').value=st.skills||'';
+  const wins=st.windows&&st.windows.length?st.windows:[{date:'',start:'10:00',end:'12:00'}];
+  wins.forEach(w=>{sec.querySelector('.windows').insertAdjacentHTML('beforeend',windowHtml());
+   const el=sec.querySelector('.windows').lastElementChild;
+   el.querySelector('.w-date').value=w.date||'';el.querySelector('.w-start').value=w.start||'10:00';el.querySelector('.w-end').value=w.end||'12:00';});
+  sec.querySelector('.add-window').onclick=()=>{sec.querySelector('.windows').insertAdjacentHTML('beforeend',windowHtml());bindRemove(sec);review()};
+  sec.querySelector('.remove-role').onclick=()=>toggleRole(id);
+  const mp=sec.querySelector('.make-primary');
+  if(mp)mp.onclick=()=>{selected=[selected[1],selected[0]];renderRoles();renderPanels();review()};
+  bindRemove(sec);
+  sec.addEventListener('input',review);sec.addEventListener('change',review);
+ });
 }
 function bindRemove(scope){scope.querySelectorAll('.remove-window').forEach(b=>b.onclick=()=>{b.closest('.window').remove();review()})}
-const preRoles=(p.get('roles')||'').split('|').filter(Boolean);
-addRole(preRoles[0]); if(preRoles[1])addRole(preRoles[1]);
-document.getElementById('addRole').onclick=()=>addRole();
 function collect(){
- const roleProfiles=[...document.querySelectorAll('.role-card')].map(card=>({
-  role:card.querySelector('.role').value,
-  city:card.querySelector('.city').value.trim(),
-  online:card.querySelector('.online').checked,
-  skills:card.querySelector('.skills').value.trim(),
-  maxPerWeek:Number(card.querySelector('.max').value||2),
-  windows:[...card.querySelectorAll('.window')].map(w=>({
-   date:w.querySelector('.w-date').value,start:w.querySelector('.w-start').value,end:w.querySelector('.w-end').value
-  })).filter(w=>w.date&&w.start&&w.end)
- }));
+ savePanels();
+ const roleProfiles=selected.map(id=>{
+  const sec=document.querySelector('.role-panel[data-role="'+id+'"]');
+  const st=panelState[id]||{};
+  return {role:id,city:(st.city||'').trim(),online:!!st.online,skills:(st.skills||'').trim(),
+   maxPerWeek:Number(st.max||2),
+   windows:(st.windows||[]).filter(w=>w.date&&w.start&&w.end)};
+ });
  const activities=[...actBox.querySelectorAll('input:checked')].map(x=>x.value);
- return {type:'buddyride_availability_submission',version:1,token,project,start,end,
+ return {type:'buddyride_availability_submission',version:2,token,project,start,end,
   name:document.getElementById('name').value.trim(),
   timezone:document.getElementById('timezone').value,
-  roles:roleProfiles.map(r=>r.role),roleProfiles,activities,
+  primaryRole:selected[0]||'',secondaryRole:selected[1]||'',
+  roles:selected.slice(),roleProfiles,activities,
   windows:roleProfiles.flatMap(r=>r.windows),
-  maxPerWeek:Math.max(...roleProfiles.map(r=>r.maxPerWeek),1),
+  maxPerWeek:roleProfiles.length?Math.max(...roleProfiles.map(r=>r.maxPerWeek),1):0,
   city:roleProfiles[0]?.city||'',online:roleProfiles.some(r=>r.online),
   notes:roleProfiles.map(r=>r.skills).filter(Boolean).join(' | '),
   submittedAt:new Date().toISOString()};
 }
 function validate(d){
+ if(!d.primaryRole)return 'Choose your main role first. Primary role is required.';
+ if(d.primaryRole===d.secondaryRole)return 'Your second role cannot be the same as your primary role. Choose a different second role, or remove it.';
  if(!d.name)return 'Please add your name.';
- if(!d.roleProfiles.length)return 'Please choose at least one role.';
- for(const r of d.roleProfiles){
-  if(!r.windows.length)return 'Please add at least one dated slot for each role.';
-  for(const w of r.windows){if(w.date<start||w.date>end)return 'Slots must be inside '+project+' ('+start+' to '+end+').';
-   if(w.end<=w.start)return 'Each slot end time must be after its start time.'}
+ for(let i=0;i<d.roleProfiles.length;i++){
+  const r=d.roleProfiles[i];
+  if(!r.windows.length)return i===0?'Add at least one available slot for your primary role.':'Add at least one available slot for your second role, or remove the second role.';
+  for(const w of r.windows){
+   if(w.date<start||w.date>end)return 'Slots must be inside '+project+' ('+start+' to '+end+').';
+   if(w.end<=w.start)return 'Each slot end time must be after its start time.';
+  }
  }
  return '';
 }
+function showError(msg){const box=document.getElementById('error');box.textContent=msg;box.style.display='block';box.scrollIntoView({behavior:'smooth',block:'center'})}
+function hideError(){document.getElementById('error').style.display='none'}
 function review(){
- const d=collect(), labels=Object.fromEntries(ROLE_OPTIONS);
- document.getElementById('review').innerHTML='<pre>'+d.roleProfiles.map((r,i)=>
-  (i===0?'Primary: ':'Secondary: ')+(labels[r.role]||r.role)+' · '+(r.city||'City not set')+(r.online?' · Online':'')+
-  '\n'+(r.windows.map(w=>w.date+' '+w.start+'-'+w.end).join('\n')||'No slots yet')).join('\n\n')+'</pre>';
+ const d=collect();
+ document.getElementById('step1').className='step '+(d.primaryRole?'done':'active');
+ document.getElementById('step2').className='step '+(d.primaryRole&&d.roleProfiles[0]&&d.roleProfiles[0].windows.length?'done':d.primaryRole?'active':'');
+ document.getElementById('step3').className='step '+(!validate(d)?'active':'');
+ document.getElementById('summary').innerHTML=d.primaryRole?
+  '<b>Primary: '+byId[d.primaryRole].name+'</b>'+(d.secondaryRole?'<br><span class="small">Second: '+byId[d.secondaryRole].name+' (optional)</span>':'<br><span class="small">Second role optional. You can confirm with one role.</span>'):
+  '<b>Primary role required.</b><br><span class="small">Choose your main role first.</span>';
+ document.getElementById('review').innerHTML='<pre>'+(d.roleProfiles.length?d.roleProfiles.map((r,i)=>
+  (i===0?'Primary role (required): ':'Second role (optional): ')+byId[r.role].name+' · '+(r.city||'City not set')+(r.online?' · Online':'')+
+  '\n'+(r.windows.map(w=>w.date+' '+w.start+'-'+w.end).join('\n')||'No slots yet')).join('\n\n'):'No role chosen yet. Choose your main role first.')+'</pre>';
  return d;
 }
 document.getElementById('name').addEventListener('input',review);
 document.getElementById('timezone').addEventListener('change',review);
-actBox.addEventListener('change',review);review();
+actBox.addEventListener('change',review);
+// Prefill from link, primary first, no duplicates, max two
+(p.get('roles')||'').split('|').filter(Boolean).forEach(name=>{
+ const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');const found=ROLES.find(r=>norm(r.name)===norm(name)||r.id===name.trim());
+ if(found&&!selected.includes(found.id)&&selected.length<2)selected.push(found.id);
+});
+renderRoles();renderPanels();review();
 function submissionText(d){
- return 'Hello BuddyRide team,\n\nI confirm my '+project+' volunteer availability below.\n\n'+
+ return 'Hello Cephas Amoah,\n\nI confirm my '+project+' volunteer availability below.\n\n'+
  'BUDDYRIDE_AVAILABILITY_JSON_START\n'+JSON.stringify(d,null,2)+'\nBUDDYRIDE_AVAILABILITY_JSON_END\n\nThank you.';
 }
-document.getElementById('confirm').onclick=()=>{
- const d=review(),err=validate(d),box=document.getElementById('error');
- if(err){box.textContent=err;box.style.display='block';box.scrollIntoView({behavior:'smooth'});return}
- box.style.display='none';
+function confirmSubmit(){
+ const d=review(),err=validate(d);
+ if(err){showError(err);if(!d.primaryRole)document.getElementById('rolesSection').scrollIntoView({behavior:'smooth'});return}
+ hideError();
  const subject='BUDDYRIDE_AVAILABILITY_SUBMISSION '+project+' '+d.name;
  location.href='mailto:buddyrideinc@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(submissionText(d));
  const s=document.getElementById('success');s.textContent='Your email app should open. Press send there to submit your confirmed slots.';s.style.display='block';
+}
+document.getElementById('confirm').onclick=confirmSubmit;
+document.getElementById('stickyConfirm').onclick=()=>{
+ const d=review(),err=validate(d);
+ if(err){showError(err);return}
+ document.getElementById('reviewSection').scrollIntoView({behavior:'smooth'});
 };
 document.getElementById('copy').onclick=async()=>{
- const d=review(),err=validate(d);if(err){alert(err);return}
+ const d=review(),err=validate(d);if(err){showError(err);return}
  await navigator.clipboard.writeText(submissionText(d));alert('Submission copied. Email it to buddyrideinc@gmail.com.');
 };
 </script></body></html>
