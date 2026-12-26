@@ -140,7 +140,14 @@ if(data.date)$('date').value=data.date;if(p.get('date'))$('date').value=p.get('d
 if(data.time)$('time').value=data.time;if(p.get('time'))$('time').value=p.get('time');
 
 function partiesList(){
- if(Array.isArray(data.parties)&&data.parties.length)return data.parties;
+ if(Array.isArray(data.parties)&&data.parties.length){
+  const out=data.parties.map(x=>({...x}));
+  const setParty=(role,name)=>{if(!name)return;const f=out.find(x=>x.role===role||(role==='settlement'&&x.role==='settlement_volunteer'));
+   if(f)f.name=name;else out.push({role:role,name:name,status:'pending'})};
+  setParty('driver',selectedDriver&&selectedDriver.name);
+  setParty('settlement',selectedVolunteer&&selectedVolunteer.name);
+  return out;
+ }
  const out=[{role:'student',name:student||'Student',status:p.get('status_student')||'pending'},
   {role:'driver',name:(selectedDriver&&selectedDriver.name)||p.get('driver')||data.driver||'Driver',status:p.get('status_driver')||'pending'},
   {role:'welfare',name:p.get('welfare')||data.welfare||'Welfare volunteer',status:p.get('status_welfare')||'pending'}];
