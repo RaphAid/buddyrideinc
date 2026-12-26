@@ -38,7 +38,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;bor
 <section class="hero"><span class="badge" id="badge">SETTLEMENT BOOKING</span>
 <h1 id="title">Book your settlement visit</h1>
 <p class="muted" id="intro">Choose the help you need and a time that works for you. Everyone involved confirms the same plan before it is booked.</p>
-<div class="notice" id="partyNotice">The student is the main person on this booking. The driver and welfare volunteer are copied. A settlement volunteer is included when one is assigned. The driver mainly suggests times. Nothing is final until every person confirms the same version.</div>
+<div class="notice" id="partyNotice">The student is the main person on this booking. You choose your driver and your settlement volunteer from the available lists. The driver, welfare volunteer and settlement volunteer are copied. The driver mainly suggests times. Nothing is final until every person confirms the same version.</div>
 </section>
 <div class="error" id="error" role="alert"></div><div class="success" id="success"></div>
 
@@ -70,13 +70,19 @@ pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;bor
 <label for="note">Note for the team (optional)</label><textarea id="note" rows="3" placeholder="Example: I finish class at 11. Downtown works best."></textarea>
 </section>
 
-<section class="card"><h2>3. Choose your settlement volunteer</h2>
-<p class="muted">These volunteers said they are available on your chosen date and time, in your city or online. Choose one. Your driver and welfare volunteer stay copied.</p>
-<div id="volunteers"><p class="muted">Choose a date and time above first.</p></div>
-<button class="secondary" id="teamAssignBtn" type="button">Ask the team to assign a volunteer for me</button>
+<section class="card"><h2>3. Choose your driver</h2>
+<p class="muted">These drivers said they are available on your chosen date and time, in your city or online. Choose one driver.</p>
+<div id="drivers"><p class="muted">Choose a date and time above first.</p></div>
+<button class="secondary" id="teamAssignDriverBtn" type="button">Ask the team to assign a driver for me</button>
 </section>
 
-<section class="card"><h2>4. Review and send your answer</h2>
+<section class="card"><h2>4. Choose your settlement volunteer</h2>
+<p class="muted">These Welfare, Welcome and Settlement Guidance volunteers said they are available on your chosen date and time, in your city or online. Choose one. The same person can be your driver and settlement volunteer only if they are available in both portfolios.</p>
+<div id="volunteers"><p class="muted">Choose a date and time above first.</p></div>
+<button class="secondary" id="teamAssignBtn" type="button">Ask the team to assign a settlement volunteer for me</button>
+</section>
+
+<section class="card"><h2>5. Review and send your answer</h2>
 <div id="review"></div>
 <button class="primary" id="bookBtn" type="button">Book these activities and this time</button>
 <button class="secondary" id="confirmBtn" type="button">Confirm this plan</button>
@@ -136,7 +142,7 @@ if(data.time)$('time').value=data.time;if(p.get('time'))$('time').value=p.get('t
 function partiesList(){
  if(Array.isArray(data.parties)&&data.parties.length)return data.parties;
  const out=[{role:'student',name:student||'Student',status:p.get('status_student')||'pending'},
-  {role:'driver',name:p.get('driver')||data.driver||'Driver',status:p.get('status_driver')||'pending'},
+  {role:'driver',name:(selectedDriver&&selectedDriver.name)||p.get('driver')||data.driver||'Driver',status:p.get('status_driver')||'pending'},
   {role:'welfare',name:p.get('welfare')||data.welfare||'Welfare volunteer',status:p.get('status_welfare')||'pending'}];
  const sv=(selectedVolunteer&&selectedVolunteer.name)||p.get('settlement')||data.settlementVolunteer||data.settlement||'';
  if(sv)out.push({role:'settlement',name:sv,status:p.get('status_settlement')||'pending'});
@@ -160,7 +166,7 @@ function renderSlots(){
  document.querySelectorAll('.slot').forEach(el=>el.onclick=()=>{chosenSlot=el.dataset.s;render()});
 }
 
-let ridersIndex=[],availIndex=[],selectedVolunteer=null,teamAssign=false;
+let ridersIndex=[],availIndex=[],selectedVolunteer=null,selectedDriver=null,teamAssign=false,teamAssignDriver=false;
 const PORTFOLIO_LABEL={welfare_welcome_settlement:'Welfare, Welcome and Settlement Guidance',driver:'Driver',communications_social:'Communications and Social Media',creative_media:'Creative Design and Media',operations_logistics:'Operations and Logistics',finance_fundraising:'Finance and Fundraising',outreach_people:'Outreach and People',web_tech_development:'Web and Tech Development'};
 function normName(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 function cityKey(s){s=normName(s);for(const c of ['montreal','toronto','winnipeg','guelph','edmonton','vancouver','halifax','hamilton','ottawa','calgary'])if(s.includes(c))return c;return s}
@@ -188,9 +194,11 @@ function chosenDateTime(){
  return m?{date:m[1],time:m[2].padStart(5,'0')}:null;
 }
 function mins(t){const[a,b]=String(t||'0:0').split(':').map(Number);return a*60+b}
-function volMatches(v,dt,mode,cityv){
- if(!(v.portfolios||[]).includes('welfare_welcome_settlement'))return null;
+function volMatches(v,dt,mode,cityv,portfolio){
+ portfolio=portfolio||'welfare_welcome_settlement';
+ if(!(v.portfolios||[]).includes(portfolio))return null;
  for(const w of v.windows||[]){
+  if(w.portfolio&&w.portfolio!==portfolio)continue;
   if(w.date!==dt.date)continue;
   if(!(mins(w.start)<=mins(dt.time)&&mins(dt.time)<mins(w.end)))continue;
   const wmode=w.mode||'in_person';
@@ -204,35 +212,48 @@ function volMatches(v,dt,mode,cityv){
  }
  return null;
 }
-function renderVolunteers(){
- const box=$('volunteers'),dt=chosenDateTime(),mode=$('locationMode').value,cityv=$('bookingCity').value;
- if(!dt){box.innerHTML='<p class="muted">Choose a date and time above first, then available volunteers will show here.</p>';return}
+function renderChoice(kind){
+ const isDriver=kind==='driver';
+ const portfolio=isDriver?'driver':'welfare_welcome_settlement';
+ const label=isDriver?'driver':'settlement volunteer';
+ const box=$(isDriver?'drivers':'volunteers'),dt=chosenDateTime(),mode=$('locationMode').value,cityv=$('bookingCity').value;
+ const chosen=isDriver?selectedDriver:selectedVolunteer;
+ if(!dt){box.innerHTML='<p class="muted">Choose a date and time above first, then available '+label+'s will show here.</p>';return}
  const hits=[];
- for(const v of availIndex){const w=volMatches(v,dt,mode,cityv);if(w)hits.push({v,w})}
- hits.sort((a,b)=>((b.v.portfolios[0]==='welfare_welcome_settlement')-(a.v.portfolios[0]==='welfare_welcome_settlement'))||((a.v.weeklyCount||0)-(b.v.weeklyCount||0)));
+ for(const v of availIndex){const w=volMatches(v,dt,mode,cityv,portfolio);if(w)hits.push({v,w})}
+ hits.sort((a,b)=>((b.v.portfolios[0]===portfolio)-(a.v.portfolios[0]===portfolio))||((a.v.weeklyCount||0)-(b.v.weeklyCount||0)));
  if(hits.length){
-  box.innerHTML=hits.map(({v,w},i)=>'<button type="button" class="vol'+(selectedVolunteer&&selectedVolunteer.name===v.name?' sel':'')+'" data-vol="'+esc(v.name)+'"><b>'+esc(v.name)+'</b><span>'+esc((v.portfolios||[]).map(x=>PORTFOLIO_LABEL[x]||x).join(' · '))+'</span><span>Available '+esc(w.date)+' '+esc(w.start)+' to '+esc(w.end)+' · '+esc(w.mode==='online'?'Online':(w.city||v.city||cityv))+'</span>'+((v.languages||[]).length?'<span>Languages: '+esc(v.languages.join(', '))+'</span>':'')+((v.skills||[]).length?'<span>Skills: '+esc([].concat(v.skills).join(', '))+'</span>':'')+'<span class="chip">'+(selectedVolunteer&&selectedVolunteer.name===v.name?'Chosen volunteer':'Tap to choose')+'</span></button>').join('');
-  box.querySelectorAll('[data-vol]').forEach(el=>el.onclick=()=>{const h=hits.find(x=>x.v.name===el.dataset.vol);selectedVolunteer={name:h.v.name,city:h.v.city||cityv,portfolios:h.v.portfolios,window:h.w};teamAssign=false;render()});
+  box.innerHTML=hits.map(({v,w})=>{
+   const alsoBoth=(v.portfolios||[]).includes('driver')&&(v.portfolios||[]).includes('welfare_welcome_settlement');
+   const isChosen=chosen&&chosen.name===v.name;
+   const otherChosen=isDriver?(selectedVolunteer&&selectedVolunteer.name===v.name):(selectedDriver&&selectedDriver.name===v.name);
+   return '<button type="button" class="vol'+(isChosen?' sel':'')+'" data-vol="'+esc(v.name)+'"><b>'+esc(v.name)+'</b><span>'+esc((v.portfolios||[]).map(x=>PORTFOLIO_LABEL[x]||x).join(' · '))+'</span><span>Available '+esc(w.date)+' '+esc(w.start)+' to '+esc(w.end)+' · '+esc(w.mode==='online'?'Online':(w.city||v.city||cityv))+'</span>'+((v.languages||[]).length?'<span>Languages: '+esc(v.languages.join(', '))+'</span>':'')+((v.skills||[]).length?'<span>Skills: '+esc([].concat(v.skills).join(', '))+'</span>':'')+(alsoBoth?'<span class="chip">Available as driver and settlement volunteer</span>':'')+(otherChosen?'<span class="chip">Also chosen as your '+(isDriver?'settlement volunteer':'driver')+'</span>':'')+'<span class="chip">'+(isChosen?'Chosen '+label:'Tap to choose as '+label)+'</span></button>'}).join('');
+  box.querySelectorAll('[data-vol]').forEach(el=>el.onclick=()=>{const h=hits.find(x=>x.v.name===el.dataset.vol);
+   const sel={name:h.v.name,city:h.v.city||cityv,portfolios:h.v.portfolios,window:h.w,role:kind};
+   if(isDriver){selectedDriver=sel;teamAssignDriver=false}else{selectedVolunteer=sel;teamAssign=false}
+   render()});
   return;
  }
- selectedVolunteer=null;
+ if(isDriver)selectedDriver=null;else selectedVolunteer=null;
  const near=[];
- for(const v of availIndex){if(!(v.portfolios||[]).includes('welfare_welcome_settlement'))continue;
-  for(const w of v.windows||[]){if(mode==='in_person'&&cityKey(w.city||v.city)!==cityKey(cityv))continue;
+ for(const v of availIndex){if(!(v.portfolios||[]).includes(portfolio))continue;
+  for(const w of v.windows||[]){if(w.portfolio&&w.portfolio!==portfolio)continue;
+   if(mode==='in_person'&&cityKey(w.city||v.city)!==cityKey(cityv))continue;
    near.push({name:v.name,date:w.date,start:w.start,end:w.end})}}
  near.sort((a,b)=>Math.abs(new Date(a.date)-new Date(dt.date))-Math.abs(new Date(b.date)-new Date(dt.date)));
  const sug=near.slice(0,3);
- box.innerHTML='<div class="notice">No settlement volunteer has confirmed availability for '+esc(dt.date)+' at '+esc(dt.time)+' in '+esc(mode==='online'?'online':cityv)+' yet.'+(sug.length?' Nearest available times:':'')+'</div>'+
-  sug.map(s=>'<button type="button" class="suggest" data-d="'+esc(s.date)+'" data-t="'+esc(s.start)+'">'+esc(s.date)+' '+esc(s.start)+' with '+esc(s.name)+'</button>').join('')+
+ box.innerHTML='<div class="notice">No '+label+' has confirmed availability for '+esc(dt.date)+' at '+esc(dt.time)+' in '+esc(mode==='online'?'online':cityv)+' yet.'+(sug.length?' Nearest available times:':'')+'</div>'+
+  sug.map(x=>'<button type="button" class="suggest" data-d="'+esc(x.date)+'" data-t="'+esc(x.start)+'">'+esc(x.date)+' '+esc(x.start)+' with '+esc(x.name)+'</button>').join('')+
   '<p class="small">Or tap Ask the team to assign below, and the team will match you.</p>';
  box.querySelectorAll('.suggest').forEach(el=>el.onclick=()=>{$('date').value=el.dataset.d;$('time').value=el.dataset.t;chosenSlot='';render()});
 }
+function renderVolunteers(){renderChoice('driver');renderChoice('settlement')}
 
 function payload(action){
  const acts=[...selected];
  const proposed=($('date').value||$('time').value)?{date:$('date').value,time:$('time').value,timezone:$('timezone').value}:null;
  return {type:'buddyride_settlement_booking',version:1,token:token,action:action,partyRole:partyRole,
-  student:student,bookingPerson:$('bookingPerson').value.trim(),city:$('bookingCity').value,locationMode:$('locationMode').value,selectedVolunteer:selectedVolunteer,teamAssign:teamAssign,appointmentVersion:version,test:test,
+  student:student,bookingPerson:$('bookingPerson').value.trim(),city:$('bookingCity').value,locationMode:$('locationMode').value,selectedDriver:selectedDriver,selectedSettlementVolunteer:selectedVolunteer,selectedVolunteer:selectedVolunteer,teamAssignDriver:teamAssignDriver,teamAssignSettlement:teamAssign,teamAssign:teamAssign||teamAssignDriver,samePersonBothRoles:!!(selectedDriver&&selectedVolunteer&&selectedDriver.name===selectedVolunteer.name),appointmentVersion:version,test:test,
   activities:acts,activityNames:acts.map(id=>byId[id].name),
   slot:chosenSlot||'',proposedTime:proposed,timezone:$('timezone').value,
   place:$('place').value.trim(),note:$('note').value.trim(),
@@ -247,14 +268,15 @@ function review(){
   '\nTime needed: '+(mins?mins+' minutes':'Not set')+
   '\nChosen time: '+(d.slot||'None chosen yet')+
   (d.proposedTime?'\nSuggested new time: '+d.proposedTime.date+' '+d.proposedTime.time+' '+d.proposedTime.timezone:'')+
-  '\nPlace: '+(d.place||'To be agreed')+'\nSettlement volunteer: '+(d.selectedVolunteer?d.selectedVolunteer.name:(d.teamAssign?'Team to assign':'Not chosen yet'))+'</pre>';
+  '\nPlace: '+(d.place||'To be agreed')+'\nDriver: '+(d.selectedDriver?d.selectedDriver.name:(d.teamAssignDriver?'Team to assign':'Not chosen yet'))+'\nSettlement volunteer: '+(d.selectedVolunteer?d.selectedVolunteer.name:(d.teamAssignSettlement?'Team to assign':'Not chosen yet'))+(d.samePersonBothRoles?'\nSame person is driver and settlement volunteer.':'')+'</pre>';
  return d;
 }
 function showError(m){const e=$('error');e.textContent=m;e.style.display='block';e.scrollIntoView({behavior:'smooth',block:'center'})}
 function validate(action,d){
  if(!token)return 'This private link is missing its booking code. Please open the full link from your BuddyRide email, or reply to that email for help.';
  if(!d.bookingPerson)return 'Add the name of the person making the booking first.';
- if(action==='book'&&partyRole==='student'&&!d.selectedVolunteer&&!d.teamAssign)return 'Choose an available settlement volunteer, or tap Ask the team to assign.';
+ if(action==='book'&&partyRole==='student'&&!d.selectedDriver&&!d.teamAssignDriver)return 'Choose an available driver, or tap Ask the team to assign a driver.';
+ if(action==='book'&&partyRole==='student'&&!d.selectedVolunteer&&!d.teamAssignSettlement)return 'Choose an available settlement volunteer, or tap Ask the team to assign a settlement volunteer.';
  if(action!=='decline'&&!d.activities.length)return 'Choose at least one settlement activity first.';
  if(action==='book'&&!d.slot&&!d.proposedTime)return 'Choose a suggested time, or suggest a date and time.';
  if(action==='propose'&&!d.proposedTime&&!d.slot)return 'Suggest a date and time first.';
@@ -262,7 +284,7 @@ function validate(action,d){
  return '';
 }
 function submissionText(d){
- return 'Hello BuddyRide team,\n\nSettlement booking answer: '+d.action+'\nBooking person: '+d.bookingPerson+'\nAnswering as: '+(roleLabel[d.partyRole]||d.partyRole)+'\nSettlement volunteer: '+(d.selectedVolunteer?d.selectedVolunteer.name:(d.teamAssign?'Team to assign':'Not chosen'))+'\nCity: '+d.city+' ('+d.locationMode+')\n\n'+
+ return 'Hello BuddyRide team,\n\nSettlement booking answer: '+d.action+'\nBooking person: '+d.bookingPerson+'\nAnswering as: '+(roleLabel[d.partyRole]||d.partyRole)+'\nDriver: '+(d.selectedDriver?d.selectedDriver.name:(d.teamAssignDriver?'Team to assign':'Not chosen'))+'\nSettlement volunteer: '+(d.selectedVolunteer?d.selectedVolunteer.name:(d.teamAssignSettlement?'Team to assign':'Not chosen'))+(d.samePersonBothRoles?'\nSame person is driver and settlement volunteer.':'')+'\nCity: '+d.city+' ('+d.locationMode+')\n\n'+
  'BUDDYRIDE_SETTLEMENT_JSON_START\n'+JSON.stringify(d,null,2)+'\nBUDDYRIDE_SETTLEMENT_JSON_END\n\nThank you.';
 }
 function send(action){
@@ -281,5 +303,6 @@ $('copyBtn').onclick=async()=>{const d=payload('book'),err=validate('book',d);if
  await navigator.clipboard.writeText(submissionText(d));alert('Your answer is copied. Email it to buddyrideinc@gmail.com.');};
 ['date','time','timezone','place','note','bookingPerson','bookingCity','locationMode'].forEach(id=>$(id).addEventListener('input',()=>{applyRider();review()}));
 $('teamAssignBtn').onclick=()=>{teamAssign=true;selectedVolunteer=null;render()};
+$('teamAssignDriverBtn').onclick=()=>{teamAssignDriver=true;selectedDriver=null;render()};
 review();loadIndexes();
 </script></body></html>
