@@ -262,7 +262,7 @@ function validate(action,d){
  return '';
 }
 function submissionText(d){
- return 'Hello BuddyRide team,\n\nSettlement booking answer: '+d.action+'\nAnswering as: '+(roleLabel[d.partyRole]||d.partyRole)+'\n\n'+
+ return 'Hello BuddyRide team,\n\nSettlement booking answer: '+d.action+'\nBooking person: '+d.bookingPerson+'\nAnswering as: '+(roleLabel[d.partyRole]||d.partyRole)+'\nSettlement volunteer: '+(d.selectedVolunteer?d.selectedVolunteer.name:(d.teamAssign?'Team to assign':'Not chosen'))+'\nCity: '+d.city+' ('+d.locationMode+')\n\n'+
  'BUDDYRIDE_SETTLEMENT_JSON_START\n'+JSON.stringify(d,null,2)+'\nBUDDYRIDE_SETTLEMENT_JSON_END\n\nThank you.';
 }
 function send(action){
