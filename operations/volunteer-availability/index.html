@@ -59,13 +59,26 @@ pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;bor
 .sticky-inner{width:min(980px,100%);margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
 .sticky b{color:#08294a}.sticky .primary-btn{width:auto;padding:14px 22px}
 .locked{opacity:.55}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tools button{width:auto;padding:10px 14px}
+.cal{margin:16px 0}.cal h4{margin:0 0 8px;color:#08294a;font-size:17px}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow span{text-align:center;font-size:11px;font-weight:900;color:#243b53;padding:4px 0}
+.day{padding:11px 0;border-radius:12px;border:2px solid #cbdceb;background:#fff;color:#102a43;font-weight:800}
+.day.sel{background:#08294a;color:#fff;border-color:#08294a}
+.day.out{opacity:.25;pointer-events:none}.day.today{outline:3px solid #b7e26b}
+.pattern{display:flex;gap:6px;flex-wrap:wrap}.pattern label{margin:0}
+.count{background:#eaf3fb;border:2px solid #123a5c;color:#08294a;border-radius:14px;padding:12px;font-weight:900}
+.sel-list{max-height:320px;overflow:auto;border:1px solid #d7e8f2;border-radius:14px;padding:10px}
+.sel-row{display:grid;grid-template-columns:1.2fr .8fr .8fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #e3eef5}
+.sel-row input{padding:9px}.sel-row button{width:auto;padding:9px 12px}
+@media(max-width:640px){.sel-row{grid-template-columns:1fr 1fr}.day{padding:10px 0}}
 @media(max-width:640px){.grid,.grid3{grid-template-columns:1fr}.roles{grid-template-columns:1fr}.card{padding:17px}.steps{grid-template-columns:1fr 1fr 1fr;gap:6px}.step{padding:9px 4px;font-size:12px}.sticky-inner{grid-template-columns:1fr}.sticky .primary-btn{width:100%}}
 </style></head><body>
 <header><div class="logo">Buddy<span>Ride</span></div><div class="kicker">FREE AIRPORT RIDES · SETTLEMENT GUIDANCE</div></header>
 <main>
 <span class="badge" id="projectBadge">WINTER 2027</span>
 <h1 id="title">Choose your volunteer roles</h1>
-<p class="muted" id="intro">Pick your main role first. Then add your available slots. This helps BuddyRide assign rides, settlement appointments and weekly tasks fairly, only when you are available.</p>
+<p class="muted" id="intro">Choose every date you can help during the whole project. This is not just one week. You can come back and update anytime with the same private link.</p>
 
 <div class="steps" aria-label="Progress">
 <div class="step active" id="step1"><b>1</b>Roles</div>
@@ -94,15 +107,15 @@ pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;bor
 </section>
 
 <section class="card" id="availabilitySection">
-<h2>Step 2: Add availability for each role</h2>
-<p class="muted" id="availabilityHelp">Choose your primary role above first. Then add at least one available slot for it.</p>
+<h2>Step 2: Choose every date you can help</h2>
+<p class="muted" id="availabilityHelp">Choose your primary role above first. Then choose every date you can help during the whole project. You can update anytime.</p>
 <div id="rolePanels"></div>
 </section>
 
 <section class="card" id="reviewSection"><h2>Step 3: Review and confirm both</h2>
-<p class="muted">Check your primary role, optional second role and slots. Confirming opens your email app with a structured message to BuddyRide. Press send in your email app to submit.</p>
+<p class="muted">Check your primary role, optional second role and every date you chose. You can come back with the same link and update anytime. Confirming saves on this device and opens your email app with a structured message to BuddyRide. Press send in your email app to submit.</p>
 <div id="review"></div>
-<button class="primary-btn" id="confirm" type="button">Confirm both and submit by email</button>
+<button class="primary-btn" id="confirm" type="button">Save and submit my whole timeline</button>
 <button class="secondary-btn" id="copy" type="button">Copy submission instead</button>
 </section>
 </main>
@@ -196,37 +209,97 @@ function toggleRole(id){
  }
  hideError();renderRoles();renderPanels();review();
 }
-function windowHtml(){return `<div class="window"><div class="grid3">
-<div><label>Date</label><input type="date" class="w-date" min="${start}" max="${end}"></div>
-<div><label>Start</label><input type="time" class="w-start" value="10:00"></div>
-<div><label>End</label><input type="time" class="w-end" value="12:00"></div></div>
-<button type="button" class="secondary-btn small-btn remove-window">Remove this slot</button></div>`}
+
 const panelState={};
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function dstr(d){return d.toISOString().slice(0,10)}
+function parseD(s){const[a,b,c]=s.split('-').map(Number);return new Date(Date.UTC(a,b-1,c))}
+function fmtDate(s){const d=parseD(s);return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()]+' '+MONTHS[d.getUTCMonth()].slice(0,3)+' '+d.getUTCDate()}
+function allDates(){const out=[];let d=parseD(start);const e=parseD(end);while(d<=e){out.push(dstr(d));d=new Date(d.getTime()+864e5)}return out}
+function ensureState(id){if(!panelState[id])panelState[id]={city:'',online:false,max:2,skills:'',dates:{},defStart:'10:00',defEnd:'12:00',pattern:[6]};return panelState[id]}
 function savePanels(){
  document.querySelectorAll('.role-panel').forEach(sec=>{
-  panelState[sec.dataset.role]={
-   city:sec.querySelector('.city').value,online:sec.querySelector('.online').checked,
-   max:sec.querySelector('.max').value,skills:sec.querySelector('.skills').value,
-   windows:[...sec.querySelectorAll('.window')].map(w=>({date:w.querySelector('.w-date').value,start:w.querySelector('.w-start').value,end:w.querySelector('.w-end').value}))};
+  const st=ensureState(sec.dataset.role);
+  st.city=sec.querySelector('.city').value;st.online=sec.querySelector('.online').checked;
+  st.max=sec.querySelector('.max').value;st.skills=sec.querySelector('.skills').value;
+  st.defStart=sec.querySelector('.def-start').value||'10:00';st.defEnd=sec.querySelector('.def-end').value||'12:00';
+  st.pattern=[...sec.querySelectorAll('.pat:checked')].map(x=>Number(x.value));
+  sec.querySelectorAll('.sel-row').forEach(row=>{st.dates[row.dataset.date]={start:row.querySelector('.d-start').value,end:row.querySelector('.d-end').value}});
  });
+ persist();
+}
+function storageKey(){return 'buddyrideAvailability:'+project+':'+(token||document.getElementById('name').value.trim()||'guest')}
+let lastUpdated='';
+function persist(){
+ try{const data={selected,name:document.getElementById('name').value,timezone:document.getElementById('timezone').value,
+  activities:[...actBox.querySelectorAll('input:checked')].map(x=>x.value),panelState,lastUpdated:lastUpdated||new Date().toISOString()};
+  localStorage.setItem(storageKey(),JSON.stringify(data));}catch(e){}
+}
+function restore(){
+ let data=null;
+ const saved=p.get('saved');
+ if(saved){try{data=JSON.parse(decodeURIComponent(escape(atob(saved.replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){}}
+ if(!data){try{data=JSON.parse(localStorage.getItem(storageKey())||'null')}catch(e){}}
+ if(!data)return false;
+ if(Array.isArray(data.selected))selected=data.selected.filter(id=>byId[id]).slice(0,2);
+ if(data.name)document.getElementById('name').value=data.name;
+ if(data.timezone)document.getElementById('timezone').value=data.timezone;
+ (data.activities||[]).forEach(a=>{const x=[...actBox.querySelectorAll('input')].find(i=>i.value===a);if(x)x.checked=true});
+ Object.assign(panelState,data.panelState||{});
+ // support dashboard roleProfiles prefill
+ (data.roleProfiles||[]).forEach(r=>{const st=ensureState(r.role);st.city=r.city||'';st.online=!!r.online;st.max=r.maxPerWeek||2;st.skills=r.skills||'';
+  (r.windows||[]).forEach(w=>st.dates[w.date]={start:w.start,end:w.end})});
+ lastUpdated=data.lastUpdated||data.updatedAt||'';
+ return true;
+}
+function calendarHtml(id){
+ const st=ensureState(id);let html='';let cur=parseD(start);cur.setUTCDate(1);const last=parseD(end);
+ while(cur<=last){
+  const y=cur.getUTCFullYear(),m=cur.getUTCMonth();
+  html+='<div class="cal"><h4>'+MONTHS[m]+' '+y+'</h4><div class="dow">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>'<span>'+d+'</span>').join('')+'</div><div class="days">';
+  const first=new Date(Date.UTC(y,m,1));for(let i=0;i<first.getUTCDay();i++)html+='<span></span>';
+  const dim=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  for(let day=1;day<=dim;day++){const s=dstr(new Date(Date.UTC(y,m,day)));const out=s<start||s>end;
+   html+='<button type="button" class="day'+(st.dates[s]?' sel':'')+(out?' out':'')+'" data-date="'+s+'" aria-pressed="'+(!!st.dates[s])+'">'+day+'</button>'}
+  html+='</div></div>';cur=new Date(Date.UTC(y,m+1,1));
+ }
+ return html;
 }
 function renderPanels(){
  savePanels();
  const box=document.getElementById('rolePanels');box.innerHTML='';
  document.getElementById('availabilityHelp').textContent=selected.length?
-  'Add at least one available slot for your primary role'+(selected[1]?' and for your second role':'')+'. Each role is filled separately.':
-  'Choose your primary role above first. Then add at least one available slot for it.';
+  'Choose every date you can help during '+project+', '+start+' to '+end+'. This is the whole timeline, not just one week. You can come back and update anytime.':
+  'Choose your primary role above first. Then choose every date you can help during the whole project.';
  selected.forEach((id,i)=>{
-  const r=byId[id],st=panelState[id]||{};
+  const r=byId[id],st=ensureState(id);
   const sec=document.createElement('section');sec.className='card role-panel';sec.dataset.role=id;
+  const dates=Object.keys(st.dates).sort();
   sec.innerHTML='<span class="badge">'+(i===0?'PRIMARY ROLE · REQUIRED':'SECOND ROLE · OPTIONAL')+'</span>'+
   '<h3 style="font-size:20px">'+r.name+'</h3><p class="small">'+r.task+'</p>'+
   '<div class="grid"><div><label>City</label><input class="city" placeholder="Montreal"></div>'+
   '<div><label>Max tasks per week</label><input class="max" type="number" min="1" max="14" value="2"></div></div>'+
   '<label class="check" style="margin-top:14px"><input type="checkbox" class="online"> I can help online</label>'+
   '<label>Skills or notes for this role</label><textarea class="skills" rows="3" placeholder="Example: Canva, driving, French, campus tours"></textarea>'+
-  '<h3>Available slots for '+r.name+'</h3><div class="windows"></div>'+
-  '<button type="button" class="secondary-btn add-window">Add another slot for this role</button>'+
+  '<h3>Choose every date you can help as '+r.name+'</h3>'+
+  '<p class="small">Tap dates on the calendar. Add all dates across '+project+' that fit your life. You can update anytime with this same link.</p>'+
+  '<div class="count">'+dates.length+' date'+(dates.length===1?'':'s')+' chosen for '+r.name+'</div>'+
+  '<div class="grid"><div><label>Usual start time</label><input type="time" class="def-start"></div>'+
+  '<div><label>Usual end time</label><input type="time" class="def-end"></div></div>'+
+  '<div class="tools"><button type="button" class="secondary-btn tool" data-tool="weekends">Select all weekends</button>'+
+  '<button type="button" class="secondary-btn tool" data-tool="weekdays">Select all weekdays</button>'+
+  '<button type="button" class="secondary-btn tool" data-tool="all">Select every day</button>'+
+  '<button type="button" class="secondary-btn tool" data-tool="apply-time">Apply usual time to chosen dates</button>'+
+  '<button type="button" class="secondary-btn tool" data-tool="clear">Clear all dates</button></div>'+
+  '<label>Repeat weekly pattern</label><p class="small">Tick the weekdays you are usually free, then apply them to the whole timeline. You can tap any date after to add or remove exceptions.</p>'+
+  '<div class="pattern">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((d,n)=>'<label class="check"><input type="checkbox" class="pat" value="'+n+'"'+(st.pattern&&st.pattern.includes(n)?' checked':'')+'> '+d+'</label>').join('')+'</div>'+
+  '<div class="tools"><button type="button" class="secondary-btn tool" data-tool="pattern">Apply weekly pattern to whole timeline</button></div>'+
+  calendarHtml(id)+
+  '<h3>Your chosen dates and times</h3><p class="small">Change the time for any single date, or remove a date as an exception.</p>'+
+  '<div class="sel-list">'+(dates.length?dates.map(s=>'<div class="sel-row" data-date="'+s+'"><b>'+fmtDate(s)+'</b>'+
+   '<input type="time" class="d-start" value="'+st.dates[s].start+'" aria-label="Start '+s+'">'+
+   '<input type="time" class="d-end" value="'+st.dates[s].end+'" aria-label="End '+s+'">'+
+   '<button type="button" class="secondary-btn remove-date">Remove</button></div>').join(''):'<p class="muted">No dates chosen yet.</p>')+'</div>'+
   '<div class="role-actions">'+(i===1?'<button type="button" class="secondary-btn make-primary">Make this my primary role</button>':'')+
   '<button type="button" class="secondary-btn remove-role">Remove this role</button></div>';
   box.appendChild(sec);
@@ -234,30 +307,35 @@ function renderPanels(){
   sec.querySelector('.online').checked=!!st.online;
   sec.querySelector('.max').value=st.max||2;
   sec.querySelector('.skills').value=st.skills||'';
-  const wins=st.windows&&st.windows.length?st.windows:[{date:'',start:'10:00',end:'12:00'}];
-  wins.forEach(w=>{sec.querySelector('.windows').insertAdjacentHTML('beforeend',windowHtml());
-   const el=sec.querySelector('.windows').lastElementChild;
-   el.querySelector('.w-date').value=w.date||'';el.querySelector('.w-start').value=w.start||'10:00';el.querySelector('.w-end').value=w.end||'12:00';});
-  sec.querySelector('.add-window').onclick=()=>{sec.querySelector('.windows').insertAdjacentHTML('beforeend',windowHtml());bindRemove(sec);review()};
+  sec.querySelector('.def-start').value=st.defStart||'10:00';
+  sec.querySelector('.def-end').value=st.defEnd||'12:00';
+  const rerender=()=>{savePanels();renderPanels();review()};
+  sec.querySelectorAll('.day:not(.out)').forEach(b=>b.onclick=()=>{savePanels();const s=ensureState(id);
+   if(s.dates[b.dataset.date])delete s.dates[b.dataset.date];
+   else s.dates[b.dataset.date]={start:s.defStart,end:s.defEnd};rerender()});
+  sec.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{savePanels();const s=ensureState(id);const tool=b.dataset.tool;
+   if(tool==='clear')s.dates={};
+   else if(tool==='apply-time')Object.keys(s.dates).forEach(d=>s.dates[d]={start:s.defStart,end:s.defEnd});
+   else{const want=tool==='all'?[0,1,2,3,4,5,6]:tool==='weekends'?[0,6]:tool==='weekdays'?[1,2,3,4,5]:s.pattern;
+    allDates().forEach(d=>{if(want.includes(parseD(d).getUTCDay())&&!s.dates[d])s.dates[d]={start:s.defStart,end:s.defEnd}})}
+   rerender()});
+  sec.querySelectorAll('.remove-date').forEach(b=>b.onclick=()=>{savePanels();delete ensureState(id).dates[b.closest('.sel-row').dataset.date];rerender()});
   sec.querySelector('.remove-role').onclick=()=>toggleRole(id);
   const mp=sec.querySelector('.make-primary');
-  if(mp)mp.onclick=()=>{selected=[selected[1],selected[0]];renderRoles();renderPanels();review()};
-  bindRemove(sec);
-  sec.addEventListener('input',review);sec.addEventListener('change',review);
+  if(mp)mp.onclick=()=>{savePanels();selected=[selected[1],selected[0]];renderRoles();renderPanels();review()};
+  sec.addEventListener('input',()=>{savePanels();review()});sec.addEventListener('change',()=>{savePanels();review()});
  });
 }
-function bindRemove(scope){scope.querySelectorAll('.remove-window').forEach(b=>b.onclick=()=>{b.closest('.window').remove();review()})}
 function collect(){
  savePanels();
  const roleProfiles=selected.map(id=>{
-  const sec=document.querySelector('.role-panel[data-role="'+id+'"]');
-  const st=panelState[id]||{};
+  const st=ensureState(id);
+  const windows=Object.keys(st.dates).sort().map(date=>({date,start:st.dates[date].start,end:st.dates[date].end}));
   return {role:id,city:(st.city||'').trim(),online:!!st.online,skills:(st.skills||'').trim(),
-   maxPerWeek:Number(st.max||2),
-   windows:(st.windows||[]).filter(w=>w.date&&w.start&&w.end)};
+   maxPerWeek:Number(st.max||2),dates:windows.map(w=>w.date),windows};
  });
  const activities=[...actBox.querySelectorAll('input:checked')].map(x=>x.value);
- return {type:'buddyride_availability_submission',version:2,token,project,start,end,
+ return {type:'buddyride_availability_submission',version:3,token,project,start,end,wholeTimeline:true,updateAnytime:true,
   name:document.getElementById('name').value.trim(),
   timezone:document.getElementById('timezone').value,
   primaryRole:selected[0]||'',secondaryRole:selected[1]||'',
@@ -266,7 +344,7 @@ function collect(){
   maxPerWeek:roleProfiles.length?Math.max(...roleProfiles.map(r=>r.maxPerWeek),1):0,
   city:roleProfiles[0]?.city||'',online:roleProfiles.some(r=>r.online),
   notes:roleProfiles.map(r=>r.skills).filter(Boolean).join(' | '),
-  submittedAt:new Date().toISOString()};
+  lastUpdated:lastUpdated||new Date().toISOString(),submittedAt:new Date().toISOString()};
 }
 function validate(d){
  if(!d.primaryRole)return 'Choose your main role first. Primary role is required.';
@@ -274,10 +352,10 @@ function validate(d){
  if(!d.name)return 'Please add your name.';
  for(let i=0;i<d.roleProfiles.length;i++){
   const r=d.roleProfiles[i];
-  if(!r.windows.length)return i===0?'Add at least one available slot for your primary role.':'Add at least one available slot for your second role, or remove the second role.';
+  if(!r.windows.length)return i===0?'Choose at least one date for your primary role. Choose every date you can help during '+project+'.':'Choose at least one date for your second role, or remove the second role.';
   for(const w of r.windows){
-   if(w.date<start||w.date>end)return 'Slots must be inside '+project+' ('+start+' to '+end+').';
-   if(w.end<=w.start)return 'Each slot end time must be after its start time.';
+   if(w.date<start||w.date>end)return 'Dates must be inside '+project+' ('+start+' to '+end+').';
+   if(!w.start||!w.end||w.end<=w.start)return 'Each date end time must be after its start time.';
   }
  }
  return '';
@@ -294,7 +372,7 @@ function review(){
   '<b>Primary role required.</b><br><span class="small">Choose your main role first.</span>';
  document.getElementById('review').innerHTML='<pre>'+(d.roleProfiles.length?d.roleProfiles.map((r,i)=>
   (i===0?'Primary role (required): ':'Second role (optional): ')+byId[r.role].name+' · '+(r.city||'City not set')+(r.online?' · Online':'')+
-  '\n'+(r.windows.map(w=>w.date+' '+w.start+'-'+w.end).join('\n')||'No slots yet')).join('\n\n'):'No role chosen yet. Choose your main role first.')+'</pre>';
+  '\n'+(r.windows.length+' dates chosen: '+r.windows.map(w=>w.date+' '+w.start+'-'+w.end).join(', ')||'No dates yet')).join('\n\n'):'No role chosen yet. Choose your main role first.')+'</pre>';
  return d;
 }
 document.getElementById('name').addEventListener('input',review);
@@ -305,18 +383,20 @@ actBox.addEventListener('change',review);
  const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');const found=ROLES.find(r=>norm(r.name)===norm(name)||r.id===name.trim());
  if(found&&!selected.includes(found.id)&&selected.length<2)selected.push(found.id);
 });
+const restored=restore();
+if(restored){const s=document.getElementById('success');s.textContent='Welcome back. Your saved choices are loaded below. Update any dates, then save again. Last updated: '+(lastUpdated?new Date(lastUpdated).toLocaleString():'saved on this device')+'.';s.style.display='block'}
 renderRoles();renderPanels();review();
 function submissionText(d){
- return 'Hello Cephas Amoah,\n\nI confirm my '+project+' volunteer availability below.\n\n'+
+ return 'Hello Cephas Amoah,\n\nI confirm my '+project+' volunteer availability for the whole timeline below. I can update anytime with my private link.\n\n'+
  'BUDDYRIDE_AVAILABILITY_JSON_START\n'+JSON.stringify(d,null,2)+'\nBUDDYRIDE_AVAILABILITY_JSON_END\n\nThank you.';
 }
 function confirmSubmit(){
  const d=review(),err=validate(d);
  if(err){showError(err);if(!d.primaryRole)document.getElementById('rolesSection').scrollIntoView({behavior:'smooth'});return}
- hideError();
+ hideError();lastUpdated=new Date().toISOString();savePanels();persist();
  const subject='BUDDYRIDE_AVAILABILITY_SUBMISSION '+project+' '+d.name;
  location.href='mailto:buddyrideinc@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(submissionText(d));
- const s=document.getElementById('success');s.textContent='Your email app should open. Press send there to submit your confirmed slots.';s.style.display='block';
+ const s=document.getElementById('success');s.textContent='Saved. Your email app should open. Press send there to submit. You can reopen this same link anytime to update your dates.';s.style.display='block';
 }
 document.getElementById('confirm').onclick=confirmSubmit;
 document.getElementById('stickyConfirm').onclick=()=>{
