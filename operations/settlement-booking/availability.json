@@ -1,0 +1,448 @@
+{
+  "updatedAt": "2026-12-26T13:28:35.047603+00:00",
+  "source": "volunteers.json plus confirmed availability submissions, test excluded",
+  "volunteers": [
+    {
+      "name": "Addison Konlan",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "driver"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Anthony Dankwah",
+      "city": "Montréal",
+      "status": "Approved",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "communications_social"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Chigozie Aniche",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "web_tech_development"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Daniel Dikio",
+      "city": "",
+      "status": "Approved",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "outreach_people"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Edmund O Benefo",
+      "city": "Chicago",
+      "status": "Approved",
+      "portfolios": [
+        "driver"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Emmanuel Tettey",
+      "city": "Montreal",
+      "status": "Approved",
+      "portfolios": [
+        "creative_media",
+        "finance_fundraising"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Eric Dorkutso Ayitah",
+      "city": "Winnipeg",
+      "status": "Approved",
+      "portfolios": [
+        "welfare_welcome_settlement"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Evans Kumi",
+      "city": "Montreal",
+      "status": "Approved",
+      "portfolios": [
+        "driver",
+        "web_tech_development"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Favour Martina Ndu-Kanebi",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "communications_social"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Fokuo Naomi",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "communications_social",
+        "outreach_people"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Francis Ala Adjetey",
+      "city": "Winnipeg",
+      "status": "Approved",
+      "portfolios": [
+        "driver"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Gideon Aggrey",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "finance_fundraising"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Helena Owusu Ansah",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Horlali Gadzo",
+      "city": "Montreal",
+      "status": "Approved",
+      "portfolios": [
+        "creative_media"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Ibrahim Sabiku",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "communications_social",
+        "web_tech_development"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Ivy Oduro boateng",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "communications_social"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Joël Mongeon",
+      "city": "Sainte-Anne-de-Bellevue",
+      "status": "Approved",
+      "portfolios": [
+        "driver",
+        "operations_logistics"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "John Logosu",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "communications_social"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Joseph Ansong",
+      "city": "Accra",
+      "status": "Approved",
+      "portfolios": [
+        "driver",
+        "welfare_welcome_settlement"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Justina Achiaa Bonsu",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "communications_social"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Kofi Oduro",
+      "city": "",
+      "status": "Approved",
+      "portfolios": [
+        "finance_fundraising",
+        "web_tech_development"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Maxwell Enning",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "communications_social"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Oluwafemi Dare Adaramola",
+      "city": "Sainte-Anne-de-Bellevue",
+      "status": "Approved",
+      "portfolios": [
+        "driver",
+        "operations_logistics"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Oluwafemi Oke",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "operations_logistics"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Raphael Aidoo",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "driver",
+        "outreach_people"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Ray Johnson Konadu Adomako",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "finance_fundraising",
+        "web_tech_development"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Samira Eliasu",
+      "city": "Winnipeg, Manitoba",
+      "status": "Approved",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "creative_media"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Shaibu",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "driver"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Thomas Ohene Gyan",
+      "city": "",
+      "status": "Completed",
+      "portfolios": [
+        "welfare_welcome_settlement",
+        "communications_social"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    },
+    {
+      "name": "Yayra Tettey",
+      "city": "",
+      "status": "Approved",
+      "portfolios": [
+        "welfare_welcome_settlement"
+      ],
+      "windows": [],
+      "confirmed": false,
+      "languages": [],
+      "skills": [],
+      "weeklyCap": null,
+      "booked": []
+    }
+  ]
+}
