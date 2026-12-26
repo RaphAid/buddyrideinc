@@ -152,17 +152,21 @@ lang:'<path d="M4 6h9M8 4v2c0 5-3 9-6 11M6 9c2 4 6 8 10 10M13 20l4-9 4 9M14.5 16
 cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
 star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/>'};
 const ROLES=[
-{id:'driver_settlement',name:'Driver and Settlement Guidance',icon:'car',tag:'In person · City',desc:'Welcome students at the airport, drive them home, and help with first steps like bank, phone, SIN and transit.',task:'Weekly example: one airport pickup or settlement visit.',includes:['Driver','Settlement guidance'],legacy:['driver','settlement']},
-{id:'welfare_welcome',name:'Welfare and Welcome',icon:'heart',tag:'In person or online',desc:'Check in on new students, answer questions, and help their first days feel like home.',task:'Weekly example: welcome check-ins for arriving students.',includes:['Welfare','Welcome'],legacy:['welfare']},
-{id:'communications_social',name:'Communications and Social Media',icon:'mega',tag:'Online',desc:'Write warm messages and captions, plan posts, reply to comments, and help more students find BuddyRide.',task:'Weekly example: plan posts and draft one welcome message.',includes:['Communications','Social media'],legacy:['communications','social_media']},
+{id:'driver',name:'Driver',icon:'car',tag:'In person · City',desc:'Welcome students at the airport and drive them safely to their new home.',task:'Weekly example: one airport pickup.',includes:['Airport pickup','Driving'],legacy:['driver']},
+{id:'welfare_welcome_settlement',name:'Welfare, Welcome and Settlement Guidance',icon:'heart',tag:'In person or online',desc:'Check in on new students and help with first steps like bank, phone, SIN, transit and community.',task:'Weekly example: welcome check-ins or one settlement visit.',includes:['Welfare','Welcome','Settlement guidance','Welcome and settlement events'],legacy:['welfare','welcome','settlement','settlement_guidance']},
+{id:'communications_social',name:'Communications and Social Media',icon:'mega',tag:'Online',desc:'Write warm messages and captions, plan posts, reply to comments, and support translation.',task:'Weekly example: plan posts, draft one welcome message, or review a translation.',includes:['Communications','Social media','Translation support'],legacy:['communications','social_media','translation']},
 {id:'creative_media',name:'Creative Design and Media',icon:'palette',tag:'Online or in person',desc:'Design flyers and covers, take photos, and edit short videos that share real student stories.',task:'Weekly example: design one flyer or edit one short video.',includes:['Graphic design','Photography','Videography'],legacy:['graphic_design','photo_video']},
 {id:'operations_logistics',name:'Operations and Logistics',icon:'gear',tag:'Online or in person',desc:'Coordinate rides, rosters and weekly assignments so every student is covered.',task:'Weekly example: audit next week ride roster.',includes:['Operations','Logistics'],legacy:['operations_logistics']},
 {id:'finance_fundraising',name:'Finance and Fundraising',icon:'calc',tag:'Online',desc:'Track fuel and settlement costs, thank donors, and help grow support for free rides.',task:'Weekly example: reconcile expenses or prepare donor thank-yous.',includes:['Finance','Fundraising'],legacy:['finance','fundraising']},
-{id:'people_partnerships',name:'People and Partnerships',icon:'people',tag:'Online or in person',desc:'Support volunteers and connect with student groups, churches, universities and partners.',task:'Weekly example: check in with volunteers or contact partner groups.',includes:['Human resources','Volunteer support','Outreach','Partnerships'],legacy:['hr','outreach_partnerships']},
-{id:'tech_translation_events',name:'Tech, Translation and Events',icon:'code',tag:'Online or in person',desc:'Improve our pages and dashboard, translate messages, and help welcome events run smoothly.',task:'Weekly example: ship one page fix, review a translation, or prepare an event.',includes:['Tech and web','Translation','Event support'],legacy:['tech_web','translation','event_support']},
+{id:'outreach_people',name:'Outreach and People',icon:'people',tag:'Online or in person',desc:'Support volunteers and connect with student groups, churches, universities and partners.',task:'Weekly example: check in with volunteers or contact partner groups.',includes:['Outreach','Partnerships','Human resources','Volunteer support','Outreach and recruitment events'],legacy:['outreach','partnerships','hr','human_resources','outreach_partnerships','people']},
+{id:'web_tech_development',name:'Web and Tech Development',icon:'code',tag:'Online',desc:'Build and improve our website, dashboard and tools so students and volunteers are served well.',task:'Weekly example: ship one page or dashboard improvement.',includes:['Web development','Tech development'],legacy:['tech_web','web','tech']},
 {id:'other',name:'Other',icon:'star',tag:'Tell us more',desc:'Another skill that can help new students settle. The team will review it with you.',task:'Weekly example: agreed with the team.',includes:['Other skill'],legacy:['other']}];
-const LEGACY_TO_PORTFOLIO={driver:'driver_settlement',settlement:'driver_settlement',settlement_guidance:'driver_settlement',welfare:'welfare_welcome',welcome:'welfare_welcome',communications:'communications_social',social_media:'communications_social',graphic_design:'creative_media',photo_video:'creative_media',photography_videography:'creative_media',operations_logistics:'operations_logistics',finance:'finance_fundraising',fundraising:'finance_fundraising',hr:'people_partnerships',human_resources:'people_partnerships',outreach_partnerships:'people_partnerships',tech_web:'tech_translation_events',translation:'tech_translation_events',event_support:'tech_translation_events',other:'other'};
-const LEGACY_NAMES={'driver':'driver_settlement','settlement guidance':'driver_settlement','welfare':'welfare_welcome','welcome':'welfare_welcome','communications':'communications_social','social media':'communications_social','graphic design':'creative_media','photography / videography':'creative_media','photography/videography':'creative_media','photography':'creative_media','videography':'creative_media','operations / logistics':'operations_logistics','operations/logistics':'operations_logistics','finance':'finance_fundraising','fundraising':'finance_fundraising','hr':'people_partnerships','human resources':'people_partnerships','outreach / partnerships':'people_partnerships','outreach/partnerships':'people_partnerships','tech / web':'tech_translation_events','tech/web':'tech_translation_events','translation':'tech_translation_events','event support':'tech_translation_events','other':'other'};
+const LEGACY_TO_PORTFOLIO={driver:'driver',settlement:'welfare_welcome_settlement',settlement_guidance:'welfare_welcome_settlement',welfare:'welfare_welcome_settlement',welcome:'welfare_welcome_settlement',welfare_welcome:'welfare_welcome_settlement',communications:'communications_social',social_media:'communications_social',translation:'communications_social',graphic_design:'creative_media',photo_video:'creative_media',photography_videography:'creative_media',operations_logistics:'operations_logistics',finance:'finance_fundraising',fundraising:'finance_fundraising',hr:'outreach_people',human_resources:'outreach_people',people:'outreach_people',outreach:'outreach_people',partnerships:'outreach_people',outreach_partnerships:'outreach_people',people_partnerships:'outreach_people',tech_web:'web_tech_development',web:'web_tech_development',tech:'web_tech_development',tech_translation_events:'web_tech_development',other:'other'};
+const LEGACY_NAMES={'driver':'driver','settlement guidance':'welfare_welcome_settlement','settlement':'welfare_welcome_settlement','welfare':'welfare_welcome_settlement','welcome':'welfare_welcome_settlement','welfare and welcome':'welfare_welcome_settlement','communications':'communications_social','social media':'communications_social','translation':'communications_social','graphic design':'creative_media','photography / videography':'creative_media','photography/videography':'creative_media','photography':'creative_media','videography':'creative_media','operations / logistics':'operations_logistics','operations/logistics':'operations_logistics','finance':'finance_fundraising','fundraising':'finance_fundraising','hr':'outreach_people','human resources':'outreach_people','people':'outreach_people','outreach':'outreach_people','partnerships':'outreach_people','outreach / partnerships':'outreach_people','outreach/partnerships':'outreach_people','people and partnerships':'outreach_people','tech / web':'web_tech_development','tech/web':'web_tech_development','web and tech':'web_tech_development','other':'other'};
+const EXPAND_PORTFOLIO={'driver and settlement guidance':['driver','welfare_welcome_settlement'],'driver_settlement':['driver','welfare_welcome_settlement']};
+let pendingEventChoice=false;
+function isEventSupport(x){return ['event support','event_support','events'].includes(String(x||'').trim().toLowerCase())}
+function expandPortfolio(x){const k=String(x||'').trim().toLowerCase();if(isEventSupport(k)){pendingEventChoice=true;return[]}if(EXPAND_PORTFOLIO[k])return EXPAND_PORTFOLIO[k].slice();const id=mapPortfolio(x);return id?[id]:[]}
 function mapPortfolio(id){return byId[id]?id:(LEGACY_TO_PORTFOLIO[id]||LEGACY_NAMES[String(id||'').trim().toLowerCase()]||'')}
 const byId=Object.fromEntries(ROLES.map(r=>[r.id,r]));
 const ACTIVITY_OPTIONS=['Housing and documents','Study permit and university','Phone plan','Bank account','SIN and documents','Transit and winter basics','Health coverage','Groceries and community'];
@@ -195,6 +199,7 @@ function toggleRole(id){
   if(selected.length>=2){showError('You already chose two portfolios. Remove one first, then choose another. Primary portfolio is required, second is optional.');return}
   selected.push(id);
  }
+ if(['welfare_welcome_settlement','outreach_people'].includes(id))pendingEventChoice=false;
  hideError();renderRoles();renderPanels();review();
 }
 
@@ -230,14 +235,14 @@ function restore(){
  if(saved){try{data=JSON.parse(decodeURIComponent(escape(atob(saved.replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){}}
  if(!data){try{data=JSON.parse(localStorage.getItem(storageKey())||'null')}catch(e){}}
  if(!data)return false;
- if(Array.isArray(data.selected)&&data.selected.length)selected=[...new Set(data.selected.map(mapPortfolio).filter(Boolean))].slice(0,2);
+ if(Array.isArray(data.selected)&&data.selected.length)selected=[...new Set(data.selected.flatMap(expandPortfolio).filter(Boolean))].slice(0,2);
  if(data.name)document.getElementById('name').value=data.name;
  if(data.timezone)document.getElementById('timezone').value=data.timezone;
  (data.activities||[]).forEach(a=>{const x=[...actBox.querySelectorAll('input')].find(i=>i.value===a);if(x)x.checked=true});
- Object.entries(data.panelState||{}).forEach(([k,v])=>{const id=mapPortfolio(k);if(!id)return;if(!panelState[id])panelState[id]=v;else{panelState[id].dates={...(v.dates||{}),...(panelState[id].dates||{})};panelState[id].skills=[panelState[id].skills,v.skills].filter(Boolean).join(' | ')}});
+ Object.entries(data.panelState||{}).forEach(([k,v])=>{expandPortfolio(k).forEach(id=>{if(!panelState[id])panelState[id]=JSON.parse(JSON.stringify(v));else{panelState[id].dates={...(v.dates||{}),...(panelState[id].dates||{})};panelState[id].skills=[panelState[id].skills,v.skills].filter(Boolean).join(' | ')}})});
  // support dashboard roleProfiles prefill
- (data.roleProfiles||[]).forEach(r=>{const pid=mapPortfolio(r.role);if(!pid)return;if(!selected.includes(pid)&&selected.length<2)selected.push(pid);const st=ensureState(pid);st.city=r.city||'';st.online=!!r.online;st.max=r.maxPerWeek||2;st.skills=r.skills||'';
-  (r.windows||[]).forEach(w=>st.dates[w.date]={start:w.start,end:w.end})});
+ (data.roleProfiles||[]).forEach(r=>{expandPortfolio(r.portfolio||r.role).forEach(pid=>{if(!selected.includes(pid)&&selected.length<2)selected.push(pid);const st=ensureState(pid);st.city=r.city||'';st.online=!!r.online;st.max=r.maxPerWeek||2;st.skills=r.skills||'';
+  (r.windows||[]).forEach(w=>st.dates[w.date]={start:w.start,end:w.end})})});
  lastUpdated=data.lastUpdated||data.updatedAt||'';
  return true;
 }
@@ -324,7 +329,7 @@ function collect(){
    maxPerWeek:Number(st.max||2),dates:windows.map(w=>w.date),windows};
  });
  const activities=[...actBox.querySelectorAll('input:checked')].map(x=>x.value);
- return {type:'buddyride_availability_submission',version:4,portfolioModel:'8_combined_portfolios',token,project,start,end,wholeTimeline:true,updateAnytime:true,
+ return {type:'buddyride_availability_submission',version:5,portfolioModel:'8_portfolios_dec26_v2',token,project,start,end,wholeTimeline:true,updateAnytime:true,
   name:document.getElementById('name').value.trim(),
   timezone:document.getElementById('timezone').value,
   primaryRole:selected[0]||'',secondaryRole:selected[1]||'',primaryPortfolio:selected[0]||'',secondaryPortfolio:selected[1]||'',portfolios:selected.slice(),
@@ -368,13 +373,15 @@ document.getElementById('name').addEventListener('input',review);
 document.getElementById('timezone').addEventListener('change',review);
 actBox.addEventListener('change',review);
 // Prefill from link, primary first, no duplicates, max two
-(p.get('roles')||'').split('|').filter(Boolean).forEach(name=>{
- const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');const found=ROLES.find(r=>norm(r.name)===norm(name))||byId[mapPortfolio(name.trim())];
- if(found&&!selected.includes(found.id)&&selected.length<2)selected.push(found.id);
+(p.get('roles')||p.get('portfolios')||'').split('|').filter(Boolean).forEach(name=>{
+ const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');const exact=ROLES.find(r=>norm(r.name)===norm(name));
+ const ids=exact?[exact.id]:expandPortfolio(name.trim());
+ ids.forEach(id=>{if(!selected.includes(id)&&selected.length<2)selected.push(id)});
 });
 const restored=restore();
 if(restored){const s=document.getElementById('success');s.textContent='Welcome back. Your saved choices are loaded below. Update any dates, then save again. Last updated: '+(lastUpdated?new Date(lastUpdated).toLocaleString():'saved on this device')+'.';s.style.display='block'}
 renderRoles();renderPanels();review();
+if(pendingEventChoice){const e=document.getElementById('error');e.innerHTML='Events now sit with Welfare or Outreach, depending on the type. Student welcome, settlement and community events: choose <b>Welfare, Welcome and Settlement Guidance</b>. Partnership, recruitment and public events: choose <b>Outreach and People</b>.';e.style.display='block'}
 function submissionText(d){
  return 'Hello Cephas Amoah,\n\nI confirm my '+project+' volunteer availability for the whole timeline below. I can update anytime with my private link.\n\n'+
  'BUDDYRIDE_AVAILABILITY_JSON_START\n'+JSON.stringify(d,null,2)+'\nBUDDYRIDE_AVAILABILITY_JSON_END\n\nThank you.';
