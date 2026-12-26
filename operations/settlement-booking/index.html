@@ -231,7 +231,7 @@ function renderChoice(kind){
  hits.sort((a,b)=>((b.v.portfolios[0]===portfolio)-(a.v.portfolios[0]===portfolio))||((a.v.weeklyCount||0)-(b.v.weeklyCount||0)));
  if(hits.length){
   box.innerHTML=hits.map(({v,w})=>{
-   const alsoBoth=(v.portfolios||[]).includes('driver')&&(v.portfolios||[]).includes('welfare_welcome_settlement');
+   const alsoBoth=!!volMatches(v,dt,mode,cityv,'driver')&&!!volMatches(v,dt,mode,cityv,'welfare_welcome_settlement');
    const isChosen=chosen&&chosen.name===v.name;
    const otherChosen=isDriver?(selectedVolunteer&&selectedVolunteer.name===v.name):(selectedDriver&&selectedDriver.name===v.name);
    return '<button type="button" class="vol'+(isChosen?' sel':'')+'" data-vol="'+esc(v.name)+'"><b>'+esc(v.name)+'</b><span>'+esc((v.portfolios||[]).map(x=>PORTFOLIO_LABEL[x]||x).join(' · '))+'</span><span>Available '+esc(w.date)+' '+esc(w.start)+' to '+esc(w.end)+' · '+esc(w.mode==='online'?'Online':(w.city||v.city||cityv))+'</span>'+((v.languages||[]).length?'<span>Languages: '+esc(v.languages.join(', '))+'</span>':'')+((v.skills||[]).length?'<span>Skills: '+esc([].concat(v.skills).join(', '))+'</span>':'')+(alsoBoth?'<span class="chip">Available as driver and settlement volunteer</span>':'')+(otherChosen?'<span class="chip">Also chosen as your '+(isDriver?'settlement volunteer':'driver')+'</span>':'')+'<span class="chip">'+(isChosen?'Chosen '+label:'Tap to choose as '+label)+'</span></button>'}).join('');
