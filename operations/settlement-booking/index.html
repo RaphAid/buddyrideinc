@@ -28,6 +28,10 @@ button{display:block;width:100%;text-align:center;border-radius:999px;padding:15
 pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;border-radius:14px;padding:16px;line-height:1.55}
 .slotrow{display:flex;gap:8px;flex-wrap:wrap}.slot{width:auto;margin:0;background:#fff;color:#000;border:2px solid #123a5c;padding:11px 15px}
 .slot.sel{background:#08294a;color:#fff;border-color:#08294a}
+.vol{display:block;width:100%;text-align:left;background:#fff;border:3px solid #cbdceb;border-radius:18px;padding:16px;margin:10px 0;color:#102a43}
+.vol.sel{border-color:#15803d;background:#f0fdf4}.vol b{color:#08294a;font-size:17px}.vol span{display:block;color:#243b53;line-height:1.55;font-size:14px;margin-top:4px}
+.chip{display:inline-block;background:#e7f8ec;color:#065f46;border:2px solid #48a064;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:900;margin:4px 4px 0 0}
+.suggest{width:auto;display:inline-block;margin:6px 6px 0 0;background:#fff;color:#000;border:2px solid #123a5c;padding:10px 14px}
 </style></head><body>
 <header><div class="logo">Buddy<span>Ride</span></div><div class="kicker">FREE AIRPORT RIDES · SETTLEMENT GUIDANCE</div></header>
 <main>
@@ -42,6 +46,13 @@ pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;bor
 <p class="muted">This shows the latest status sent with your private link.</p>
 <div id="parties"></div></section>
 
+<section class="card"><h2>Who is making this booking?</h2>
+<p class="muted">Start typing the student name and choose it. If the name is not there, type the full name.</p>
+<label for="bookingPerson">Name of the person making the booking (required)</label>
+<input id="bookingPerson" list="riderList" autocomplete="off" placeholder="Search student name">
+<datalist id="riderList"></datalist>
+<p class="small" id="riderHint">Choosing a name fills the city, driver and welfare volunteer when we know them.</p></section>
+
 <section class="card"><h2>1. Choose your settlement activities</h2>
 <p class="muted">Tap to add or remove activities. You can choose more than one for the same visit.</p>
 <div class="acts" id="acts"></div></section>
@@ -53,11 +64,19 @@ pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;bor
 <div><label for="time">Suggest a start time</label><input type="time" id="time"></div></div>
 <label for="timezone">Timezone</label><select id="timezone">
 <option>America/Toronto</option><option>America/Winnipeg</option><option>America/Edmonton</option><option>America/Vancouver</option><option>America/Halifax</option><option>UTC</option></select>
+<div class="grid"><div><label for="locationMode">Online or in person?</label><select id="locationMode"><option value="in_person">In person</option><option value="online">Online</option></select></div>
+<div><label for="bookingCity">City</label><select id="bookingCity"><option>Montreal</option><option>Toronto</option><option>Winnipeg</option><option>Guelph</option><option>Edmonton</option><option>Vancouver</option><option>Halifax</option><option>Other</option></select></div></div>
 <label for="place">Meeting place</label><input id="place" placeholder="Example: Downtown, near your home, or online">
 <label for="note">Note for the team (optional)</label><textarea id="note" rows="3" placeholder="Example: I finish class at 11. Downtown works best."></textarea>
 </section>
 
-<section class="card"><h2>3. Review and send your answer</h2>
+<section class="card"><h2>3. Choose your settlement volunteer</h2>
+<p class="muted">These volunteers said they are available on your chosen date and time, in your city or online. Choose one. Your driver and welfare volunteer stay copied.</p>
+<div id="volunteers"><p class="muted">Choose a date and time above first.</p></div>
+<button class="secondary" id="teamAssignBtn" type="button">Ask the team to assign a volunteer for me</button>
+</section>
+
+<section class="card"><h2>4. Review and send your answer</h2>
 <div id="review"></div>
 <button class="primary" id="bookBtn" type="button">Book these activities and this time</button>
 <button class="secondary" id="confirmBtn" type="button">Confirm this plan</button>
@@ -119,7 +138,7 @@ function partiesList(){
  const out=[{role:'student',name:student||'Student',status:p.get('status_student')||'pending'},
   {role:'driver',name:p.get('driver')||data.driver||'Driver',status:p.get('status_driver')||'pending'},
   {role:'welfare',name:p.get('welfare')||data.welfare||'Welfare volunteer',status:p.get('status_welfare')||'pending'}];
- const sv=p.get('settlement')||data.settlementVolunteer||data.settlement||'';
+ const sv=(selectedVolunteer&&selectedVolunteer.name)||p.get('settlement')||data.settlementVolunteer||data.settlement||'';
  if(sv)out.push({role:'settlement',name:sv,status:p.get('status_settlement')||'pending'});
  return out;
 }
@@ -140,30 +159,102 @@ function renderSlots(){
  $('slots').innerHTML=slots.length?slots.map(s=>'<button type="button" class="slot'+(s===chosenSlot?' sel':'')+'" data-s="'+esc(s)+'">'+esc(s)+'</button>').join(''):'<p class="muted">No suggested times were sent with this link. Suggest a date and time below.</p>';
  document.querySelectorAll('.slot').forEach(el=>el.onclick=()=>{chosenSlot=el.dataset.s;render()});
 }
+
+let ridersIndex=[],availIndex=[],selectedVolunteer=null,teamAssign=false;
+const PORTFOLIO_LABEL={welfare_welcome_settlement:'Welfare, Welcome and Settlement Guidance',driver:'Driver',communications_social:'Communications and Social Media',creative_media:'Creative Design and Media',operations_logistics:'Operations and Logistics',finance_fundraising:'Finance and Fundraising',outreach_people:'Outreach and People',web_tech_development:'Web and Tech Development'};
+function normName(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+function cityKey(s){s=normName(s);for(const c of ['montreal','toronto','winnipeg','guelph','edmonton','vancouver','halifax','hamilton','ottawa','calgary'])if(s.includes(c))return c;return s}
+async function loadIndexes(){
+ try{const r=await fetch('riders.json');if(r.ok)ridersIndex=(await r.json()).riders||[]}catch(e){}
+ try{const r=await fetch('availability.json');if(r.ok)availIndex=(await r.json()).volunteers||[]}catch(e){}
+ if(Array.isArray(data.riders))ridersIndex=data.riders.concat(ridersIndex);
+ if(Array.isArray(data.availability))availIndex=data.availability.concat(availIndex);
+ if(Array.isArray(data.availableVolunteers))availIndex=data.availableVolunteers.concat(availIndex);
+ $('riderList').innerHTML=ridersIndex.map(r=>'<option value="'+esc(r.name)+'">'+esc(r.city||'')+'</option>').join('');
+ if(student&&!$('bookingPerson').value)$('bookingPerson').value=student;
+ if(city)$('bookingCity').value=[...$('bookingCity').options].some(o=>o.value===city)?city:'Other';
+ applyRider();render();
+}
+function applyRider(){
+ const r=ridersIndex.find(x=>normName(x.name)===normName($('bookingPerson').value));
+ if(r){if(r.city&&[...$('bookingCity').options].some(o=>o.value===r.city))$('bookingCity').value=r.city;
+  $('riderHint').textContent='Found: '+r.name+(r.city?', '+r.city:'')+(r.driver?', driver '+r.driver:'')+(r.welfare?', welfare '+r.welfare:'')+'.';}
+ else $('riderHint').textContent=$('bookingPerson').value?'Name not in the list yet. That is fine, we will match it when you send.':'Choosing a name fills the city, driver and welfare volunteer when we know them.';
+ return r||null;
+}
+function chosenDateTime(){
+ if($('date').value&&$('time').value)return{date:$('date').value,time:$('time').value};
+ const m=String(chosenSlot||'').match(/(\d{4}-\d{2}-\d{2})[ T](\d{1,2}:\d{2})/);
+ return m?{date:m[1],time:m[2].padStart(5,'0')}:null;
+}
+function mins(t){const[a,b]=String(t||'0:0').split(':').map(Number);return a*60+b}
+function volMatches(v,dt,mode,cityv){
+ if(!(v.portfolios||[]).includes('welfare_welcome_settlement'))return null;
+ for(const w of v.windows||[]){
+  if(w.date!==dt.date)continue;
+  if(!(mins(w.start)<=mins(dt.time)&&mins(dt.time)<mins(w.end)))continue;
+  const wmode=w.mode||'in_person';
+  if(mode==='online'&&wmode!=='online'&&wmode!=='both')continue;
+  if(mode==='in_person'&&wmode==='online')continue;
+  if(mode==='in_person'&&cityKey(w.city||v.city)!==cityKey(cityv))continue;
+  const booked=(v.booked||[]).some(b=>b.date===dt.date&&mins(b.start)<mins(dt.time)+60&&mins(dt.time)<mins(b.end));
+  if(booked)continue;
+  if(v.weeklyCap&&v.weeklyCount>=v.weeklyCap)continue;
+  return w;
+ }
+ return null;
+}
+function renderVolunteers(){
+ const box=$('volunteers'),dt=chosenDateTime(),mode=$('locationMode').value,cityv=$('bookingCity').value;
+ if(!dt){box.innerHTML='<p class="muted">Choose a date and time above first, then available volunteers will show here.</p>';return}
+ const hits=[];
+ for(const v of availIndex){const w=volMatches(v,dt,mode,cityv);if(w)hits.push({v,w})}
+ hits.sort((a,b)=>((b.v.portfolios[0]==='welfare_welcome_settlement')-(a.v.portfolios[0]==='welfare_welcome_settlement'))||((a.v.weeklyCount||0)-(b.v.weeklyCount||0)));
+ if(hits.length){
+  box.innerHTML=hits.map(({v,w},i)=>'<button type="button" class="vol'+(selectedVolunteer&&selectedVolunteer.name===v.name?' sel':'')+'" data-vol="'+esc(v.name)+'"><b>'+esc(v.name)+'</b><span>'+esc((v.portfolios||[]).map(x=>PORTFOLIO_LABEL[x]||x).join(' · '))+'</span><span>Available '+esc(w.date)+' '+esc(w.start)+' to '+esc(w.end)+' · '+esc(w.mode==='online'?'Online':(w.city||v.city||cityv))+'</span>'+((v.languages||[]).length?'<span>Languages: '+esc(v.languages.join(', '))+'</span>':'')+((v.skills||[]).length?'<span>Skills: '+esc([].concat(v.skills).join(', '))+'</span>':'')+'<span class="chip">'+(selectedVolunteer&&selectedVolunteer.name===v.name?'Chosen volunteer':'Tap to choose')+'</span></button>').join('');
+  box.querySelectorAll('[data-vol]').forEach(el=>el.onclick=()=>{const h=hits.find(x=>x.v.name===el.dataset.vol);selectedVolunteer={name:h.v.name,city:h.v.city||cityv,portfolios:h.v.portfolios,window:h.w};teamAssign=false;render()});
+  return;
+ }
+ selectedVolunteer=null;
+ const near=[];
+ for(const v of availIndex){if(!(v.portfolios||[]).includes('welfare_welcome_settlement'))continue;
+  for(const w of v.windows||[]){if(mode==='in_person'&&cityKey(w.city||v.city)!==cityKey(cityv))continue;
+   near.push({name:v.name,date:w.date,start:w.start,end:w.end})}}
+ near.sort((a,b)=>Math.abs(new Date(a.date)-new Date(dt.date))-Math.abs(new Date(b.date)-new Date(dt.date)));
+ const sug=near.slice(0,3);
+ box.innerHTML='<div class="notice">No settlement volunteer has confirmed availability for '+esc(dt.date)+' at '+esc(dt.time)+' in '+esc(mode==='online'?'online':cityv)+' yet.'+(sug.length?' Nearest available times:':'')+'</div>'+
+  sug.map(s=>'<button type="button" class="suggest" data-d="'+esc(s.date)+'" data-t="'+esc(s.start)+'">'+esc(s.date)+' '+esc(s.start)+' with '+esc(s.name)+'</button>').join('')+
+  '<p class="small">Or tap Ask the team to assign below, and the team will match you.</p>';
+ box.querySelectorAll('.suggest').forEach(el=>el.onclick=()=>{$('date').value=el.dataset.d;$('time').value=el.dataset.t;chosenSlot='';render()});
+}
+
 function payload(action){
  const acts=[...selected];
  const proposed=($('date').value||$('time').value)?{date:$('date').value,time:$('time').value,timezone:$('timezone').value}:null;
  return {type:'buddyride_settlement_booking',version:1,token:token,action:action,partyRole:partyRole,
-  student:student,city:city,appointmentVersion:version,test:test,
+  student:student,bookingPerson:$('bookingPerson').value.trim(),city:$('bookingCity').value,locationMode:$('locationMode').value,selectedVolunteer:selectedVolunteer,teamAssign:teamAssign,appointmentVersion:version,test:test,
   activities:acts,activityNames:acts.map(id=>byId[id].name),
   slot:chosenSlot||'',proposedTime:proposed,timezone:$('timezone').value,
   place:$('place').value.trim(),note:$('note').value.trim(),
   parties:partiesList(),submittedAt:new Date().toISOString()};
 }
+function render(){review()}
 function review(){
- renderActs();renderSlots();renderParties();
+ renderActs();renderSlots();renderVolunteers();renderParties();
  const d=payload('review');const mins=d.activities.reduce((n,id)=>n+byId[id].mins,0);
- $('review').innerHTML='<pre>Answering as: '+(roleLabel[partyRole]||partyRole)+
+ $('review').innerHTML='<pre>Booking person: '+(d.bookingPerson||'Not added yet')+'\nAnswering as: '+(roleLabel[partyRole]||partyRole)+
   '\nActivities: '+(d.activityNames.join(', ')||'None chosen yet')+
   '\nTime needed: '+(mins?mins+' minutes':'Not set')+
   '\nChosen time: '+(d.slot||'None chosen yet')+
   (d.proposedTime?'\nSuggested new time: '+d.proposedTime.date+' '+d.proposedTime.time+' '+d.proposedTime.timezone:'')+
-  '\nPlace: '+(d.place||'To be agreed')+'</pre>';
+  '\nPlace: '+(d.place||'To be agreed')+'\nSettlement volunteer: '+(d.selectedVolunteer?d.selectedVolunteer.name:(d.teamAssign?'Team to assign':'Not chosen yet'))+'</pre>';
  return d;
 }
 function showError(m){const e=$('error');e.textContent=m;e.style.display='block';e.scrollIntoView({behavior:'smooth',block:'center'})}
 function validate(action,d){
  if(!token)return 'This private link is missing its booking code. Please open the full link from your BuddyRide email, or reply to that email for help.';
+ if(!d.bookingPerson)return 'Add the name of the person making the booking first.';
+ if(action==='book'&&partyRole==='student'&&!d.selectedVolunteer&&!d.teamAssign)return 'Choose an available settlement volunteer, or tap Ask the team to assign.';
  if(action!=='decline'&&!d.activities.length)return 'Choose at least one settlement activity first.';
  if(action==='book'&&!d.slot&&!d.proposedTime)return 'Choose a suggested time, or suggest a date and time.';
  if(action==='propose'&&!d.proposedTime&&!d.slot)return 'Suggest a date and time first.';
@@ -188,6 +279,7 @@ $('proposeBtn').onclick=()=>send('propose');
 $('declineBtn').onclick=()=>send('decline');
 $('copyBtn').onclick=async()=>{const d=payload('book'),err=validate('book',d);if(err){showError(err);return}
  await navigator.clipboard.writeText(submissionText(d));alert('Your answer is copied. Email it to buddyrideinc@gmail.com.');};
-['date','time','timezone','place','note'].forEach(id=>$(id).addEventListener('input',review));
-review();
+['date','time','timezone','place','note','bookingPerson','bookingCity','locationMode'].forEach(id=>$(id).addEventListener('input',()=>{applyRider();review()}));
+$('teamAssignBtn').onclick=()=>{teamAssign=true;selectedVolunteer=null;render()};
+review();loadIndexes();
 </script></body></html>
