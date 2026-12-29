@@ -23,7 +23,7 @@ h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.04em;margin:2
 section{padding:76px 0}.kicker{color:#71851f;font-weight:950;letter-spacing:.14em;text-transform:uppercase;font-size:13px}h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.035em;margin:12px 0 14px}.sub{color:#5a7189;font-size:18px;line-height:1.65;max-width:760px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}.icon{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:27px;background:linear-gradient(135deg,var(--br-mist),#eef8cf);margin-bottom:16px}
 .card h3{margin:0 0 9px;font-size:21px}.card p{color:#5a7189;line-height:1.6;margin:0}
-.winter{background:var(--br-navy);color:#fff;border-radius:36px;padding:44px;position:relative;overflow:hidden}.winter:before{content:"✈";position:absolute;right:28px;top:8px;font-size:150px;opacity:.10;transform:rotate(18deg)}
+.winter{background:var(--br-navy);color:#fff;border-radius:36px;padding:44px;position:relative;overflow:hidden}
 .winter .sub{color:#c9d9e8}.cities{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.city{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);padding:10px 15px;border-radius:999px;font-weight:850}
 .pgwp{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:32px}.step{background:#fff;border:1px solid var(--br-sky);border-radius:22px;padding:20px;transition:.25s}.step:hover{transform:translateY(-5px);border-color:var(--br-green)}.step b{color:var(--br-blue)}.step p{color:#5a7189;line-height:1.5}
 .volunteer{background:linear-gradient(135deg,#eef8cf,var(--br-mist));border-radius:36px;padding:44px;text-align:center}
@@ -54,7 +54,7 @@ footer{background:#f1f1f1;padding:48px 0 34px;text-align:center;color:#666}foote
 .field select,.field input{width:100%;border:0;background:transparent;font:inherit;font-size:20px;font-weight:800;color:#111;outline:none}
 .book-btn{display:block;text-align:center;background:#0d2f45;color:#fff;border-radius:18px;padding:19px;font-size:20px;font-weight:950;margin-top:18px}
 .book-btn:hover{background:#9db637;color:#0d2f45}
-.route-plane{position:absolute;z-index:1;top:18%;left:-5%;font-size:42px;animation:fly 9s linear infinite;filter:drop-shadow(0 8px 16px rgba(0,0,0,.3))}
+
 @keyframes fly{to{transform:translateX(115vw) translateY(-70px) rotate(8deg)}}
 @media(max-width:900px){.hero-shade{background:linear-gradient(180deg,rgba(6,26,40,.28) 0%,rgba(6,26,40,.72) 34%,rgba(6,26,40,.92) 62%,rgba(6,26,40,.94) 100%)}.hero-inner{grid-template-columns:1fr;align-items:end;padding-top:220px}.hero-copy{padding-bottom:0}.booking{padding:28px 24px}}
 
@@ -98,7 +98,7 @@ section{padding:clamp(64px,9vw,112px) 0}
 footer .social{margin-top:12px}footer .social a{width:38px;height:38px}
 .footer-grid{gap:22px;padding-bottom:24px}.footer-bottom{padding:16px 0 20px}
 @media(max-width:620px){.footer-brand img{width:155px}.footer-bottom{padding-bottom:84px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.hero-video{animation:none}.route-plane{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.hero-video{animation:none}}
 /* United form: same fields as Google Form, multi-step, mobile first */
 .booking{max-height:min(860px,calc(100svh - 110px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .stepdots{display:flex;gap:8px;margin:18px 0 6px}.stepdots i{height:6px;flex:1;border-radius:99px;background:var(--br-sky)}.stepdots i.on{background:var(--br-green)}
@@ -387,6 +387,29 @@ footer .social{margin-top:12px}footer .social a{width:38px;height:38px}
 .terms-dialog::backdrop{background:rgba(7,28,42,.68);backdrop-filter:blur(5px)}.terms-dialog-inner{padding:28px;overflow:auto;max-height:88vh}.terms-dialog h2{margin:0 42px 12px 0}.terms-dialog h3{color:#0d2f45;margin:22px 0 6px}.terms-dialog p,.terms-dialog li{color:#40566f;line-height:1.6}
 .terms-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:#eef6fb;color:#0d2f45;font-size:22px;font-weight:900;cursor:pointer}
 .terms-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.terms-actions a,.terms-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 20px;border-radius:999px;font-weight:900;text-decoration:none;cursor:pointer}.terms-actions a{background:#0d2f45;color:#fff}.terms-actions button{border:2px solid #0d2f45;background:#fff;color:#0d2f45}
+
+/* Simple steps + collapsible + slim side pane, Dec 29 */
+.simple-steps{background:#fff;color:#0d2f45;border-radius:24px;padding:22px;margin-top:26px;box-shadow:0 18px 44px rgba(6,26,40,.28)}
+.simple-steps h3{margin:0 0 16px;font-size:20px}
+.simple-steps ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.simple-steps li{display:flex;gap:14px;padding:13px 0;border-top:1px solid #e3edf4;align-items:flex-start}
+.simple-steps li:first-child{border-top:0;padding-top:2px}
+.simple-steps .n{flex:none;width:34px;height:34px;border-radius:50%;background:#0d2f45;color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+.simple-steps li:nth-child(2) .n{background:#9db637}.simple-steps li:nth-child(3) .n{background:#5dafd4}
+.simple-steps b{display:block;font-size:17px}.simple-steps p{margin:2px 0 0;color:#52687c;font-size:15px;line-height:1.45}
+.collapse-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0d2f45;color:#fff;border:0;border-radius:16px;padding:16px 18px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;text-align:left;min-height:56px}
+.collapse-toggle .chev{font-size:20px;transition:transform .25s}
+.collapse-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.collapsible-body[hidden]{display:none!important}
+.booking .collapse-toggle{background:#eef6fb;color:#0d2f45;margin-bottom:14px}
+form.onscreen .collapse-toggle{margin-bottom:16px}
+.sidepane{width:min(300px,86vw)!important}
+.side-simple{padding:10px 14px 18px;display:grid;gap:2px;overflow:auto}
+.side-simple a{display:flex;align-items:center;min-height:52px;padding:10px 14px;border-radius:14px;font-weight:750;color:#0d2f45;text-decoration:none;font-size:17px}
+.side-simple a:hover,.side-simple a:focus{background:#eef6fb}
+.side-simple a.admin{margin-top:14px;background:#0d2f45;color:#fff;justify-content:center}
+.side-simple .side-note{padding:12px 14px 4px;color:#6b7f92;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:640px){.simple-steps{padding:18px}.simple-steps b{font-size:16px}}
 </style><style id="plain-colors-v1">
 /* Plain BuddyRide solid colours, Raphael Dec 29: fewer gradients */
 :root{--plain-navy:#0d2f45;--plain-blue:#5dafd4;--plain-green:#9db637;--plain-lime:#d9f08a;--plain-mist:#eef6fb;--plain-sky:#c6dcea}
@@ -432,44 +455,31 @@ footer{background:#f4f4f4!important}
 .role-meta span{background:var(--plain-mist);color:var(--plain-navy);border:1px solid var(--plain-sky);border-radius:999px;padding:7px 11px;font-size:13px;font-weight:800}
 .role-meta span.time{background:#eef8cf;border-color:#cfe09a}
 .apply-btn{width:100%;min-height:54px;margin-top:4px}
-</style></head><body>
+</style><style id="hero-arrival-sequence">.hero-video{height:min(100svh,980px);object-position:34% 38%;animation:none}.hero-shade{height:min(100svh,980px)}.hero-shade{background:linear-gradient(90deg,rgba(6,26,40,.82) 0%,rgba(9,38,58,.68) 42%,rgba(13,47,69,.34) 72%,rgba(13,47,69,.16) 100%),linear-gradient(0deg,rgba(6,26,40,.82) 0%,rgba(6,26,40,.34) 46%,transparent 74%)!important}@media(max-width:900px){.hero-video,.hero-shade{height:640px}.hero-video{object-position:12% 50%}.hero-shade{background:linear-gradient(180deg,rgba(6,26,40,.10) 0%,rgba(6,26,40,.18) 24%,rgba(6,26,40,.52) 48%,rgba(6,26,40,.80) 72%,rgba(6,26,40,.94) 100%)!important}}</style></head><body>
 <div class="preview">Preview only, not deployed</div>
 <nav><div class="wrap nav"><button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sidePane"><span></span><span></span><span></span></button><a class="brand" href="#" aria-label="BuddyRide home"><img src="buddyride-logo-transparent.png" alt="BuddyRide"></a>
 <div class="links"><a href="#winter">Winter 2027</a><a href="#settlement">Settlement</a><a href="learn.html">Learn</a><a href="#volunteer">Volunteer</a></div>
-<a class="btn primary" href="#rideForm">Book a ride</a></div></nav><div class="side-scrim" id="sideScrim"></div><aside class="sidepane" id="sidePane" aria-label="Site menu" aria-hidden="true"><div class="side-head"><img src="buddyride-logo-transparent.png" alt="BuddyRide"><button class="side-close" id="sideClose" aria-label="Close menu">✕</button></div><div class="side-hero"><div class="side-hero-top"><img src="gallery/pickup-1.jpg" alt="BuddyRide pickup"><div><b>Welcome to BuddyRide</b><small>Free airport rides and settlement guidance, from a friend you have not met yet.</small></div></div><div class="side-stats"><span><strong>52</strong>rides done</span><span><strong>30</strong>volunteers</span><span><strong>Live</strong>Winter 2027</span></div></div><div class="side-scroll"><a class="side-book" href="index.html#rideForm">Book your free pickup</a><div class="side-sec open"><button type="button" aria-expanded="true"><span class="side-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 5l9 4.5-9 4.5Z"/><path d="M6.5 11.5V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5"/><path d="M21 9.5V15"/></svg></span><span class="side-label">Students</span><span class="chev">⌄</span></button><div class="side-panel"><a href="index.html" aria-current="page">Home</a><a href="index.html#rideForm">Book a ride</a><a href="index.html#settlementForm">Book settlement slots</a><a href="index.html#settlement">Settlement guidance</a><a href="index.html#safety">Safety</a><a href="track.html">Track your ride</a><a href="learn.html">Learn with BuddyRide</a></div></div><div class="side-sec"><button type="button" aria-expanded="false"><span class="side-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.7-3.4 2.8-5 5.5-5s4.8 1.6 5.5 5"/><path d="M16 5.4a3.2 3.2 0 0 1 0 5.8M17.8 15.4c1.7.7 2.7 2.2 3.2 4.6"/></svg></span><span class="side-label">Volunteers</span><span class="chev">⌄</span></button><div class="side-panel"><a href="index.html#volunteerForm">Become a buddy</a><a href="index.html#volunteer">Volunteer slots</a><a href="meet-team.html">Meet the team</a></div></div><div class="side-sec"><button type="button" aria-expanded="false"><span class="side-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="side-label">About BuddyRide</span><span class="chev">⌄</span></button><div class="side-panel"><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="index.html#winter">Winter 2027</a><a href="index.html#how">How it works</a></div></div><div class="side-sec"><button type="button" aria-expanded="false"><span class="side-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12.4V14"/><path d="M12 17.5h.01"/></svg></span><span class="side-label">Help</span><span class="chev">⌄</span></button><div class="side-panel"><a href="help.html">Help and FAQ</a><a href="help.html#contact">Contact</a><a href="admin.html">Team sign in (admin only)</a></div></div></div><div class="side-foot">No account needed to book.<br><a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a></div></aside>
+<a class="btn primary" href="#rideForm">Book a ride</a></div></nav><div class="side-scrim" id="sideScrim"></div><aside class="sidepane" id="sidePane" aria-label="Site menu" aria-hidden="true"><div class="side-head"><img src="buddyride-logo-transparent.png" alt="BuddyRide"><button class="side-close" id="sideClose" aria-label="Close menu">✕</button></div><nav class="side-simple"><div class="side-note">Explore BuddyRide</div><a href="index.html" aria-current="page">Home</a><a href="meet-team.html">Meet the Team</a><a href="learn.html">Learn with BuddyRide</a><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="help.html">Help and FAQ</a><a href="terms.html">Terms and consent</a><a class="admin" href="admin.html">Team sign in</a></nav></aside>
 
 <header class="hero">
 <video class="hero-video" id="heroVideo" autoplay muted loop playsinline poster="airport-poster.jpg"><source src="airport-bg.mp4" type="video/mp4"></video>
-<div class="hero-shade"></div><div class="route-plane">✈️</div>
+<div class="hero-shade"></div>
 <button class="pause" id="pauseBtn" aria-label="Pause background video">❚❚</button>
 <div class="wrap hero-inner">
 <div class="hero-copy">
-<div class="pill">✈ Winter 2027 is live: Dec 10 to Jan 31</div>
+<div class="pill">Winter 2027 is live: Dec 10 to Jan 31</div>
 <h1>Free airport rides <span>and</span> <em>settlement guidance.</em></h1>
 <p class="lead">A free ride from the airport, from a friend you haven't met yet. 52 rides completed, 30 volunteers, coming to Canada and the USA.</p>
-<div class="journey" id="journeyCard" aria-label="Airport to home to settled">
-<div class="journey-head"><small>Your arrival journey</small><span class="journey-live"><i></i> Buddy matched</span></div>
-<div class="journey-map" aria-hidden="true"><svg viewBox="0 0 600 110" preserveAspectRatio="none">
-<defs><linearGradient id="routeGradient" x1="0" x2="1"><stop offset="0" stop-color="#5dafd4"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#d9f08a"/></linearGradient></defs>
-<g class="map-grid"><path d="M0 28H600M0 58H600M0 88H600M100 0V110M220 0V110M340 0V110M460 0V110"/></g>
-<path class="route-track" d="M52 82 C170 18,250 104,340 48 S500 22,552 62"/>
-<path class="route-flow" d="M52 82 C170 18,250 104,340 48 S500 22,552 62"/>
-<circle class="map-halo" cx="52" cy="82" r="15"/><circle class="map-pin" cx="52" cy="82" r="7"/>
-<circle class="map-halo" cx="340" cy="48" r="15"/><circle class="map-pin" cx="340" cy="48" r="7"/>
-<circle class="map-halo" cx="552" cy="62" r="15"/><circle class="map-pin" cx="552" cy="62" r="7"/>
-<circle r="6" fill="#d9f08a" stroke="#0d2f45" stroke-width="3"><animateMotion dur="5.5s" repeatCount="indefinite" path="M52 82 C170 18,250 104,340 48 S500 22,552 62"/></circle>
-</svg></div>
-<div class="route-cards">
-<article class="jcard"><span class="jstep">01</span><span class="jorb"><svg viewBox="0 0 24 24"><path d="M10.5 13.5 3 11l1.5-1.5L11 11l4.2-6.2c.5-.7 1.6-.8 2.2-.2.6.6.5 1.7-.2 2.2L11 11l1.5 6.5L11 19l-2.5-7.5Z"/><path d="M4 21h16"/></svg></span><b>Airport</b><p>Your buddy is waiting when you land.</p></article>
-<article class="jcard"><span class="jstep">02</span><span class="jorb"><svg viewBox="0 0 24 24"><path d="M4 16v3M20 16v3M5 16h14M6.5 16 8 9.5A2 2 0 0 1 10 8h4a2 2 0 0 1 2 1.5L17.5 16"/><circle cx="7.5" cy="18.5" r="1.6"/><circle cx="16.5" cy="18.5" r="1.6"/><path d="M9.5 12h5"/></svg></span><b>Home</b><p>A free ride, with help for your bags.</p></article>
-<article class="jcard"><span class="jstep">03</span><span class="jorb"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6.5 9.5V20h11V9.5"/><path d="M12 20v-5"/><path d="M12 15c0-2.4 1.7-4 4.5-4 0 2.8-1.6 4.5-4.5 4Z"/><path d="M12 15c0-2-1.4-3.4-3.8-3.4 0 2.4 1.4 3.8 3.8 3.4Z"/></svg></span><b>Settled</b><p>Guidance for your first week and beyond.</p></article>
-</div>
-<div class="journey-progress" aria-hidden="true"><i></i><i></i><i></i></div>
-</div>
-</div>
+<div class="simple-steps" id="journeyCard" aria-label="Airport to home to settled">
+<h3>Airport to home to settled</h3>
+<ol>
+<li><span class="n">1</span><div><b>Airport</b><p>We meet you at arrivals and help with your luggage.</p></div></li>
+<li><span class="n">2</span><div><b>Home</b><p>Your buddy rides with you to your new home.</p></div></li>
+<li><span class="n">3</span><div><b>Settled</b><p>Simple guidance for your first week: phone, bank, SIN, transit and groceries.</p></div></li>
+</ol></div>
 <form class="booking" id="rideForm" novalidate>
 <h2>Arriving in a new country?</h2>
-<p>Get a buddy and a ride waiting when you land. 3 quick steps, most details fill themselves. Send at least one week before your flight.</p>
+<p>Get a buddy and a ride waiting when you land. 3 quick steps, most details fill themselves. Send at least one week before your flight.</p><button type="button" class="collapse-toggle" id="rideToggle" aria-expanded="true" aria-controls="rideBody"><span>Book your free pickup</span><span class="chev">⌄</span></button><div class="collapsible-body" id="rideBody">
 <div class="stepdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
 <div class="steplabel" id="stepLabel">Step 1 of 3: Your trip</div>
 
@@ -520,7 +530,7 @@ footer{background:#f4f4f4!important}
 <button class="backbtn" type="button" id="backBtn" hidden>Back</button>
 <button class="nextbtn" type="button" id="nextBtn">Continue</button>
 </div>
-</form>
+</div></form>
 
 </div></header>
 <script>
@@ -732,7 +742,7 @@ validStep=function(){return _validStep()&&validateSearchFields(true)};
 <div class="card"><div class="icon">🏥</div><h3>Health coverage</h3><p>Understand your school health plan and where to get care.</p></div>
 <div class="card"><div class="icon">🛒</div><h3>Groceries and community</h3><p>Closest groceries, essentials shops and a community that feels like home.</p></div>
 </div>
-<form class="onscreen" id="settlementForm" novalidate>
+<form class="onscreen" id="settlementForm" novalidate><button type="button" class="collapse-toggle" id="settlementToggle" aria-expanded="false" aria-controls="settlementBody"><span>Book settlement slots</span><span class="chev">⌄</span></button><div class="collapsible-body" id="settlementBody" hidden>
 <h3>Book settlement slots here</h3><p>Direct on this screen. No account and no external booking platform. Choose what you need, then pick a date and time. The team confirms with your driver, welfare buddy and settlement guide.</p>
 <div class="form-grid">
 <label class="field"><span>Your full name</span><input name="name" required autocomplete="name" placeholder="Full name"></label>
@@ -755,7 +765,7 @@ validStep=function(){return _validStep()&&validateSearchFields(true)};
 </div>
 <div class="consent-stack"><label class="consent-box"><input type="checkbox" name="termsConsent" required aria-required="true"><span><b>I agree to the BuddyRide terms and conditions. <span class="consent-required">Required.</span></b>I have read and agree to the <a href="terms.html#terms" data-terms-open>terms and conditions</a>, <a href="terms.html#consent" data-terms-open>consent form information</a> and <a href="terms.html#privacy" data-terms-open>privacy information</a> for this settlement request. I understand my request cannot be made without this agreement.</span></label><label class="consent-box media"><input type="checkbox" name="mediaConsent" value="yes"><span><b>Photo and video media consent. <span class="consent-optional">Optional.</span></b>I agree BuddyRide may use selected photos or video of me for its website and social media, as explained in the <a href="terms.html#media" data-terms-open>media consent information</a>. Leaving this unticked will not affect my request.</span></label></div><button class="form-submit" type="submit">Request settlement help</button>
 <div class="form-msg" role="status"></div>
-</form>
+</div></form>
 </div></section>
 
 <section id="pgwp" style="background:#fff"><div class="wrap">
@@ -780,7 +790,7 @@ validStep=function(){return _validStep()&&validateSearchFields(true)};
 <div class="kicker">Volunteer with us</div><h2>Be the reason their first day feels like home.</h2>
 <p class="sub" style="margin:auto">Drive, welcome, guide settlement, design, communicate, fundraise, build tech or support operations. Choose your main role, add a second if you like, and select slots across the Winter 2027 timeline.</p>
 
-<form class="onscreen" id="volunteerForm" novalidate>
+<form class="onscreen" id="volunteerForm" novalidate><button type="button" class="collapse-toggle" id="volunteerToggle" aria-expanded="false" aria-controls="volunteerBody"><span>Join and choose your volunteer slots</span><span class="chev">⌄</span></button><div class="collapsible-body" id="volunteerBody" hidden>
 <h3>Join and choose your volunteer slots here</h3><p>Direct on this screen. No account needed. Choose your main role first, this is required. A second role is optional. Availability covers the whole Winter 2027 timeline, Dec 10 to Jan 31, and you can update it later.</p>
 <div class="form-grid">
 <label class="field"><span>Full name</span><input name="name" required autocomplete="name" placeholder="Full name"></label>
@@ -809,7 +819,7 @@ validStep=function(){return _validStep()&&validateSearchFields(true)};
 <div class="consent-stack"><label class="consent-box"><input type="checkbox" name="consent" required aria-required="true"><span><b>I agree to the BuddyRide terms and conditions. <span class="consent-required">Required.</span></b>I have read and agree to the <a href="terms.html#terms" data-terms-open>terms and conditions</a>, <a href="terms.html#consent" data-terms-open>consent form information</a> and <a href="terms.html#privacy" data-terms-open>privacy information</a> for volunteering and matching by city, role and availability. I understand my request cannot be made without this agreement.</span></label><label class="consent-box media"><input type="checkbox" name="mediaConsent" value="yes"><span><b>Photo and video media consent. <span class="consent-optional">Optional.</span></b>I agree BuddyRide may use selected photos or video of me for its website and social media, as explained in the <a href="terms.html#media" data-terms-open>media consent information</a>. Leaving this unticked will not affect my request.</span></label></div>
 <button class="form-submit" type="submit">Join BuddyRide as a volunteer</button>
 <div class="form-msg" role="status"></div>
-</form>
+</div></form>
 
 </div></div></section>
 
@@ -973,6 +983,35 @@ p.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(
 document.querySelectorAll('[data-terms-open]').forEach(function(a){a.addEventListener('click',function(e){if(typeof d.showModal==='function'){e.preventDefault();if(!d.open)d.showModal();var c=d.querySelector('[data-terms-close]');if(c)c.focus();}})});
 d.querySelectorAll('[data-terms-close]').forEach(function(b){b.addEventListener('click',function(){d.close()})});
 d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
+})();
+</script>
+
+<script>
+(function(){
+ function setup(btnId,bodyId,openDefault){
+  var b=document.getElementById(btnId),body=document.getElementById(bodyId);if(!b||!body)return;
+  function set(open){body.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');}
+  set(openDefault);
+  b.addEventListener('click',function(){set(body.hidden);});
+  return set;
+ }
+ var setters={
+  rideForm:setup('rideToggle','rideBody',true),
+  settlementForm:setup('settlementToggle','settlementBody',false),
+  volunteerForm:setup('volunteerToggle','volunteerBody',false)
+ };
+ function openForHash(){
+  var h=(location.hash||'').slice(1);
+  if(setters[h])setters[h](true);
+  if(h==='settlement'&&setters.settlementForm)setters.settlementForm(true);
+  if(h==='volunteer'&&setters.volunteerForm)setters.volunteerForm(true);
+ }
+ document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a)return;
+  var h=a.getAttribute('href').split('#')[1];
+  if(setters[h])setters[h](true);
+ });
+ window.addEventListener('hashchange',openForHash);openForHash();
 })();
 </script>
 </body></html>
