@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>About | BuddyRide</title><meta name="description" content="About BuddyRide: free airport rides and settlement guidance for international students.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d2f45;--blue:#5dafd4;--green:#9db637;--sky:#c6dcea;--mist:#eef6fb;--lime:#d9f08a}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--navy);background:#f7fbff}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--sky)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 22px;max-width:1180px;margin:auto}
+.brand img{width:170px;display:block}.links{display:flex;gap:22px;font-weight:750}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 22px;font-weight:850;min-height:52px;border:0;cursor:pointer;font:inherit}
+.primary{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff}
+.hero{background:linear-gradient(135deg,var(--navy),#123f5c 60%,#1d5b7a);color:#fff;padding:58px 0 50px}
+.kicker{font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-size:13px}
+h1{font-family:Sora,sans-serif;font-size:clamp(34px,6vw,60px);line-height:1.05;margin:14px 0}
+.hero p{font-size:18px;line-height:1.65;max-width:64ch;margin:0}
+section{padding:38px 0 8px}h2{font-family:Sora,sans-serif;font-size:clamp(27px,4vw,40px);margin:0 0 8px}
+.sub{color:#5a7189;font-size:17px;line-height:1.65;max-width:68ch;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--sky);border-radius:26px;overflow:hidden;box-shadow:0 14px 38px rgba(13,47,69,.09);transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:var(--green)}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top;display:block;background:var(--mist)}
+.copy{padding:18px}.tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:var(--mist);color:#14548f;border-radius:999px;padding:5px 10px;margin-bottom:8px}
+h3{font-family:Sora,sans-serif;font-size:20px;margin:0 0 5px}.copy p{color:#5a7189;line-height:1.6;margin:0}
+.gal img{aspect-ratio:4/3}
+details.faq{background:#fff;border:1px solid var(--sky);border-radius:20px;padding:6px 20px;margin-bottom:12px}
+details.faq summary{font-weight:850;font-size:17px;padding:16px 0;cursor:pointer;min-height:52px}
+details.faq p{color:#5a7189;line-height:1.65;margin:0 0 18px}
+footer{margin-top:56px;background:linear-gradient(180deg,#f4f4f4,#eaf3f9);border-top:1px solid var(--sky);padding:38px 0;color:#40566f}
+footer img.logo{width:170px;display:block;margin-bottom:12px}
+.foot{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
+.foot a{font-weight:750}.foot a:hover{color:#2f7fa8;text-decoration:underline}
+@media(max-width:960px){.grid{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr}.links{display:none}}
+@media(max-width:560px){.grid,.grid3{grid-template-columns:1fr}.brand img{width:140px}.hero{padding:42px 0}.btn{padding:11px 16px}}
+
+.burger{flex:none;width:52px;height:52px;border-radius:16px;border:2px solid var(--sky,#c6dcea);background:#fff;cursor:pointer;display:grid;place-items:center}
+.burger span{display:block;width:24px;height:3px;border-radius:3px;background:var(--navy,#0d2f45);margin:2.5px 0;transition:.25s}
+.side-scrim{position:fixed;inset:0;background:rgba(13,47,69,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.3s;z-index:60}
+.side-scrim.open{opacity:1;pointer-events:auto}
+.sidepane{position:fixed;top:0;left:0;height:100dvh;width:min(340px,88vw);background:#fff;z-index:61;transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.8,.25,1);box-shadow:24px 0 60px rgba(13,47,69,.28);display:flex;flex-direction:column;overflow:hidden}
+.sidepane.open{transform:none}
+.side-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--sky,#c6dcea);background:var(--mist,#eef6fb)}
+.side-head img{width:150px;display:block}
+.side-close{width:48px;height:48px;border-radius:14px;border:2px solid var(--sky,#c6dcea);background:#fff;font-size:20px;cursor:pointer;color:var(--navy,#0d2f45)}
+.side-scroll{overflow-y:auto;padding:14px 16px 22px;flex:1}
+.side-sec{border:1px solid var(--sky,#c6dcea);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.side-sec>button{width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border:0;background:#fff;font:inherit;font-weight:850;font-size:16px;color:var(--navy,#0d2f45);cursor:pointer;text-align:left}
+.side-sec>button .chev{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--mist,#eef6fb);transition:transform .25s}
+.side-sec.open>button .chev{transform:rotate(180deg)}
+.side-panel{display:none;padding:4px 10px 12px}
+.side-sec.open .side-panel{display:block}
+.side-panel a{display:flex;align-items:center;min-height:50px;padding:10px 12px;border-radius:12px;font-weight:700;color:#40566f}
+.side-panel a:hover,.side-panel a:focus{background:var(--mist,#eef6fb);color:var(--navy,#0d2f45)}
+.side-panel a[aria-current=page]{background:var(--navy,#0d2f45);color:#fff}
+.side-book{margin:6px 0 14px;display:block;text-align:center;background:linear-gradient(135deg,var(--navy,#0d2f45),var(--blue,#5dafd4));color:#fff;font-weight:900;border-radius:16px;padding:17px;min-height:56px}
+.side-foot{padding:14px 18px;border-top:1px solid var(--sky,#c6dcea);font-size:14px;color:#5a7189}
+.side-foot a{font-weight:800;color:var(--navy,#0d2f45)}
+@media(prefers-reduced-motion:reduce){.sidepane,.side-scrim{transition:none}}
+</style></head><body>
+<nav class="top"><div class="nav"><button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sidePane"><span></span><span></span><span></span></button><a class="brand" href="index.html" aria-label="BuddyRide home"><img src="buddyride-logo-transparent.png" alt="BuddyRide"></a>
+<div class="links"><a href="index.html#winter">Winter 2027</a><a href="learn.html">Learn</a><a href="meet-team.html">Meet the team</a><a href="index.html#volunteer">Volunteer</a></div>
+<a class="btn primary" href="index.html#rideForm">Book a ride</a></div></nav>
+<div class="side-scrim" id="sideScrim"></div><aside class="sidepane" id="sidePane" aria-label="Site menu" aria-hidden="true"><div class="side-head"><img src="buddyride-logo-transparent.png" alt="BuddyRide"><button class="side-close" id="sideClose" aria-label="Close menu">✕</button></div><div class="side-scroll"><a class="side-book" href="index.html#rideForm">Book your free pickup</a><div class="side-sec open"><button type="button" aria-expanded="true">Students<span class="chev">⌄</span></button><div class="side-panel"><a href="index.html">Home</a><a href="index.html#rideForm">Book a ride</a><a href="index.html#settlementForm">Book settlement slots</a><a href="index.html#settlement">Settlement guidance</a><a href="index.html#safety">Safety</a><a href="learn.html">Learn with BuddyRide</a></div></div><div class="side-sec"><button type="button" aria-expanded="false">Volunteers<span class="chev">⌄</span></button><div class="side-panel"><a href="index.html#volunteerForm">Become a buddy</a><a href="index.html#volunteer">Volunteer slots</a><a href="meet-team.html">Meet the team</a></div></div><div class="side-sec"><button type="button" aria-expanded="false">About BuddyRide<span class="chev">⌄</span></button><div class="side-panel"><a href="about.html" aria-current="page">About</a><a href="gallery.html">Gallery</a><a href="index.html#winter">Winter 2027</a><a href="index.html#how">How it works</a></div></div><div class="side-sec"><button type="button" aria-expanded="false">Help<span class="chev">⌄</span></button><div class="side-panel"><a href="help.html">Help and FAQ</a><a href="help.html#contact">Contact</a><a href="admin.html">Team sign in (admin only)</a></div></div></div><div class="side-foot">No account needed to book.<br><a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a></div></aside>
+<header class="hero"><div class="wrap"><div class="kicker">About BuddyRide</div><h1>A free ride from the airport, from a friend you have not met yet.</h1><p>BuddyRide gives free airport rides and settlement guidance to international students coming to Canada and the USA. 52 rides completed, 30 volunteers, and a Winter 2027 goal of 100+ pickups in Montreal, Guelph, Toronto and Winnipeg.</p></div></header>
+<main class="wrap"><section><h2>What we do</h2><div class="grid3"><article class="card"><div class="copy"><span class="tag">Airport</span><h3>Free pickup</h3><p>A team-checked driver and a welfare buddy meet you at arrivals and take you home.</p></div></article><article class="card"><div class="copy"><span class="tag">First week</span><h3>Settlement guidance</h3><p>Housing, phone, bank, SIN, transit, health, groceries and community, step by step.</p></div></article><article class="card"><div class="copy"><span class="tag">Learn</span><h3>Short lessons</h3><p>PGWP, tax and winter safety videos, checked against official sources.</p></div></article></div></section><section><h2>Winter 2027</h2><p class="sub">December 10, 2026 to January 31, 2027. Book at least 4 days before your flight. No account needed to book.</p><a class="btn primary" href="index.html#rideForm">Book your free pickup</a></section></main>
+<footer><div class="wrap"><img class="logo" src="buddyride-logo-transparent.png" alt="BuddyRide">
+<div class="foot"><span>Free airport rides and settlement guidance.</span><a href="index.html#rideForm">Book a ride</a><a href="meet-team.html">Meet the team</a><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="help.html">Help</a><a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a><a href="admin.html">Team sign in (admin only)</a></div></div></footer>
+
+<script>
+(function(){var p=document.getElementById('sidePane'),s=document.getElementById('sideScrim'),b=document.getElementById('burgerBtn'),c=document.getElementById('sideClose');
+function open(){p.classList.add('open');s.classList.add('open');p.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';c.focus()}
+function close(){p.classList.remove('open');s.classList.remove('open');p.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');document.body.style.overflow='';b.focus()}
+b.addEventListener('click',open);c.addEventListener('click',close);s.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('open'))close()});
+p.querySelectorAll('.side-sec>button').forEach(function(btn){btn.addEventListener('click',function(){var sec=btn.parentElement,was=sec.classList.contains('open');
+p.querySelectorAll('.side-sec').forEach(function(x){x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});
+if(!was){sec.classList.add('open');btn.setAttribute('aria-expanded','true')}})});
+p.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){p.classList.remove('open');s.classList.remove('open');document.body.style.overflow=''})});
+})();
+</script>
+</body></html>
