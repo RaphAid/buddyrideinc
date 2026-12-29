@@ -1,0 +1,102 @@
+/* Reference clean form, Raphael Dec 29 13:13 Toronto.
+   Exact reference proportions, loaded last on every preview page:
+   white card, black tight heading, grey lead, plain #f2f2f2 pills,
+   black outline icon, grey label, small clean flag, black value,
+   chevron, centred date, black button. No tints, no glass on forms. */
+:root{--ref-font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html,body,button,input,select,textarea,option,label,span,p,a,li,summary,h1,h2,h3,h4{font-family:var(--ref-font)!important}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:-.01em}
+h1,h2,h3,h4{letter-spacing:-.04em;font-weight:800}
+/* White cards */
+.booking,#settlementForm,#volunteerForm,#partnerForm,.apply-card{
+  background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  border-radius:32px!important;box-shadow:none!important;color:#000!important}
+.booking{padding:38px 34px!important}
+#settlementForm,#volunteerForm,#partnerForm{padding:30px!important}
+.apply-card{padding:34px!important}
+.booking h2{color:#000!important;font-size:clamp(36px,4.2vw,48px)!important;line-height:1.04!important;font-weight:800!important;letter-spacing:-.045em!important;margin:0 0 14px!important}
+#settlementForm h3,#volunteerForm h3,#partnerForm h3,.apply-section h2{color:#000!important;font-weight:800!important;letter-spacing:-.04em!important}
+.booking>p,#settlementForm .collapsible-body>p,#volunteerForm .collapsible-body>p,#partnerForm .collapsible-body>p,.apply-section .sub{
+  color:#666!important;font-size:19px!important;line-height:1.45!important;font-weight:400!important;letter-spacing:-.015em!important}
+/* Plain grey pill fields, every form */
+.booking .field,#settlementForm .field,#volunteerForm .field,#partnerForm .field,#vacancyForm .field{
+  background:#f2f2f2!important;border:0!important;border-radius:18px!important;
+  padding:16px 20px!important;min-height:0!important;box-shadow:none!important;position:relative}
+.booking .field.has-icon,#settlementForm .field.has-icon,#volunteerForm .field.has-icon,#partnerForm .field.has-icon,#vacancyForm .field.has-icon{padding-left:68px!important}
+#volunteerForm .vol-step .field{padding:16px 20px 16px 68px!important;border-radius:18px!important;background:#f2f2f2!important}
+.booking .field>span,#settlementForm .field>span,#volunteerForm .field>span,#partnerForm .field>span,#vacancyForm .field>label{
+  display:block;color:#777!important;font-size:16px!important;line-height:1.3!important;font-weight:500!important;
+  letter-spacing:-.01em!important;text-transform:none!important;margin:0 0 5px!important;overflow-wrap:anywhere}
+.booking .field input,.booking .field select,.booking .field textarea,
+#settlementForm .field input,#settlementForm .field select,#settlementForm .field textarea,
+#volunteerForm .field input,#volunteerForm .field select,#volunteerForm .field textarea,
+#partnerForm .field input,#partnerForm .field select,#partnerForm .field textarea,
+#vacancyForm .field input,#vacancyForm .field select,#vacancyForm .field textarea{
+  background:transparent!important;border:0!important;outline:none!important;box-shadow:none!important;
+  color:#000!important;font-size:20px!important;line-height:1.3!important;font-weight:500!important;
+  letter-spacing:-.02em!important;min-height:32px!important;width:100%;box-sizing:border-box;padding:0!important}
+#volunteerForm .vol-step .field input,#volunteerForm .vol-step .field select,#volunteerForm .vol-step .field textarea{font-size:20px!important;min-height:32px!important}
+.booking .field select,#settlementForm .field select,#volunteerForm .field select,#partnerForm .field select,#vacancyForm .field select{
+  appearance:none;-webkit-appearance:none;padding-right:36px!important;white-space:normal;overflow-wrap:anywhere}
+.booking .field input::placeholder,#settlementForm .field input::placeholder,#volunteerForm .field input::placeholder,
+#partnerForm .field input::placeholder,#vacancyForm .field input::placeholder,
+.booking .field textarea::placeholder,#volunteerForm .field textarea::placeholder,#partnerForm .field textarea::placeholder,#vacancyForm .field textarea::placeholder{color:#9a9a9a!important;font-weight:400!important}
+.booking .field:focus-within,#settlementForm .field:focus-within,#volunteerForm .field:focus-within,#partnerForm .field:focus-within,#vacancyForm .field:focus-within{
+  background:#fff!important;outline:2px solid #000!important;outline-offset:0;box-shadow:none!important}
+@media(hover:hover) and (pointer:fine){
+  .booking .field:hover,#settlementForm .field:hover,#volunteerForm .field:hover,#partnerForm .field:hover,#vacancyForm .field:hover{
+    background:#ececec!important;box-shadow:none!important;transform:none!important}
+}
+/* Icon, label, flag, value, chevron exactly as reference */
+.field-icon{position:absolute!important;left:20px!important;top:19px!important;width:32px!important;height:32px!important;color:#000!important;pointer-events:none;z-index:1}
+#volunteerForm .vol-step .field>.field-icon{left:20px!important;top:19px!important;width:32px!important;height:32px!important}
+.field-icon svg{display:block;width:100%!important;height:100%!important;stroke:#000}
+.booking .combo,#settlementForm .combo,#volunteerForm .combo,#partnerForm .combo,#vacancyForm .combo{
+  display:flex!important;align-items:center!important;gap:12px!important;min-width:0;width:100%}
+.booking .combo input,#settlementForm .combo input,#volunteerForm .combo input,#partnerForm .combo input,#vacancyForm .combo input{flex:1 1 auto;min-width:0}
+.booking .combo:after,#settlementForm .combo:after,#volunteerForm .combo:after,#partnerForm .combo:after{
+  content:"⌄"!important;position:static!important;transform:none!important;color:#000!important;
+  font-size:22px!important;font-weight:600!important;line-height:1;flex:none;pointer-events:none}
+.flag-chip{flex:none!important;width:36px!important;height:26px!important;border-radius:4px!important;overflow:hidden;
+  display:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)!important;font-size:24px!important;line-height:26px!important;text-align:center;background:#fff}
+.flag-chip.on{display:block!important}
+#volunteerForm .vol-step .flag-chip.on{width:36px!important;height:26px!important}
+.flag-chip img{width:100%!important;height:100%!important;object-fit:cover!important;display:block}
+.suggest-flag{flex:none;width:36px!important;height:26px!important;border-radius:4px!important;overflow:hidden;display:inline-block;
+  vertical-align:-6px;margin-right:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)!important;font-size:24px!important;line-height:26px!important;text-align:center}
+.suggest-flag img{width:100%!important;height:100%!important;object-fit:cover!important;display:block}
+.booking .suggest,#settlementForm .suggest,#volunteerForm .suggest,#partnerForm .suggest{
+  border-radius:18px!important;border:1px solid #e5e5e5!important;box-shadow:0 14px 34px rgba(0,0,0,.12)!important;background:#fff!important}
+.booking .suggest button,#settlementForm .suggest button,#volunteerForm .suggest button,#partnerForm .suggest button{
+  font-family:var(--ref-font)!important;font-size:17px!important;font-weight:500!important;color:#000!important;padding:13px 16px!important;letter-spacing:-.015em}
+.booking .field.has-icon .suggest{left:-68px!important;right:-20px!important}
+#volunteerForm .vol-step .suggest{left:-68px!important;right:-20px!important}
+/* Centred date, black button */
+.booking input[type=date],#settlementForm input[type=date],#volunteerForm input[type=date],#partnerForm input[type=date]{
+  text-align:center!important;font-size:20px!important;font-weight:500!important}
+.booking .nextbtn,#settlementForm .form-submit,#volunteerForm .form-submit,#partnerForm .form-submit,#vacancyForm button[type=submit]{
+  background:#000!important;color:#fff!important;border:0!important;border-radius:16px!important;
+  padding:20px!important;font-family:var(--ref-font)!important;font-size:20px!important;font-weight:700!important;
+  letter-spacing:-.02em!important;min-height:68px!important;width:100%;box-shadow:none!important}
+.booking .nextbtn:hover,#settlementForm .form-submit:hover,#volunteerForm .form-submit:hover,#partnerForm .form-submit:hover,#vacancyForm button[type=submit]:hover{background:#222!important}
+.booking .backbtn,#volunteerForm .vol-back{border-radius:16px!important;min-height:68px!important;font-family:var(--ref-font)!important;font-weight:700!important}
+.booking .hint,#settlementForm .hint,#volunteerForm .hint,#partnerForm .hint,#vacancyForm .help{color:#888!important;font-size:13px!important;line-height:1.45!important}
+@media(max-width:700px){
+  .booking{padding:30px 22px!important;border-radius:28px!important}
+  #settlementForm,#volunteerForm,#partnerForm,.apply-card{padding:24px 20px!important;border-radius:28px!important}
+  .booking h2{font-size:38px!important}
+  .booking>p{font-size:18px!important}
+  .booking .field,#settlementForm .field,#volunteerForm .field,#partnerForm .field,#vacancyForm .field{padding:15px 18px!important}
+  .booking .field.has-icon,#settlementForm .field.has-icon,#volunteerForm .field.has-icon,#partnerForm .field.has-icon,#vacancyForm .field.has-icon{padding-left:64px!important}
+  #volunteerForm .vol-step .field{padding:15px 18px 15px 64px!important}
+  .field-icon,#volunteerForm .vol-step .field>.field-icon{left:18px!important;top:18px!important;width:30px!important;height:30px!important}
+  .booking .field input,.booking .field select,#settlementForm .field input,#volunteerForm .field input,#volunteerForm .field select,#partnerForm .field input,#vacancyForm .field input,#vacancyForm .field select{font-size:18px!important}
+  .flag-chip,#volunteerForm .vol-step .flag-chip.on{width:34px!important;height:25px!important}
+  .booking .field.has-icon .suggest,#volunteerForm .vol-step .suggest{left:-64px!important;right:-18px!important}
+}
+@media(prefers-reduced-motion:reduce){.booking .field,#volunteerForm .field{transition:none!important}}
+
+/* Native select chevron, same clean chevron as combo fields */
+.booking .field select,#settlementForm .field select,#volunteerForm .field select,#partnerForm .field select,#vacancyForm .field select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 4px center!important;background-size:22px!important}
