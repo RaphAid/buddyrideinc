@@ -587,44 +587,35 @@ input:focus,select:focus,textarea:focus{outline:3px solid #5dafd4!important;outl
 <h2>Arriving in a new country?</h2>
 <p>Get a buddy and a ride waiting when you land. 3 quick steps. Send at least one week before your flight.</p><button type="button" class="collapse-toggle" id="rideToggle" aria-expanded="true" aria-controls="rideBody"><span>Book your free pickup</span><span class="chev">⌄</span></button><div class="collapsible-body" id="rideBody">
 <div class="stepdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-<div class="steplabel" id="stepLabel">Step 1 of 3: Your trip</div>
+<div class="steplabel" id="stepLabel">Step 1 of 3: Personal details</div>
 
-<div class="fstep on" data-label="Your trip">
+<div class="fstep on" data-label="Personal details">
 <div class="fgrid">
-<label class="field wide combo-field"><span>Flying into (Canada or USA airport)</span><div class="combo"><input name="airport" required placeholder="Type city or code, example Toronto or YYZ" autocomplete="off" role="combobox" aria-expanded="false" data-search="airports"></div><div class="hint">Type city or code, then tap yours.</div><div class="field-error" id="airportError">BuddyRide pickups are only in Canada and the USA. Please choose a Canada or USA airport from the list.</div></label>
-
-
-
-
-<label class="field wide combo-field"><span>Going to university</span><div class="combo"><input name="university" required placeholder="Type university name, example McGill" autocomplete="off" role="combobox" aria-expanded="false" data-search="universities"></div><div class="hint">2,506 Canada and USA schools. Not listed? Choose Other.</div></label>
-
-
+<label class="field wide"><span>Full name</span><input name="fullName" required placeholder="Your full name" autocomplete="name"></label>
 <label class="field wide email-required"><span>University email <b class="email-badge required">Required</b></span><input type="email" name="universityEmail" required placeholder="you@university.ca" autocomplete="email"><div class="hint">Official school email only, not Gmail or Yahoo.</div><div class="field-warning" id="universityEmailWarning" role="alert">That looks like a personal email. Please enter your official university or college email.</div></label>
 <label class="field wide email-preferred"><span>Preferred email we can easily reach you on <b class="email-badge recommended">Optional</b></span><input type="email" name="email" placeholder="you@email.com" autocomplete="email"><div class="hint"><strong>An email you check every day.</strong> Approvals go here first, else your university email. Check spam too.</div></label>
-<label class="field combo-field"><span>Level</span><div class="combo"><input name="level" required placeholder="Type, example Masters" autocomplete="off" role="combobox" aria-expanded="false" data-search="levels"></div></label>
+<label class="field wide"><span>WhatsApp number</span><input type="tel" name="whatsapp" required placeholder="+233 ..." autocomplete="tel"><div class="hint" id="whatsappHint">Add your country code, example +233. Choosing Coming from below can fill it for you.</div></label>
 <label class="field combo-field"><span>Coming from (any country)</span><div class="combo"><input name="fromCountry" required placeholder="Type country, example Ghana" autocomplete="off" role="combobox" aria-expanded="false" data-search="countries"></div><div class="field-error" id="fromCountryError">Please choose your country from the list. All countries are welcome.</div></label>
+<label class="field combo-field"><span>Language preference</span><div class="combo"><input name="language" required placeholder="Type, example English" autocomplete="off" role="combobox" aria-expanded="false" data-search="languages"></div></label>
+</div></div>
 
-<details class="optional-box auto-box"><summary>More details</summary><div class="fgrid"><label class="field combo-field"><span>Arrival city</span><div class="combo"><input name="arrivalCity" required placeholder="Type city to change" autocomplete="off" role="combobox" aria-expanded="false" data-search="cities"></div></label><label class="field combo-field"><span>Province or State</span><div class="combo"><input name="provinceState" required placeholder="Type province or state" autocomplete="off" role="combobox" aria-expanded="false" data-search="provinces"></div><div class="field-error" id="provinceError">Please choose a Canada province or USA state from the suggestions.</div></label><label class="field combo-field"><span>Travelling to</span><div class="combo"><input name="toCountry" required placeholder="Canada or USA" autocomplete="off" role="combobox" aria-expanded="false" data-search="destinations"></div><div class="field-error" id="toCountryError">BuddyRide pickups are only in Canada and the USA.</div></label><label class="field"><span>Destination country check</span><input name="destinationCheck" readonly placeholder="Airport and university must match"></label><label class="field combo-field"><span>University city <span class="optional-tag">Optional</span></span><div class="combo"><input name="universityCity" placeholder="Type city to change" autocomplete="off" role="combobox" aria-expanded="false" data-search="cities"></div></label><label class="field combo-field"><span>University province/state, country <span class="optional-tag">Optional</span></span><div class="combo"><input name="universityLocation" placeholder="Type province or state" autocomplete="off" role="combobox" aria-expanded="false" data-search="universityLocations"></div><div class="field-error" id="universityLocationError">Please choose a province or state, then Canada or USA, from the suggestions.</div></label><label class="field combo-field"><span>Home continent</span><div class="combo"><input name="continent" required placeholder="Type continent to change" autocomplete="off" role="combobox" aria-expanded="false" data-search="continents"></div><div class="field-error" id="continentError">Please choose a continent from the suggestions.</div></label><label class="field wide combo-field"><span>Time zone</span><div class="combo"><input name="timezone" required placeholder="Type time zone, example Toronto" autocomplete="off" role="combobox" aria-expanded="false" data-search="timezones"></div><div class="field-error" id="timezoneError">Please choose a time zone from the suggestions.</div></label></div></details></div></div>
+<div class="fstep" data-label="Your trip">
+<div class="fgrid">
+<label class="field wide combo-field"><span>Flying into (Canada or USA airport)</span><div class="combo"><input name="airport" required placeholder="Type city or code, example Toronto or YYZ" autocomplete="off" role="combobox" aria-expanded="false" data-search="airports"></div><div class="hint">Type city or code, then tap yours.</div><div class="field-error" id="airportError">BuddyRide pickups are only in Canada and the USA. Please choose a Canada or USA airport from the list.</div></label>
+<label class="field wide combo-field"><span>Going to university</span><div class="combo"><input name="university" required placeholder="Type university name, example McGill" autocomplete="off" role="combobox" aria-expanded="false" data-search="universities"></div><div class="hint">2,506 Canada and USA schools. Not listed? Choose Other.</div></label>
+<label class="field combo-field"><span>Level</span><div class="combo"><input name="level" required placeholder="Type, example Masters" autocomplete="off" role="combobox" aria-expanded="false" data-search="levels"></div></label>
+<details class="optional-box auto-box"><summary>More details</summary><div class="fgrid"><label class="field combo-field"><span>Arrival city</span><div class="combo"><input name="arrivalCity" required placeholder="Type city to change" autocomplete="off" role="combobox" aria-expanded="false" data-search="cities"></div></label><label class="field combo-field"><span>Province or State</span><div class="combo"><input name="provinceState" required placeholder="Type province or state" autocomplete="off" role="combobox" aria-expanded="false" data-search="provinces"></div><div class="field-error" id="provinceError">Please choose a Canada province or USA state from the suggestions.</div></label><label class="field combo-field"><span>Travelling to</span><div class="combo"><input name="toCountry" required placeholder="Canada or USA" autocomplete="off" role="combobox" aria-expanded="false" data-search="destinations"></div><div class="field-error" id="toCountryError">BuddyRide pickups are only in Canada and the USA.</div></label><label class="field"><span>Destination country check</span><input name="destinationCheck" readonly placeholder="Airport and university must match"></label><label class="field combo-field"><span>University city <span class="optional-tag">Optional</span></span><div class="combo"><input name="universityCity" placeholder="Type city to change" autocomplete="off" role="combobox" aria-expanded="false" data-search="cities"></div></label><label class="field combo-field"><span>University province/state, country <span class="optional-tag">Optional</span></span><div class="combo"><input name="universityLocation" placeholder="Type province or state" autocomplete="off" role="combobox" aria-expanded="false" data-search="universityLocations"></div><div class="field-error" id="universityLocationError">Please choose a province or state, then Canada or USA, from the suggestions.</div></label><label class="field combo-field"><span>Home continent</span><div class="combo"><input name="continent" required placeholder="Type continent to change" autocomplete="off" role="combobox" aria-expanded="false" data-search="continents"></div><div class="field-error" id="continentError">Please choose a continent from the suggestions.</div></label><label class="field wide combo-field"><span>Time zone</span><div class="combo"><input name="timezone" required placeholder="Type time zone, example Toronto" autocomplete="off" role="combobox" aria-expanded="false" data-search="timezones"></div><div class="field-error" id="timezoneError">Please choose a time zone from the suggestions.</div></label></div></details>
+</div></div>
 
-<div class="fstep" data-label="Your flight">
+<div class="fstep" data-label="Your flight and send">
 <div class="fgrid">
 <label class="field"><span>Arrival date</span><input type="date" name="arrivalDate" required><div class="hint">Send at least one week before your flight.</div><div class="field-warning" id="arrivalWarning" role="alert">Your flight is in less than one week. Please still send this request now. We will flag it urgent and try to match you, but a pickup is not guaranteed.</div></label>
 <label class="field"><span>Arrival time</span><input type="time" name="arrivalTime" required></label>
-
 <label class="field wide combo-field"><span>Flight</span><div class="combo"><input name="flight" required placeholder="Type airline or code, example Air Canada or AC" autocomplete="off" role="combobox" aria-expanded="false" data-search="airlines"></div><div class="hint">Tap your airline, then add the flight number, example Air Canada AC123.</div><div class="field-error" id="flightError">Please add the flight number too, example Air Canada AC123.</div></label>
 <label class="field combo-field"><span>Passengers</span><div class="combo"><input name="passengers" value="1" required inputmode="numeric" autocomplete="off" role="combobox" aria-expanded="false" data-search="counts" placeholder="Tap or type"></div></label>
 <label class="field combo-field"><span>Large suitcases</span><div class="combo"><input name="luggage" value="2" required inputmode="numeric" autocomplete="off" role="combobox" aria-expanded="false" data-search="counts" placeholder="Tap or type"></div></label>
 <label class="field combo-field"><span>Carry-on bags</span><div class="combo"><input name="carryOn" value="1" required inputmode="numeric" autocomplete="off" role="combobox" aria-expanded="false" data-search="counts" placeholder="Tap or type"></div></label>
-<label class="field combo-field"><span>Language preference</span><div class="combo"><input name="language" required placeholder="Type, example English" autocomplete="off" role="combobox" aria-expanded="false" data-search="languages"></div></label>
-<div class="field-warning" id="vehicleNote" role="status" style="grid-column:1/-1">Many bags or passengers: we will match a bigger vehicle where possible.</div></div></div>
-
-<div class="fstep" data-label="About you and send">
-<div class="fgrid">
-<label class="field wide"><span>Full name</span><input name="fullName" required placeholder="Your full name" autocomplete="name"></label>
-
-<label class="field wide"><span>WhatsApp number</span><input type="tel" name="whatsapp" required placeholder="+233 ..." autocomplete="tel"><div class="hint" id="whatsappHint">Check your country code before you send.</div></label>
-
-
+<div class="field-warning" id="vehicleNote" role="status" style="grid-column:1/-1">Many bags or passengers: we will match a bigger vehicle where possible.</div>
 <label class="field wide combo-field"><span>Drop-off address</span><div class="combo"><input name="dropoff" required placeholder="Start typing street address, example 455 Church Street" autocomplete="street-address" role="combobox" aria-expanded="false" aria-autocomplete="list" data-address-search="1"></div><div class="hint">Start typing, then tap your full address. You can also type it in full. Address suggestions © OpenStreetMap contributors.</div></label><details class="optional-box"><summary>Add an emergency contact <span class="optional-tag">Optional</span></summary><p class="hint" style="margin:0 0 10px">Only if you want to. Leaving this blank will not affect your request.</p><div class="fgrid"><label class="field"><span>Emergency contact name <span class="optional-tag">Optional</span></span><input name="emergencyName" placeholder="Full name"></label><label class="field"><span>Emergency contact number <span class="optional-tag">Optional</span></span><input type="tel" name="emergencyNumber" placeholder="+1 ..."></label></div><div class="field-error" id="emergencyError">Please add both the name and number, or leave both blank.</div></details>
 </div>
 <details class="optional-box"><summary>Special needs or rate this form <span class="optional-tag">Optional</span></summary><div class="fgrid"><label class="field combo-field"><span>Special needs or requests?</span><div class="combo"><input name="specialNeeds" required value="No" autocomplete="off" role="combobox" aria-expanded="false" data-search="yesNo" placeholder="Tap or type Yes or No"></div></label><label class="field wide" id="specialDescribeWrap" hidden><span>Describe your special need or request</span><textarea name="specialDescribe" rows="3" placeholder="Only if you chose Yes"></textarea></label><label class="field combo-field"><span>Rate this form <span class="optional-tag">Optional</span></span><div class="combo"><input name="accessibility" placeholder="Tap or type, 5 is very easy" autocomplete="off" role="combobox" aria-expanded="false" data-search="ratings"></div></label></div></details><div class="consent-stack"><label class="consent-box"><input type="checkbox" name="waiver" required aria-required="true"><span><b>I agree to the BuddyRide terms and conditions. <span class="consent-required">Required.</span></b>I have read and agree to the <a href="terms.html#terms" data-terms-open>terms and conditions</a>, <a href="terms.html#consent" data-terms-open>consent form information</a> and <a href="terms.html#privacy" data-terms-open>privacy information</a> for this ride request. I understand my request cannot be made without this agreement.</span></label><label class="consent-box media"><input type="checkbox" name="mediaConsent" value="yes"><span><b>Photo and video media consent. <span class="consent-optional">Optional.</span></b>I agree BuddyRide may use selected photos or video of me for its website and social media, as explained in the <a href="terms.html#media" data-terms-open>media consent information</a>. Leaving this unticked will not affect my request.</span></label></div>
@@ -874,10 +865,10 @@ validStep=function(){return _validStep()&&validateSearchFields(true)};
 </script>
 
 <div class="wrap grid">
-<div class="card"><div class="num">60+</div><div class="label">Ride requests received</div></div>
-<div class="card"><div class="num">52</div><div class="label">Rides completed</div><div class="label" style="font-size:13px">30 before the sheet, 22 in the sheet</div></div>
-<div class="card"><div class="num">100+</div><div class="label">Winter 2027 pickup goal</div></div>
-<div class="card"><div class="num">4</div><div class="label">Winter cities</div></div>
+<div class="card"><div class="num" data-count-up="60" data-count-suffix="+" aria-label="60+">60+</div><div class="label">Ride requests received</div></div>
+<div class="card"><div class="num" data-count-up="52" data-count-suffix="" aria-label="52">52</div><div class="label">Rides completed</div><div class="label" style="font-size:13px">30 before the sheet, 22 in the sheet</div></div>
+<div class="card"><div class="num" data-count-up="100" data-count-suffix="+" aria-label="100+">100+</div><div class="label">Winter 2027 pickup goal</div></div>
+<div class="card"><div class="num" data-count-up="4" data-count-suffix="" aria-label="4">4</div><div class="label">Winter cities</div></div>
 </div>
 
 <section id="how"><div class="wrap"><div class="kicker">How BuddyRide works</div><h2>Landing is hard. Your first journey should not be.</h2><div class="cards" style="grid-template-columns:repeat(4,1fr)">
@@ -1193,6 +1184,42 @@ d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.clie
  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&map[e.target.id]){links.forEach(function(a){a.classList.remove('active')});map[e.target.id].classList.add('active')}})},{rootMargin:'-30% 0px -60% 0px'});
  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+})();
+</script>
+<style id="count-up-style">.num[data-count-up]{font-variant-numeric:tabular-nums}</style>
+<script id="count-up-script">
+(function(){
+  var nums=[].slice.call(document.querySelectorAll('.num[data-count-up]'));
+  if(!nums.length) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(!('IntersectionObserver' in window) || !window.requestAnimationFrame) return;
+  function animate(el, delay){
+    var target=parseInt(el.getAttribute('data-count-up'),10);
+    var suffix=el.getAttribute('data-count-suffix')||'';
+    if(!isFinite(target)) return;
+    var duration=1400, start=null;
+    function frame(now){
+      if(start===null) start=now+delay;
+      var t=(now-start)/duration;
+      if(t<0){ el.textContent='0'+suffix; requestAnimationFrame(frame); return; }
+      if(t>=1){ el.textContent=target+suffix; return; }
+      var eased=1-Math.pow(1-t,3);
+      el.textContent=Math.round(target*eased)+suffix;
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(!entry.isIntersecting) return;
+      io.unobserve(entry.target);
+      animate(entry.target, nums.indexOf(entry.target)*90);
+    });
+  },{threshold:0.35, rootMargin:'0px 0px -8% 0px'});
+  nums.forEach(function(el){
+    el.textContent='0'+(el.getAttribute('data-count-suffix')||'');
+    io.observe(el);
+  });
 })();
 </script>
 </body></html>
