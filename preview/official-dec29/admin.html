@@ -1,392 +1,156 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>BuddyRide Team Sign In: Mock Preview</title>
-<meta name="description" content="Mock preview of the BuddyRide admin sign in. Public riders and volunteers need no account. Sign in is for the BuddyRide team only.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>BuddyRide Team Sign In</title><meta name="description" content="Invite only BuddyRide team sign in. Students and volunteers book with no account.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --navy:#0d2f45; --blue:#5dafd4; --blue-dark:#2f7fa8; --green:#9db637; --green-dark:#71851f;
-  --sky:#c6dcea; --mist:#eef6fb; --lime:#d9f08a; --ink:#16344a; --muted:#5a7189; --line:#d7e6f0;
-  --radius:28px; --shadow:0 24px 60px rgba(13,47,69,.13); --ease:cubic-bezier(.22,1,.36,1);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(180deg,#f7fbff 0%,#eef6fb 55%,#f4fae4 100%);line-height:1.6;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;color:var(--navy);line-height:1.08;letter-spacing:-.025em;margin:0}
-a{color:inherit}
-.wrap{max-width:1180px;margin:auto;padding:0 22px}
-:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:10px}
-
-/* Mock banner */
-.mockbar{background:var(--navy);color:#fff;text-align:center;font-size:14px;font-weight:700;padding:10px 16px}
-.mockbar b{color:var(--lime);letter-spacing:.08em;text-transform:uppercase;font-size:12px}
-.mockbar span{opacity:.92}
-
-/* Header */
-header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px}
-.brand img{width:190px;height:auto;display:block}
-.navchips{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.chip{display:inline-flex;align-items:center;gap:7px;background:var(--mist);border:1px solid var(--sky);color:var(--navy);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800}
-.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
-.chip.plain{background:#fff;color:var(--muted)}
-
-/* Hero */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:56px 0 44px}
-.kicker{color:var(--green-dark);font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:13px;margin:0 0 14px}
-h1{font-size:clamp(40px,5.4vw,64px);font-weight:800}
-h1 .blue{color:var(--blue-dark)}
-h1 .green{color:var(--green-dark)}
-.lead{font-size:19px;color:#40566f;max-width:56ch;margin:20px 0 0}
-.public-note{display:flex;gap:14px;background:#fff;border:1px solid var(--sky);border-left:6px solid var(--green);border-radius:20px;padding:18px 20px;margin-top:28px;box-shadow:0 14px 34px rgba(13,47,69,.08)}
-.public-note .ic{flex:none;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--mist),#eef8cf);display:grid;place-items:center;font-size:22px}
-.public-note p{margin:0;color:#40566f}
-.public-note b{color:var(--navy)}
-.trust{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
-.trust li{display:flex;gap:12px;align-items:flex-start;color:#40566f;font-weight:600}
-.tick{flex:none;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900;margin-top:1px}
-
-/* Sign in card */
-.signin{background:#fff;border:1px solid var(--line);border-radius:36px;box-shadow:0 36px 90px rgba(6,26,40,.18);padding:36px}
-.signin h2{font-size:30px;font-weight:800}
-.signin .sub{color:var(--muted);margin:10px 0 24px}
-.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;border-radius:18px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(13,47,69,.16)}
-.btn:active{transform:scale(.985)}
-.btn-google{background:#fff;border:2px solid var(--sky);color:var(--navy)}
-.btn-passkey{background:var(--navy);border:2px solid var(--navy);color:#fff;margin-top:14px}
-.btn-passkey:hover{background:#123f5c}
-.btn-verify{background:linear-gradient(135deg,var(--green),#b5ce6b);border:0;color:var(--navy);font-family:Sora,Inter,sans-serif;margin-top:16px}
-.divider{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:26px 0 16px}
+:root{--navy:#0d2f45;--blue:#5dafd4;--blue2:#2f7fa8;--green:#9db637;--green2:#71851f;--sky:#c6dcea;--mist:#eef6fb;--lime:#d9f08a;--ink:#16344a;--muted:#5a7189;--line:#d7e6f0}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--mist);line-height:1.55}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;color:var(--navy);line-height:1.08;letter-spacing:-.02em;margin:0}
+a{color:var(--blue2);font-weight:700}:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
+.mock{background:var(--navy);color:#fff;text-align:center;padding:9px 14px;font-size:13px;font-weight:700}.mock b{color:var(--lime);text-transform:uppercase;letter-spacing:.08em}
+header{background:#fff;border-bottom:1px solid var(--line)}.nav{max-width:1120px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{width:168px;display:block}.chip{border:1px solid var(--sky);background:var(--mist);color:var(--navy);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;white-space:nowrap}
+main{max-width:1120px;margin:auto;padding:34px 20px 10px}
+.hero{display:grid;grid-template-columns:1fr 440px;gap:42px;align-items:start}
+.kicker{color:var(--green2);font-weight:900;letter-spacing:.15em;text-transform:uppercase;font-size:12.5px;margin:6px 0 12px}
+h1{font-size:clamp(36px,4.6vw,56px);font-weight:800}h1 .b{color:var(--blue2)}h1 .g{color:var(--green2)}
+.lead{font-size:18px;color:#40566f;max-width:54ch;margin:18px 0}
+.student{background:#fff;border:1px solid var(--sky);border-left:6px solid var(--green);border-radius:18px;padding:17px 19px;display:flex;gap:14px;align-items:center}
+.student p{margin:0;color:#40566f}.student a{display:inline-block;margin-top:6px}
+.ico{flex:none;width:46px;height:46px;border-radius:14px;background:var(--mist);display:grid;place-items:center}
+.ico svg{width:25px;height:25px;stroke:var(--navy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}.step .n{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;display:grid;place-items:center;margin-bottom:10px}
+.step h3{font-size:16px;margin-bottom:5px}.step p{margin:0;color:var(--muted);font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 24px 60px rgba(13,47,69,.14);padding:30px;position:sticky;top:20px}
+.card h2{font-size:28px}.sub{color:var(--muted);margin:8px 0 20px}
+.progress{display:flex;align-items:center;gap:8px;margin-bottom:20px;font-size:12px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.progress i{flex:1;height:6px;border-radius:99px;background:var(--sky)}.progress i.on{background:var(--green)}
+.btn{width:100%;min-height:56px;border-radius:15px;font:inherit;font-weight:800;font-size:16.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:11px;transition:background .2s,transform .2s}
+.btn:active{transform:scale(.99)}.google{background:#fff;border:2px solid var(--sky);color:var(--navy)}.google:hover{border-color:var(--blue);background:var(--mist)}
+.passkey{background:var(--navy);border:2px solid var(--navy);color:#fff;margin-top:12px}.passkey:hover{background:#175a7d}
+.passkey svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+.divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin:24px 0 14px}
 .divider:before,.divider:after{content:"";flex:1;height:1px;background:var(--line)}
-.mfa-label{font-weight:800;color:var(--navy);margin:0 0 10px}
-.mfa{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.mfa input{width:100%;height:60px;text-align:center;font:inherit;font-size:24px;font-weight:800;color:var(--navy);background:var(--mist);border:2px solid var(--sky);border-radius:16px;outline:none}
-.mfa input:focus{background:#fff;border-color:var(--blue);box-shadow:0 0 0 3px rgba(93,175,212,.35)}
-.mfa-help{color:var(--muted);font-size:14px;margin:12px 0 0}
-.signin-foot{border-top:1px solid var(--line);margin-top:26px;padding-top:18px;display:grid;gap:8px;color:var(--muted);font-size:14px}
-.signin-foot p{margin:0;display:flex;gap:9px}
-.lock{color:var(--green-dark);font-weight:900}
-
-/* Sections */
-section{padding:34px 0}
-.section-head{max-width:760px}
-h2.sec{font-size:clamp(30px,4vw,44px);font-weight:800}
-.sec-sub{color:var(--muted);font-size:18px;margin:14px 0 0}
-.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-.role{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
-.role:hover{transform:translateY(-5px);box-shadow:0 32px 70px rgba(13,47,69,.17)}
-.role .ic{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,var(--mist),#eef8cf);margin-bottom:16px}
-.role h3{font-size:21px;margin-bottom:4px}
-.role .who{color:var(--blue-dark);font-weight:800;font-size:14px;margin:0 0 12px}
-.role p{color:#40566f;margin:0 0 14px;font-size:15.5px}
-.scope{display:flex;flex-wrap:wrap;gap:8px}
-.scope span{background:var(--mist);border:1px solid var(--sky);color:var(--navy);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:800}
+label{font-weight:800;color:var(--navy);display:block;margin-bottom:9px}
+.mfa{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.mfa input{width:100%;height:56px;text-align:center;font:inherit;font-size:23px;font-weight:800;color:var(--navy);background:var(--mist);border:2px solid var(--sky);border-radius:13px}
+.mfa input:focus{outline:none;background:#fff;border-color:var(--blue);box-shadow:0 0 0 3px rgba(93,175,212,.35)}
+.help{color:var(--muted);font-size:13.5px;margin:10px 0 0}
+.verify{background:var(--green);border:0;color:var(--navy);margin-top:16px;font-family:Sora,Inter,sans-serif}.verify:hover{background:var(--lime)}
+.foot{border-top:1px solid var(--line);margin-top:22px;padding-top:16px;display:grid;gap:8px;color:var(--muted);font-size:13.5px}.foot p{margin:0;display:flex;gap:9px}.dot{color:var(--green2);font-weight:900}
+section{padding:40px 0 8px}.secsub{color:var(--muted);font-size:17px;max-width:70ch;margin:12px 0 0}h2.sec{font-size:clamp(28px,3.6vw,40px)}
+.rolewrap{display:grid;grid-template-columns:300px 1fr;gap:16px;margin-top:24px}
+.rolelist{display:grid;gap:9px;align-content:start}
+.rolebtn{text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;font:inherit;cursor:pointer;color:var(--ink)}
+.rolebtn b{color:var(--navy);display:block}.rolebtn span{color:var(--muted);font-size:13.5px}
+.rolebtn[aria-selected=true]{border-color:var(--green);background:#f4f9e8}
+.rolepanel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;min-height:240px}
+.rolepanel h3{font-size:24px}.who{color:var(--blue2);font-weight:800;margin:5px 0 12px}.rolepanel p{color:#40566f}
+.scope{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.scope span{background:var(--mist);border:1px solid var(--sky);color:var(--navy);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:800}
 .scope span.no{background:#fff;border-color:#e3c9c9;color:#8a4a4a}
-.role.super{background:linear-gradient(150deg,var(--navy),#174a6b);border-color:var(--navy)}
-.role.super h3,.role.super p{color:#fff}
-.role.super .who{color:var(--lime)}
-.role.super .scope span{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
-.role.super .scope span.no{color:#ffd9d9}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:12px}
+summary{font-family:Sora,Inter,sans-serif;font-weight:700;color:var(--navy);cursor:pointer;font-size:17px}
+details ul{margin:14px 0 2px;padding-left:20px;color:#40566f}details li{margin:7px 0}
+.sessions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.device{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.device p{margin:0}.device b{color:var(--navy)}.device span{color:var(--muted);font-size:13.5px}
+.revoke{border:2px solid var(--sky);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer;flex:none}
+footer{text-align:center;color:var(--muted);padding:38px 20px 46px;font-size:14px}footer img{width:165px;margin:0 auto 12px;display:block}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,150px);opacity:0;background:var(--navy);color:#fff;font-weight:800;border-radius:999px;padding:13px 20px;transition:.3s;z-index:30;max-width:calc(100vw - 28px);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}.toast b{color:var(--lime)}
+@media(max-width:920px){.hero{grid-template-columns:1fr;gap:28px}.card{position:static;order:-1}.steps{grid-template-columns:1fr}.rolewrap{grid-template-columns:1fr}.rolelist{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){main{padding:22px 14px 6px}.logo{width:138px}.chip{display:none}h1{font-size:34px}.lead{font-size:16.5px}.card{padding:24px 18px;border-radius:22px}.mfa{gap:6px}.mfa input{height:50px;font-size:20px}.rolelist{grid-template-columns:1fr}.sessions{grid-template-columns:1fr}.student{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="mock"><b>Mock preview</b> · No real sign in · No credentials collected</div>
+<header><div class="nav"><a href="index.html" aria-label="BuddyRide home"><img class="logo" src="buddyride-logo-transparent.png" alt="BuddyRide"></a><span class="chip">admin.buddyride.org · Team only · Invite only</span></div></header>
+<main>
+<div class="hero">
+<div>
+<p class="kicker">BuddyRide team dashboard</p>
+<h1>Sign in is for <span class="b">the team</span> only.<br><span class="g">Students just book.</span></h1>
+<p class="lead">Riders and volunteers never create an account to request a free airport pickup, book settlement help or volunteer. This door is only for invited administrators and coordinators.</p>
+<div class="student"><div class="ico"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></div><p><b>Coming to Canada or the USA?</b> You do not need this page.<br><a href="index.html#book">Book your free pickup, no sign in</a></p></div>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>Google or passkey</h3><p>No BuddyRide password to steal or reuse.</p></div>
+<div class="step"><div class="n">2</div><h3>Confirm it is you</h3><p>Security key, passkey or authenticator code. No SMS.</p></div>
+<div class="step"><div class="n">3</div><h3>Your work only</h3><p>Role, city, portfolio and assigned students limit every view.</p></div>
+</div>
+</div>
 
-/* Checklist + session */
-.split{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:30px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
-.panel h3{font-size:23px;margin-bottom:18px}
-.check{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.check li{display:flex;gap:12px;color:#40566f;font-weight:600}
-.check b{color:var(--navy)}
-.device{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px;background:#fbfdff}
-.device p{margin:0}
-.device .name{font-weight:800;color:var(--navy)}
-.device .meta{color:var(--muted);font-size:14px}
-.revoke{flex:none;border:2px solid var(--sky);background:#fff;color:var(--navy);border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
-.revoke:hover{border-color:#d99a9a;color:#8a2f2f}
-.stepup{background:linear-gradient(135deg,#eef8cf,var(--mist));border:1px solid var(--sky);border-radius:20px;padding:18px 20px;margin-top:18px;color:#40566f}
-.stepup b{color:var(--navy)}
-.stepup p{margin:0}
+<div class="card" aria-label="Mock team sign in">
+<div class="progress"><span>Step 1</span><i class="on"></i><span>Step 2</span><i></i><span>Dashboard</span><i></i></div>
+<h2>Team sign in</h2><p class="sub">Use the Google account or passkey your invite was sent to.</p>
+<button class="btn google" type="button" data-mock="Google sign in"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
+<button class="btn passkey" type="button" data-mock="Passkey sign in"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 4l3 3M14 7l3 3"/></svg>Use a passkey</button>
+<div class="divider">Then confirm it is you</div>
+<label id="mfa-label">Authenticator code</label>
+<div class="mfa" role="group" aria-labelledby="mfa-label">
+<input inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Code digit 1"><input inputmode="numeric" maxlength="1" aria-label="Code digit 2"><input inputmode="numeric" maxlength="1" aria-label="Code digit 3"><input inputmode="numeric" maxlength="1" aria-label="Code digit 4"><input inputmode="numeric" maxlength="1" aria-label="Code digit 5"><input inputmode="numeric" maxlength="1" aria-label="Code digit 6">
+</div>
+<p class="help">Mock boxes only. Never enter a real code on a preview page. You can paste a full code in the first box to test the layout.</p>
+<button class="btn verify" type="button" data-mock="Verification">Verify and open dashboard</button>
+<div class="foot">
+<p><span class="dot">●</span><span>Invite only. An uninvited Google account is refused.</span></p>
+<p><span class="dot">●</span><span>Session ends after 30 minutes idle, 12 hours maximum.</span></p>
+<p><span class="dot">●</span><span>Exports, deletions and role changes ask you to confirm again.</span></p>
+<p><span class="dot">●</span><span>Locked out? Contact Raphael. Resets are checked out of band.</span></p>
+</div></div>
+</div>
 
-footer{padding:36px 0 48px;text-align:center;color:var(--muted);font-size:14.5px}
-footer img{width:180px;height:auto;margin:0 auto 14px;display:block}
+<section><p class="kicker">Roles and scope</p><h2 class="sec">Tap a role. See exactly what they can access.</h2>
+<p class="secsub">Role decides the kind of work. City, portfolio and assignment decide which records. Both are checked on the server for every request.</p>
+<div class="rolewrap"><div class="rolelist" role="tablist" aria-label="Team roles" id="rolelist"></div>
+<div class="rolepanel" id="rolepanel" aria-live="polite"></div></div></section>
 
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160px);opacity:0;pointer-events:none;background:var(--navy);color:#fff;font-weight:800;border-radius:999px;padding:14px 22px;box-shadow:0 20px 44px rgba(6,26,40,.35);transition:transform .35s var(--ease);z-index:20;max-width:calc(100vw - 32px);text-align:center}
-.toast.show{transform:translate(-50%,0);opacity:1}
-.toast b{color:var(--lime)}
+<section><p class="kicker">Security and privacy</p><h2 class="sec">Built to protect students, not just logins</h2>
+<p class="secsub">The dashboard holds flight times, phone numbers and destinations for students arriving in a new country.</p>
+<details open><summary>Sign in and session protection</summary><ul>
+<li>Google sign in with invite allowlist, verified email and stable account binding.</li>
+<li>Passkeys and MFA for sensitive roles. No passwords stored, no SMS codes.</li>
+<li>Secure HttpOnly cookies, idle and absolute timeouts, instant device revoke.</li>
+<li>Rate limits and step up confirmation for exports, deletions and role changes.</li></ul></details>
+<details><summary>Data protection</summary><ul>
+<li>Least privilege by role, city, portfolio and assignment, checked server side.</li>
+<li>Encryption in transit and at rest, extra protection for contact details.</li>
+<li>Immutable audit log, alerting, tested backups and short retention.</li>
+<li>Public forms collect only what is needed. Sheet and dashboard stay private.</li></ul></details>
+<details><summary>Privacy and recovery</summary><ul>
+<li>Plain language consent, access, correction and deletion requests.</li>
+<li>Live tracking link only after approval and on travel day, expires after arrival.</li>
+<li>Driver location only with consent for that trip, stops at Arrived.</li>
+<li>Locked out recovery checked out of band, never by email alone.</li></ul></details>
 
-@media(max-width:960px){
-  .hero{grid-template-columns:1fr;gap:32px;padding:40px 0 30px}
-  .roles{grid-template-columns:1fr 1fr}
-  .split{grid-template-columns:1fr}
-}
-@media(max-width:600px){
-  .brand img{width:150px}
-  .navchips .plain{display:none}
-  h1{font-size:40px}
-  .lead{font-size:17.5px}
-  .signin{padding:28px 22px;border-radius:28px}
-  .roles{grid-template-columns:1fr}
-  .mfa{gap:7px}
-  .mfa input{height:54px;font-size:21px;border-radius:13px}
-  .panel{padding:24px 20px}
-  section{padding:26px 0}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-}
-</style>
-<style id="plain-colors-v1">
-/* Plain BuddyRide solid colours, Raphael Dec 29: fewer gradients */
-:root{--plain-navy:#0d2f45;--plain-blue:#5dafd4;--plain-green:#9db637;--plain-lime:#d9f08a;--plain-mist:#eef6fb;--plain-sky:#c6dcea}
-body{background:#fff}
-.primary,.btn.primary,.sendbtn{background:var(--plain-navy)!important;color:#fff!important;box-shadow:none!important}
-.primary:hover,.btn.primary:hover,.sendbtn:hover{background:#175a7d!important}
-.lime,.side-book,.btn-verify{background:var(--plain-green)!important;color:var(--plain-navy)!important;box-shadow:none!important}
-.lime:hover,.side-book:hover,.btn-verify:hover{background:var(--plain-lime)!important}
-.btn:after,.jcard:before{display:none!important}
-.hero{background:var(--plain-navy)!important}
-.hero-shade{background:rgba(6,26,40,.74)!important}
-footer{background:#f4f4f4!important}
-.side-scrim{background:rgba(7,31,48,.62)!important;backdrop-filter:none!important}
-.sidepane{background:#fff!important;backdrop-filter:none!important;border:1px solid var(--plain-sky)}
-.side-head{background:var(--plain-navy)!important}
-.side-head:before,.side-head:after{display:none!important}
-.side-hero{background:var(--plain-mist)!important;box-shadow:none!important;border:1px solid var(--plain-sky)}
-.side-ico{background:var(--plain-mist)!important;box-shadow:none!important}
-.side-panel a:before{background:var(--plain-green)!important;box-shadow:none!important}
-.side-panel a:hover,.side-panel a:focus{background:var(--plain-mist)!important}
-.side-panel a[aria-current=page]{background:var(--plain-navy)!important;box-shadow:none!important}
-.side-foot{background:var(--plain-navy)!important}
-.field.email-required{background:#fff!important}
-.field.email-preferred{background:#f4f9e8!important}
-.icon,.public-note .ic,.role .ic{background:var(--plain-mist)!important}
-.volunteer{background:#eef8cf!important}
-.help-moment,.role.super{background:var(--plain-navy)!important}
-.journey{background:var(--plain-navy)!important;backdrop-filter:none!important;box-shadow:0 18px 44px rgba(13,47,69,.24)!important}
-.journey:before,.journey:after{display:none!important}
-.jcard{background:rgba(255,255,255,.12)!important;backdrop-filter:none!important;box-shadow:none!important}
-.jcard:hover{background:rgba(255,255,255,.18)!important}
-.jorb{background:var(--plain-blue)!important;box-shadow:none!important}
-.jcard:nth-child(2) .jorb{background:var(--plain-green)!important}
-.jcard:nth-child(3) .jorb{background:#fff!important}
-.journey-progress i:after,.progress i{background:var(--plain-green)!important}
-.vacancy{background:#fff!important}
-.vacancy .vac-art{background:var(--plain-navy)!important}
-.p-tax{background:#123f5c!important}.p-winter{background:#2f7fa8!important}.p-settle{background:#71851f!important}.p-safety{background:var(--plain-navy)!important}
-.map{background:#eaf4fb!important}.avatar{background:var(--plain-blue)!important}.msgcard{background:#fff!important}.stepup{background:#eef8cf!important}
-.role-duties{margin:12px 0;padding-left:20px;color:#40566f;line-height:1.55}
-.role-duties li{margin:5px 0}
-.role-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.role-meta span{background:var(--plain-mist);color:var(--plain-navy);border:1px solid var(--plain-sky);border-radius:999px;padding:7px 11px;font-size:13px;font-weight:800}
-.role-meta span.time{background:#eef8cf;border-color:#cfe09a}
-.apply-btn{width:100%;min-height:54px;margin-top:4px}
-</style></head>
-<body>
-
-<div class="mockbar"><b>Mock preview</b> <span>· No real sign in, no credentials collected · Public booking needs no account</span></div>
-
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#" aria-label="BuddyRide home (mock)"><img src="buddyride-logo-transparent.png" alt="BuddyRide"></a>
-    <div class="navchips">
-      <span class="chip"><span class="dot" aria-hidden="true"></span>admin.buddyride.org</span>
-      <span class="chip plain">Team only · Invite only · noindex</span>
-    </div>
-  </div>
-</header>
-
-<main class="wrap">
-
-  <div class="hero">
-    <div>
-      <p class="kicker">BuddyRide team dashboard</p>
-      <h1>Sign in is for <span class="blue">the team</span> only. <span class="green">Students just book.</span></h1>
-      <p class="lead">Riders and volunteers never create an account to request a free airport pickup or to volunteer. This door is only for invited BuddyRide administrators and coordinators.</p>
-
-      <div class="public-note">
-        <div class="ic" aria-hidden="true">✈</div>
-        <p><b>Coming to Canada?</b> You do not need this page. Book your free airport pickup and settlement guidance on the public site, no sign in, no password.</p>
-      </div>
-
-      <ul class="trust">
-        <li><span class="tick" aria-hidden="true">✓</span><span><b>No BuddyRide passwords.</b> Google sign in or a passkey, plus a second factor for sensitive roles.</span></li>
-        <li><span class="tick" aria-hidden="true">✓</span><span><b>Invite only allowlist.</b> A Google account that is not invited is refused, even if Google accepts it.</span></li>
-        <li><span class="tick" aria-hidden="true">✓</span><span><b>Least privilege.</b> Each person sees only their role, city, portfolio and assigned students.</span></li>
-      </ul>
-    </div>
-
-    <div class="signin" aria-label="Mock team sign in">
-      <h2>Team sign in</h2>
-      <p class="sub">Use the Google account or passkey your invite was sent to.</p>
-
-      <button class="btn btn-google" type="button" data-mock="Google sign in">
-        <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
-        Continue with Google
-      </button>
-
-      <button class="btn btn-passkey" type="button" data-mock="Passkey sign in">
-        <span aria-hidden="true">🔑</span> Use a passkey
-      </button>
-
-      <div class="divider" aria-hidden="true">Then confirm it is you</div>
-
-      <p class="mfa-label" id="mfa-label">Authenticator or security key code</p>
-      <div class="mfa" role="group" aria-labelledby="mfa-label">
-        <input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Code digit 1" placeholder="·">
-        <input inputmode="numeric" maxlength="1" aria-label="Code digit 2" placeholder="·">
-        <input inputmode="numeric" maxlength="1" aria-label="Code digit 3" placeholder="·">
-        <input inputmode="numeric" maxlength="1" aria-label="Code digit 4" placeholder="·">
-        <input inputmode="numeric" maxlength="1" aria-label="Code digit 5" placeholder="·">
-        <input inputmode="numeric" maxlength="1" aria-label="Code digit 6" placeholder="·">
-      </div>
-      <p class="mfa-help">Mock boxes only. Never enter a real code on a preview page. In production, codes are checked on the server and attempts are rate limited.</p>
-
-      <button class="btn btn-verify" type="button" data-mock="MFA verification">Verify and open dashboard</button>
-
-      <div class="signin-foot">
-        <p><span class="lock" aria-hidden="true">●</span><span>Invite only. No public sign up, no rider or volunteer accounts.</span></p>
-        <p><span class="lock" aria-hidden="true">●</span><span>Sessions end after 30 minutes idle, 12 hours maximum. Exports, deletions and role changes ask you to confirm again.</span></p>
-        <p><span class="lock" aria-hidden="true">●</span><span>Locked out? Contact Raphael. MFA resets are checked out of band, never by email alone.</span></p>
-      </div>
-    </div>
-  </div>
-
-  <section aria-labelledby="roles-h">
-    <div class="section-head">
-      <p class="kicker">Roles and scope</p>
-      <h2 class="sec" id="roles-h">Everyone sees only the work that is theirs</h2>
-      <p class="sec-sub">Role decides the kind of work. City, portfolio and assignment decide which records. Both are checked on the server for every request.</p>
-    </div>
-
-    <div class="roles">
-      <article class="role">
-        <div class="ic" aria-hidden="true">🧭</div>
-        <h3>Operations</h3>
-        <p class="who">Donald Bimpong · Operations Lead</p>
-        <p>Ride requests, driver and welfare assignment, confirmation and reminder emails, operations reporting.</p>
-        <div class="scope"><span>All cities</span><span>Rides</span><span>Assign</span><span class="no">No role changes</span></div>
-      </article>
-
-      <article class="role">
-        <div class="ic" aria-hidden="true">🙋</div>
-        <h3>Volunteer Coordinator</h3>
-        <p class="who">Cephas Amoah</p>
-        <p>Volunteer applications, approvals, availability and portfolios. Final volunteer decisions with Operations.</p>
-        <div class="scope"><span>Volunteers</span><span>Approve</span><span>Availability</span><span class="no">No ride decisions</span></div>
-      </article>
-
-      <article class="role">
-        <div class="ic" aria-hidden="true">💚</div>
-        <h3>Welfare</h3>
-        <p class="who">Derrick Kpakpo Allotey · Benedicta N Biyimba</p>
-        <p>Welcome and settlement guidance for assigned students, welfare check ins, journey pass follow up.</p>
-        <div class="scope"><span>Assigned students</span><span>Settlement</span><span>Welcome mail</span><span class="no">No exports</span></div>
-      </article>
-
-      <article class="role">
-        <div class="ic" aria-hidden="true">📍</div>
-        <h3>Regional Coordinator</h3>
-        <p class="who">Francis Ala Adjetey · Manitoba</p>
-        <p>Winnipeg and Manitoba pickups end to end, inside Manitoba scope only. Other cities are not visible.</p>
-        <div class="scope"><span>Manitoba only</span><span>Winnipeg</span><span>Assign local team</span><span class="no">No other cities</span></div>
-      </article>
-
-      <article class="role">
-        <div class="ic" aria-hidden="true">🤝</div>
-        <h3>Facilitator, limited</h3>
-        <p class="who">Emma Kwarteng · assigned pickups only</p>
-        <p>Sees only the students and pickups explicitly assigned to her. No browsing the full list, no search across students.</p>
-        <div class="scope"><span>Assigned only</span><span>Pickup details</span><span class="no">No browse</span><span class="no">No export</span></div>
-      </article>
-
-      <article class="role super">
-        <div class="ic" aria-hidden="true">🛡️</div>
-        <h3>Super Admin</h3>
-        <p class="who">Raphael Aidoo · Founder and President</p>
-        <p>Full oversight, invites, roles, security settings and audit log. Even here, exports and deletions need a fresh confirmation and a reason.</p>
-        <div class="scope"><span>All cities</span><span>Roles and invites</span><span>Audit log</span><span class="no">Step up to export</span></div>
-      </article>
-    </div>
-  </section>
-
-  <section aria-labelledby="security-h">
-    <div class="section-head">
-      <p class="kicker">Security checklist</p>
-      <h2 class="sec" id="security-h">Built to protect students, not just logins</h2>
-      <p class="sec-sub">The dashboard holds flight times, phone numbers and home addresses for students arriving in a new country. The controls below are the production requirements behind this mock.</p>
-    </div>
-
-    <div class="split">
-      <div class="panel">
-        <h3>Production checklist</h3>
-        <ul class="check">
-          <li><span class="tick" aria-hidden="true">✓</span><span><b>Google OIDC allowlist plus passkeys.</b> Verified email, stable account binding, no passwords stored.</span></li>
-          <li><span class="tick" aria-hidden="true">✓</span><span><b>MFA for sensitive roles.</b> Hardware key, passkey or authenticator app. No SMS codes.</span></li>
-          <li><span class="tick" aria-hidden="true">✓</span><span><b>Secure sessions.</b> HttpOnly, Secure, SameSite cookies, idle and absolute timeouts, instant revoke.</span></li>
-          <li><span class="tick" aria-hidden="true">✓</span><span><b>OWASP ASVS Level 2.</b> CSRF tokens, strict CSP, parameterized queries, rate limits, Turnstile on public forms.</span></li>
-          <li><span class="tick" aria-hidden="true">✓</span><span><b>Encrypted and minimized.</b> TLS, encryption at rest, field level encryption for contact details, short retention.</span></li>
-          <li><span class="tick" aria-hidden="true">✓</span><span><b>Audited and recoverable.</b> Immutable audit log, alerting, secrets manager, backups with tested restore.</span></li>
-          <li><span class="tick" aria-hidden="true">✓</span><span><b>PIPEDA aligned.</b> Plain language consent, access and deletion requests, Canadian region preferred.</span></li>
-        </ul>
-      </div>
-
-      <div class="panel">
-        <h3>Your sessions and devices</h3>
-        <div class="device">
-          <p><span class="name">This device</span><br><span class="meta">Mock session · Toronto area · active now</span></p>
-          <button class="revoke" type="button" data-mock="Session revoke">Revoke</button>
-        </div>
-        <div class="device">
-          <p><span class="name">Phone passkey</span><br><span class="meta">Mock device · last used 2 days ago</span></p>
-          <button class="revoke" type="button" data-mock="Device revoke">Revoke</button>
-        </div>
-        <div class="stepup">
-          <p><b>Step up before sensitive actions.</b> Exporting student data, deleting a record or changing a role asks for your passkey or code again, and writes an audit entry with your reason.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+<h3 style="margin-top:28px;font-size:22px">Your sessions and devices</h3>
+<div class="sessions">
+<div class="device"><p><b>This device</b><br><span>Mock session · active now</span></p><button class="revoke" data-mock="Session revoke">Revoke</button></div>
+<div class="device"><p><b>Phone passkey</b><br><span>Mock device · last used 2 days ago</span></p><button class="revoke" data-mock="Device revoke">Revoke</button></div>
+</div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <img src="buddyride-logo-transparent.png" alt="BuddyRide">
-    <p>Mock preview only. Nothing on this page signs anyone in or collects credentials.<br>
-    Public riders and volunteers book with no account. Team sign in lives at admin.buddyride.org in production.</p>
-  </div>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"><b>Mock only.</b> <span id="toast-text">No real sign in happens on this preview.</span></div>
-
+<footer><img src="buddyride-logo-transparent.png" alt="BuddyRide">Mock preview only. Public riders and volunteers book with no account.<br>Team sign in lives at admin.buddyride.org in production.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"><b>Mock only.</b> <span id="toast-text"></span></div>
 <script>
-(function(){
-  var toast=document.getElementById('toast'), text=document.getElementById('toast-text'), timer;
-  function show(msg){
-    text.textContent=msg+' is not wired up on this preview. No credentials are collected.';
-    toast.classList.add('show');
-    clearTimeout(timer);
-    timer=setTimeout(function(){toast.classList.remove('show')},3600);
-  }
-  document.querySelectorAll('[data-mock]').forEach(function(el){
-    el.addEventListener('click',function(){show(el.getAttribute('data-mock'))});
-  });
-  var boxes=Array.prototype.slice.call(document.querySelectorAll('.mfa input'));
-  boxes.forEach(function(box,i){
-    box.addEventListener('input',function(){
-      box.value=box.value.replace(/\D/g,'').slice(0,1);
-      if(box.value&&i<boxes.length-1)boxes[i+1].focus();
-    });
-    box.addEventListener('keydown',function(e){
-      if(e.key==='Backspace'&&!box.value&&i>0)boxes[i-1].focus();
-    });
-  });
-})();
-</script>
-</body>
-</html>
+var roles=[
+{t:"Super Admin",w:"Raphael Aidoo · Founder and President",d:"Full oversight, invites, roles, security settings and audit log. Exports and deletions still need fresh confirmation and a reason.",s:["All cities","Roles and invites","Audit log"],n:["Step up to export"]},
+{t:"Operations",w:"Donald Bimpong · Operations Lead",d:"Ride requests, driver and welfare assignment, confirmation and reminder emails, operations reporting.",s:["All cities","Rides","Assign"],n:["No role changes"]},
+{t:"Volunteer Coordinator",w:"Cephas Amoah",d:"Volunteer applications, approvals, availability and portfolios. Final volunteer decisions with Operations.",s:["Volunteers","Approve","Availability"],n:["No ride decisions"]},
+{t:"Welfare",w:"Derrick Kpakpo Allotey · Benedicta N Biyimba",d:"Welcome and settlement guidance for assigned students, welfare check ins and Journey Pass follow up.",s:["Assigned students","Settlement","Welcome mail"],n:["No exports"]},
+{t:"Regional Coordinator",w:"Francis Ala Adjetey · Manitoba",d:"Winnipeg and Manitoba pickups end to end, inside Manitoba scope only. Other cities are not visible.",s:["Manitoba only","Winnipeg","Assign local team"],n:["No other cities"]},
+{t:"Facilitator, limited",w:"Emma Kwarteng · assigned pickups only",d:"Sees only students and pickups explicitly assigned to her. No browsing the full list.",s:["Assigned only","Pickup details"],n:["No browse","No export"]}
+];
+var list=document.getElementById('rolelist'),panel=document.getElementById('rolepanel');
+function showRole(i){
+ document.querySelectorAll('.rolebtn').forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false')});
+ var r=roles[i];
+ panel.innerHTML='<h3>'+r.t+'</h3><p class="who">'+r.w+'</p><p>'+r.d+'</p><div class="scope">'+r.s.map(function(x){return '<span>'+x+'</span>'}).join('')+r.n.map(function(x){return '<span class="no">'+x+'</span>'}).join('')+'</div>';
+}
+roles.forEach(function(r,i){var b=document.createElement('button');b.className='rolebtn';b.setAttribute('role','tab');b.innerHTML='<b>'+r.t+'</b><span>'+r.w+'</span>';b.onclick=function(){showRole(i)};list.appendChild(b)});
+showRole(0);
+var toast=document.getElementById('toast'),tt=document.getElementById('toast-text'),timer;
+document.querySelectorAll('[data-mock]').forEach(function(el){el.addEventListener('click',function(){tt.textContent=el.getAttribute('data-mock')+' is not wired up here. No credentials are collected.';toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},3600)})});
+var boxes=[].slice.call(document.querySelectorAll('.mfa input'));
+boxes.forEach(function(box,i){
+ box.addEventListener('input',function(){var v=box.value.replace(/\D/g,'');
+  if(v.length>1){v.split('').slice(0,6).forEach(function(d,j){if(boxes[j])boxes[j].value=d});boxes[Math.min(v.length,6)-1].focus();return}
+  box.value=v;if(v&&i<5)boxes[i+1].focus()});
+ box.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!box.value&&i>0)boxes[i-1].focus()});
+});
+</script></body></html>
