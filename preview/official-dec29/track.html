@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Track your BuddyRide: Live Ride, Flight and Driver Tracking Preview</title>
+<style>
+:root{--navy:#0d2f45;--blue:#5dafd4;--green:#9db637;--lime:#d9f08a;--sky:#c6dcea;--mist:#eef6fb;--ink:#17384f;--muted:#5d7488;--line:#d7e4ee}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--mist)}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:auto;padding:10px 18px;display:flex;align-items:center;gap:16px}
+.top img{height:42px;width:auto;display:block}.top nav{margin-left:auto;display:flex;gap:18px;font-weight:750;font-size:15px}
+.top nav a{text-decoration:none}.preview-pill{background:#fff3cd;color:#6b5200;border:1px solid #f0d98c;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:850}
+.wrap{max-width:1180px;margin:auto;padding:22px 18px 70px}
+.hero{display:flex;justify-content:space-between;gap:20px;align-items:end;margin:8px 0 18px}
+.kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:900;color:#6f8b1f}
+h1{font-family:Sora,Inter,system-ui,sans-serif;font-size:clamp(32px,5vw,56px);line-height:1.02;letter-spacing:-.03em;color:var(--navy);margin:6px 0 10px}
+.sub{font-size:18px;line-height:1.55;color:var(--muted);max-width:62ch;margin:0}
+.sharebtn{flex:none;border:0;background:var(--navy);color:#fff;font-weight:850;padding:15px 20px;border-radius:999px;box-shadow:0 14px 30px rgba(13,47,69,.22)}
+.sharebtn:hover{background:#15425f}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,.9fr);gap:20px;align-items:start}
+.mapcard{background:#fff;border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:0 24px 60px rgba(13,47,69,.13)}
+.map{position:relative;height:560px;background:linear-gradient(145deg,#e8f3f8,#f7fbf3 55%,#eaf4fb);overflow:hidden}
+.map svg{width:100%;height:100%;display:block}
+.mapchip{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 12px 30px rgba(13,47,69,.14);max-width:78%}
+.mapchip b{color:var(--navy);font-size:17px}.mapchip span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.mapchip .live{display:inline-flex;width:fit-content;align-items:center;gap:7px;background:var(--navy);color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.live i{width:8px;height:8px;border-radius:50%;background:#8ee06a;box-shadow:0 0 0 0 rgba(142,224,106,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(142,224,106,0)}100%{box-shadow:0 0 0 0 rgba(142,224,106,0)}}
+.eta{position:absolute;right:16px;top:16px;background:var(--navy);color:#fff;border-radius:20px;padding:12px 15px;text-align:center;box-shadow:0 14px 32px rgba(13,47,69,.25)}
+.eta b{font-family:Sora,Inter,sans-serif;font-size:28px;display:block;line-height:1}.eta span{font-size:12px;opacity:.85;font-weight:750}
+.sheet{padding:20px}
+.statusline{display:flex;justify-content:space-between;gap:14px;align-items:start}
+.statusline h2{font-family:Sora,Inter,sans-serif;color:var(--navy);font-size:28px;line-height:1.12;margin:0 0 6px;letter-spacing:-.02em}
+.statusline p{margin:0;color:var(--muted);line-height:1.5}
+.progress{height:10px;background:#e4eef5;border-radius:999px;overflow:hidden;margin:18px 0 8px}
+.progress i{display:block;height:100%;width:12%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:999px;transition:width .7s cubic-bezier(.2,.8,.25,1)}
+.stagecount{font-size:13px;font-weight:850;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.driver{display:flex;gap:14px;align-items:center;background:var(--mist);border:1px solid var(--line);border-radius:22px;padding:14px;margin-top:16px}
+.avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,var(--blue),var(--green));color:#fff;display:grid;place-items:center;font-family:Sora,Inter,sans-serif;font-weight:900;font-size:20px;flex:none;border:3px solid #fff;box-shadow:0 8px 20px rgba(13,47,69,.18)}
+.driver b{color:var(--navy);font-size:17px}.driver p{margin:2px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.actions{margin-left:auto;display:flex;gap:8px}.round{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;display:grid;place-items:center;text-decoration:none}
+.controls{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.primary{flex:1;min-height:56px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-weight:900;font-size:16px;padding:14px 18px}
+.primary:hover{background:#15425f}.ghost{min-height:56px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:850;border-radius:999px;padding:14px 18px}
+.side{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:0 16px 42px rgba(13,47,69,.08)}
+.card h2,.card h3{font-family:Sora,Inter,sans-serif;color:var(--navy);margin:0 0 12px;letter-spacing:-.02em}
+.flight{display:flex;align-items:center;gap:12px}.flight .code{font-family:Sora,Inter,sans-serif;font-size:26px;font-weight:900;color:var(--navy)}
+.flight .arrow{flex:1;text-align:center;color:var(--green);font-size:22px}.flight small{display:block;color:var(--muted);font-weight:700;margin-top:2px}
+.flightmeta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+.flightmeta div{background:var(--mist);border-radius:16px;padding:11px}.flightmeta span{display:block;font-size:12px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.flightmeta b{color:var(--navy)}
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline:before{content:"";position:absolute;left:15px;top:18px;bottom:18px;width:3px;background:#e0ebf3;border-radius:99px}
+.timeline li{position:relative;display:flex;gap:13px;padding:9px 0;align-items:flex-start}
+.dot{width:33px;height:33px;flex:none;border-radius:50%;background:#fff;border:3px solid #cfdde8;display:grid;place-items:center;font-size:15px;z-index:1;color:var(--muted)}
+li.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+li.now .dot{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 6px rgba(93,175,212,.25)}
+.timeline b{color:var(--navy);display:block}.timeline span{color:var(--muted);font-size:14px;line-height:1.45;display:block}
+li:not(.done):not(.now){opacity:.62}
+.toggle{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.toggle:first-of-type{border-top:0}.toggle b{color:var(--navy);display:block}.toggle span{color:var(--muted);font-size:14px;line-height:1.45;display:block}
+.switch{position:relative;width:56px;height:32px;flex:none}.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;background:#cfdde8;border-radius:999px;transition:.25s}.switch i:after{content:"";position:absolute;width:26px;height:26px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.25s;box-shadow:0 3px 9px rgba(0,0,0,.2)}
+.switch input:checked+i{background:var(--green)}.switch input:checked+i:after{transform:translateX(24px)}
+.switch input:focus-visible+i{outline:3px solid var(--blue);outline-offset:3px}
+.note{background:#f7fbe9;border:1px solid #dcebb4;border-radius:18px;padding:14px;color:#42551a;line-height:1.55;font-size:14px}
+.emails{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.emails li{display:flex;gap:11px;background:var(--mist);border:1px solid var(--line);border-radius:16px;padding:12px}
+.emails b{color:var(--navy);display:block;font-size:14px}.emails span{color:var(--muted);font-size:13px;line-height:1.45;display:block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--navy);color:#fff;padding:14px 18px;border-radius:999px;font-weight:800;box-shadow:0 18px 42px rgba(13,47,69,.3);transition:.35s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+footer{max-width:1180px;margin:auto;padding:0 18px 44px;color:var(--muted);font-size:14px;line-height:1.6}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.map{height:470px}.top nav{display:none}.hero{align-items:start;flex-direction:column}.sharebtn{width:100%}}
+@media(max-width:620px){.mapchip{max-width:60%;padding:10px 11px}.mapchip b{font-size:15px}.eta{padding:10px 11px}.wrap{padding:16px 12px 54px}.map{height:430px;border-radius:0}.mapcard{border-radius:24px}.sheet{padding:17px}.statusline h2{font-size:24px}.eta b{font-size:23px}.flightmeta{grid-template-columns:1fr 1fr}.driver{align-items:flex-start}.actions{flex-direction:column}.primary{flex-basis:100%}.ghost{flex:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header class="top"><div class="topin"><a href="index.html" aria-label="BuddyRide home"><img src="buddyride-logo-transparent.png" alt="BuddyRide"></a><span class="preview-pill">Preview sample trip</span>
+<nav><a href="index.html#rideForm">Book a ride</a><a href="index.html#safety">Safety</a><a href="learn.html">Learn</a><a href="help.html">Help</a></nav></div></header>
+
+<main class="wrap">
+<div class="hero"><div><div class="kicker">Live trip tracking</div><h1>Your buddy is on the way.</h1>
+<p class="sub">Follow the flight, your driver and every step from booked to settled in one place. Family can follow with a private share link. No account needed.</p></div>
+<button class="sharebtn" id="shareBtn" type="button">Share with family</button></div>
+
+<div class="layout">
+<section class="mapcard" aria-label="Live trip map preview">
+<div class="map">
+<svg viewBox="0 0 900 560" role="img" aria-label="Animated sample map from Montreal airport to a student home">
+<defs><linearGradient id="routeGrad" x1="0" x2="1"><stop offset="0" stop-color="#5dafd4"/><stop offset="1" stop-color="#9db637"/></linearGradient>
+<filter id="soft"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0d2f45" flood-opacity=".22"/></filter></defs>
+<rect width="900" height="560" fill="#eaf4f8"/>
+<path d="M0 120 C180 70 300 170 470 120 S760 60 900 130 L900 0 L0 0Z" fill="#dceef7"/>
+<path d="M0 470 C170 410 300 500 500 450 S790 390 900 450 L900 560 L0 560Z" fill="#eef6df"/>
+<g stroke="#ffffff" stroke-width="26" stroke-linecap="round" opacity=".92">
+<path d="M-30 390 C180 330 300 390 470 300 S760 180 930 220" fill="none"/>
+<path d="M120 580 C180 420 150 250 260 90" fill="none"/><path d="M430 580 C470 430 430 260 560 40" fill="none"/>
+<path d="M720 580 C700 420 760 250 700 30" fill="none"/><path d="M-30 210 C220 250 520 170 930 90" fill="none"/></g>
+<g stroke="#c9dce8" stroke-width="3" stroke-linecap="round"><path d="M-30 390 C180 330 300 390 470 300 S760 180 930 220" fill="none"/><path d="M120 580 C180 420 150 250 260 90" fill="none"/><path d="M430 580 C470 430 430 260 560 40" fill="none"/></g>
+<g fill="#cfe4d5"><circle cx="180" cy="150" r="54"/><circle cx="650" cy="420" r="70"/><circle cx="800" cy="130" r="46"/></g>
+<g fill="#b9d9ea"><ellipse cx="350" cy="105" rx="95" ry="34"/><ellipse cx="760" cy="500" rx="120" ry="38"/></g>
+<path id="routeBase" d="M150 405 C285 350 330 430 455 335 C565 252 610 300 745 190" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round"/>
+<path id="route" d="M150 405 C285 350 330 430 455 335 C565 252 610 300 745 190" fill="none" stroke="url(#routeGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 17"/>
+<path id="routeDone" d="M150 405 C285 350 330 430 455 335 C565 252 610 300 745 190" fill="none" stroke="#0d2f45" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 1000"/>
+<g filter="url(#soft)"><circle cx="150" cy="405" r="31" fill="#0d2f45"/><text x="150" y="416" text-anchor="middle" font-size="27">✈</text>
+<rect x="92" y="444" width="116" height="34" rx="17" fill="#ffffff"/><text x="150" y="466" text-anchor="middle" font-size="16" font-weight="800" fill="#0d2f45">YUL Airport</text></g>
+<g filter="url(#soft)"><circle cx="745" cy="190" r="31" fill="#9db637"/><text x="745" y="201" text-anchor="middle" font-size="25">⌂</text>
+<rect x="682" y="112" width="126" height="34" rx="17" fill="#ffffff"/><text x="745" y="134" text-anchor="middle" font-size="16" font-weight="800" fill="#0d2f45">New home</text></g>
+<g id="car" filter="url(#soft)"><circle r="29" fill="#ffffff"/><circle r="24" fill="#0d2f45"/><text y="9" text-anchor="middle" font-size="25">🚗</text></g>
+<g id="plane"><circle r="24" fill="#ffffff" filter="url(#soft)"/><text y="8" text-anchor="middle" font-size="22">✈</text></g>
+</svg>
+<div class="mapchip"><span class="live"><i></i> Live preview</span><b id="mapTitle" style="display:block;margin-top:8px">Driver heading to YUL</b><span id="mapSub">Sample location only. Real tracking starts with driver consent.</span></div>
+<div class="eta"><b id="etaNum">18 min</b><span id="etaLabel">driver to airport</span></div>
+</div>
+
+<div class="sheet">
+<div class="statusline"><div><h2 id="statusTitle">Driver en route to the airport</h2><p id="statusText">Your driver left on time. Your welfare buddy can see the same trip progress.</p></div>
+<span class="stagecount" id="stageCount">Step 3 of 8</span></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<div class="driver"><div class="avatar" aria-hidden="true">BR</div>
+<div><b>Your BuddyRide driver</b><p>Team checked student volunteer<br><span id="carLine">Car and plate shared privately after assignment</span></p></div>
+<div class="actions"><a class="round" href="tel:+15146380643" aria-label="Call BuddyRide">☎</a><a class="round" href="mailto:buddyrideinc@gmail.com" aria-label="Email BuddyRide">✉</a></div></div>
+<div class="controls"><button class="primary" id="nextBtn" type="button">Preview next step</button>
+<button class="ghost" id="playBtn" type="button">Play full trip</button><button class="ghost" id="resetBtn" type="button">Reset</button></div>
+<p style="color:var(--muted);font-size:14px;line-height:1.55;margin:14px 0 0">This page is a design preview with sample data. It does not collect or show anyone's real location.</p>
+</div></section>
+
+<aside class="side">
+<section class="card" aria-label="Live flight status preview"><h2>Flight status</h2>
+<div class="flight"><div><span class="code">ACC</span><small>Accra</small></div><div class="arrow">✈ ━━━</div><div style="text-align:right"><span class="code">YUL</span><small>Montreal</small></div></div>
+<div class="flightmeta"><div><span>Flight</span><b>Sample AC 000</b></div><div><span>Status</span><b id="flightStatus">In the air</b></div><div><span>Landing</span><b id="flightEta">4:10 pm</b></div>
+<div><span>Terminal</span><b>Arrivals</b></div><div><span>Gate</span><b id="gate">To confirm</b></div><div><span>Updated</span><b id="flightUpdated">Just now</b></div></div>
+<p style="color:var(--muted);line-height:1.55;margin:14px 0 0">In production, flight times come from a live flight data provider and are checked against the airline before pickup decisions.</p></section>
+
+<section class="card"><h2>Trip progress</h2><ol class="timeline" id="timeline"></ol></section>
+
+<section class="card"><h2>Location sharing and privacy</h2>
+<div class="toggle"><div><b>Driver location</b><span>Driver taps Start sharing. Stops automatically at Arrived.</span></div><label class="switch"><input type="checkbox" id="driverShare" checked><i></i></label></div>
+<div class="toggle"><div><b>Student location</b><span>Optional after landing, only to help you meet.</span></div><label class="switch"><input type="checkbox" id="studentShare"><i></i></label></div>
+<div class="toggle"><div><b>Family share link</b><span>Private link, expires 24 hours after arrival. Student can revoke anytime.</span></div><label class="switch"><input type="checkbox" id="familyShare" checked><i></i></label></div>
+<div class="note" style="margin-top:14px"><b>Privacy by design:</b> exact home address is never shown on the family link. Location history is deleted after the trip, and only assigned driver, welfare buddy and coordinators can see live details.</div></section>
+
+<section class="card"><h2>Email updates at every step</h2><ul class="emails" id="emailLog"></ul>
+<p style="color:var(--muted);line-height:1.55;margin:14px 0 0">Each update goes to the student, copied to driver, welfare buddy, Cephas, Derrick and Donald. Francis is copied for Manitoba pickups. No duplicate sends.</p></section>
+</aside>
+</div></main>
+<footer>BuddyRide free airport rides and settlement guidance for international students. In an emergency, call 911 first, then contact BuddyRide at <a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a>.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const stages=[
+{title:"Ride booked",head:"We received your request",text:"BuddyRide is matching a driver and welfare buddy for your arrival.",map:"Request received",eta:"Booked",etaLabel:"matching your buddy",flight:"Scheduled",gate:"To confirm",car:.02,plane:.18,email:"Request received: student, with team copied"},
+{title:"Driver assigned",head:"Your driver and welfare buddy are confirmed",text:"Names, meeting point and contact details are shared privately by email.",map:"Driver and welfare confirmed",eta:"Confirmed",etaLabel:"pickup team ready",flight:"On time",gate:"To confirm",car:.08,plane:.34,email:"Pickup confirmed: student cc driver, welfare and coordinators"},
+{title:"Driver en route",head:"Driver en route to the airport",text:"Your driver left on time. Your welfare buddy can see the same trip progress.",map:"Driver heading to YUL",eta:"18 min",etaLabel:"driver to airport",flight:"In the air",gate:"To confirm",car:.28,plane:.58,email:"Driver en route: all parties updated"},
+{title:"Flight landed",head:"Your flight has landed",text:"Take your time through immigration and baggage. Call your driver when you reach arrivals.",map:"Flight landed at YUL",eta:"Landed",etaLabel:"meet at arrivals",flight:"Landed",gate:"Arrivals",car:.48,plane:.92,email:"Have you landed: call driver first, WhatsApp second"},
+{title:"Met at arrivals",head:"You met your BuddyRide team",text:"Welcome to Canada. Your driver and welfare buddy will help with your bags.",map:"Met at arrivals",eta:"Met",etaLabel:"welcome to Canada",flight:"Arrived",gate:"Arrivals",car:.55,plane:1,email:"Met at arrivals: family and team updated"},
+{title:"On the road",head:"On the road to your new home",text:"Family can follow the trip progress without seeing your exact home address.",map:"On the road home",eta:"24 min",etaLabel:"to new home",flight:"Arrived",gate:"Arrivals",car:.76,plane:1,email:"On the road: live trip link included"},
+{title:"Arrived home",head:"Arrived safely",text:"Driver location sharing has stopped. Welcome email and first week checklist are on the way.",map:"Arrived safely",eta:"Arrived",etaLabel:"location sharing stopped",flight:"Arrived",gate:"Arrivals",car:.98,plane:1,email:"Arrived safely: welcome and thank you emails sent once"},
+{title:"Settled",head:"Settlement guidance started",text:"Book phone, bank, SIN, transit, groceries and community help with your settlement guide.",map:"Settled, first week started",eta:"Settled",etaLabel:"settlement slots open",flight:"Arrived",gate:"Arrivals",car:1,plane:1,email:"Settlement next steps: student cc driver, welfare and coordinators"}
+];
+let stage=2,timer=null;
+const $=id=>document.getElementById(id),route=$('route'),done=$('routeDone'),car=$('car'),plane=$('plane');
+const routeLen=route.getTotalLength();
+function pointAt(p){return route.getPointAtLength(Math.max(0,Math.min(1,p))*routeLen)}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function render(){
+ const s=stages[stage];
+ $('statusTitle').textContent=s.head;$('statusText').textContent=s.text;$('mapTitle').textContent=s.map;
+ $('etaNum').textContent=s.eta;$('etaLabel').textContent=s.etaLabel;$('flightStatus').textContent=s.flight;$('gate').textContent=s.gate;
+ $('stageCount').textContent='Step '+(stage+1)+' of 8';$('progressBar').style.width=((stage+1)/8*100)+'%';
+ $('nextBtn').textContent=stage===7?'Trip complete':'Preview next step: '+stages[stage+1].title;
+ const cp=pointAt(s.car);car.setAttribute('transform','translate('+cp.x+' '+cp.y+')');
+ const pp={x:120+620*s.plane,y:110-55*Math.sin(s.plane*Math.PI)};plane.setAttribute('transform','translate('+pp.x+' '+pp.y+')');
+ done.style.strokeDasharray=(s.car*routeLen)+' '+routeLen;
+ $('timeline').innerHTML=stages.map((x,i)=>'<li class="'+(i<stage?'done':i===stage?'now':'')+'"><span class="dot">'+(i<stage?'✓':i+1)+'</span><div><b>'+x.title+'</b><span>'+x.text+'</span></div></li>').join('');
+ $('emailLog').innerHTML=stages.slice(0,stage+1).map((x,i)=>'<li><span aria-hidden="true">✉</span><div><b>'+x.title+' email</b><span>'+x.email+'</span></div></li>').join('');
+ if(stage>=6){$('driverShare').checked=false}
+}
+$('nextBtn').onclick=()=>{if(stage<7){stage++;render();toast(stages[stage].title+' email preview added')}else toast('Sample trip complete')};
+$('resetBtn').onclick=()=>{clearInterval(timer);timer=null;$('playBtn').textContent='Play full trip';stage=0;$('driverShare').checked=true;render()};
+$('playBtn').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('playBtn').textContent='Play full trip';return}
+ if(stage===7)stage=0;render();$('playBtn').textContent='Pause preview';
+ timer=setInterval(()=>{if(stage<7){stage++;render()}else{clearInterval(timer);timer=null;$('playBtn').textContent='Play full trip';toast('Sample trip complete')}},1800)};
+$('shareBtn').onclick=async()=>{const link=location.href.split('#')[0]+'#family-preview';
+ try{await navigator.clipboard.writeText(link);toast('Family preview link copied. Real links expire after arrival.')}
+ catch(e){toast('Family share link ready in production with expiry and revoke.')}};
+['driverShare','studentShare','familyShare'].forEach(id=>$(id).addEventListener('change',e=>toast(e.target.checked?'Sharing on for this preview':'Sharing off. Location stops right away.')));
+render();
+</script></body></html>
