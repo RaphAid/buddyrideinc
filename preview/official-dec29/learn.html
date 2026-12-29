@@ -194,7 +194,25 @@ footer{background:#f4f4f4!important}
 .role-meta span{background:var(--plain-mist);color:var(--plain-navy);border:1px solid var(--plain-sky);border-radius:999px;padding:7px 11px;font-size:13px;font-weight:800}
 .role-meta span.time{background:#eef8cf;border-color:#cfe09a}
 .apply-btn{width:100%;min-height:54px;margin-top:4px}
-</style></head><body>
+</style>
+<style id="plain-crisp">
+/* Plain and crisp: no blur, no text shadow, no heavy shadows. Raphael Dec 29. */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{background:#fff}
+*,*:before,*:after{text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+nav.top,.topbar,header.top{background:#fff!important}
+.sidepane,.side-panel{background:#fff!important}
+.side-scrim{background:rgba(13,47,69,.55)!important}
+.hero-video{animation:none!important;transform:none!important}
+.hero-shade{background:rgba(6,26,40,.68)!important}
+.hero-copy,.hero-copy h1,.hero-copy .lead,.hero-copy .route{color:#fff!important}
+.hero-copy .pill{background:#fff!important;color:#0d2f45!important}
+.reveal{opacity:1!important;transform:none!important}
+a:hover,button:hover,.card:hover,.btn:hover,.side-book:hover,.side-panel a:hover,.side-simple a:hover{transform:none!important}
+:focus-visible{outline:3px solid #5dafd4!important;outline-offset:2px}
+input:focus,select:focus,textarea:focus{outline:3px solid #5dafd4!important;outline-offset:0}
+</style>
+</head><body>
 <nav><div class="nav"><button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sidePane"><span></span><span></span><span></span></button><a class="brand" href="index.html" aria-label="BuddyRide home"><img src="buddyride-logo-transparent.png" alt="BuddyRide"></a>
 <div class="links"><a href="index.html#winter">Winter 2027</a><a href="index.html#settlement">Settlement</a><a href="learn.html" aria-current="page">Learn</a><a href="index.html#volunteer">Volunteer</a></div>
 <a class="btn primary" href="index.html#rideForm">Book a ride</a></div></nav><div class="side-scrim" id="sideScrim"></div><aside class="sidepane" id="sidePane" aria-label="Site menu" aria-hidden="true"><div class="side-head"><img src="buddyride-logo-transparent.png" alt="BuddyRide"><button class="side-close" id="sideClose" aria-label="Close menu">✕</button></div><nav class="side-simple"><div class="side-note">Explore BuddyRide</div><a href="index.html">Home</a><a href="meet-team.html">Meet the Team</a><a href="learn.html" aria-current="page">Learn with BuddyRide</a><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="help.html">Help and FAQ</a><a href="terms.html">Terms and consent</a><a class="admin" href="admin.html">Team sign in</a></nav></aside>
