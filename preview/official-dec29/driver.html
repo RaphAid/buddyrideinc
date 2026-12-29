@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>BuddyRide Driver: Start Trip</title>
+<style>
+:root{--navy:#0d2f45;--blue:#5dafd4;--green:#9db637;--lime:#d9f08a;--mist:#eef6fb;--line:#d7e4ee;--muted:#5d7488;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--mist);color:#17384f}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5}
+.top img{height:42px}.pill{background:#fff3cd;color:#6b5200;border:1px solid #f0d98c;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:850}
+.wrap{max-width:760px;margin:auto;padding:22px 16px 70px}
+.kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:900;color:#6f8b1f}
+h1{font-family:Sora,Inter,system-ui,sans-serif;font-size:clamp(32px,8vw,52px);line-height:1.02;letter-spacing:-.03em;color:var(--navy);margin:6px 0 10px}
+.sub{font-size:18px;line-height:1.55;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:0 16px 42px rgba(13,47,69,.08);margin-top:16px}
+.card h2{font-family:Sora,Inter,sans-serif;color:var(--navy);margin:0 0 10px}
+.trip{display:grid;grid-template-columns:1fr 1fr;gap:10px}.trip div{background:var(--mist);border-radius:16px;padding:12px}
+.trip span{display:block;font-size:12px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.trip b{color:var(--navy)}
+.consent{display:flex;gap:12px;align-items:flex-start;background:#f7fbe9;border:1px solid #dcebb4;border-radius:18px;padding:14px;line-height:1.55}
+.consent input{width:24px;height:24px;flex:none;accent-color:#6f8b1f;margin-top:2px}
+.big{width:100%;min-height:64px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-weight:900;font-size:18px;padding:16px;margin-top:14px}
+.big:disabled{opacity:.45}.big.stop{background:var(--red)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stage{min-height:58px;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:18px;font:inherit;font-weight:850;padding:12px}
+.stage.on{background:var(--navy);color:#fff;border-color:var(--navy)}.stage:disabled{opacity:.45}
+.status{display:flex;gap:12px;align-items:center}.dot{width:16px;height:16px;border-radius:50%;background:#cbd8e2;flex:none}
+.dot.live{background:#58b368;box-shadow:0 0 0 7px rgba(88,179,104,.18)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.meta div{background:var(--mist);border-radius:16px;padding:12px;text-align:center}
+.meta b{font-family:Sora,Inter,sans-serif;color:var(--navy);font-size:22px;display:block}.meta span{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:8px}.log li{background:var(--mist);border:1px solid var(--line);border-radius:14px;padding:11px 12px;font-size:14px;line-height:1.45}
+.err{display:none;background:#fff1f1;border:1px solid #f0b8b8;color:#8f1d14;border-radius:14px;padding:12px;margin-top:12px;font-weight:750;line-height:1.5}.err.show{display:block}
+.small{color:var(--muted);font-size:14px;line-height:1.55}
+@media(max-width:560px){.trip,.grid{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr 1fr}.meta b{font-size:18px}}
+</style></head><body>
+<header class="top"><a href="index.html"><img src="buddyride-logo-transparent.png" alt="BuddyRide"></a><span class="pill" id="modePill">Secure driver link</span></header>
+<main class="wrap">
+<div class="kicker">Driver trip</div><h1>Start trip to YUL</h1>
+<p class="sub">Tap Start trip when you leave. Your phone GPS updates the student, welfare buddy and family map every 15 to 30 seconds. Sharing stops automatically when you tap Arrived home.</p>
+
+<section class="card"><h2>Sample pickup</h2><div class="trip">
+<div><span>Airport</span><b>Montreal YUL, Arrivals</b></div><div><span>Flight</span><b>Sample AC 000</b></div>
+<div><span>Student</span><b>First name shared after assignment</b></div><div><span>Welfare buddy</span><b>Sees same progress</b></div></div>
+<p class="small">Production: this page opens only from the secure driver link issued after approval, on travel day. The token stays in the link fragment, is sent as a bearer token over HTTPS, and is never shown on screen.</p></section>
+
+<section class="card"><h2>Location consent</h2>
+<label class="consent"><input type="checkbox" id="consent"><span><b>I agree to share my live location for this trip only.</b><br>Student, welfare buddy, coordinators and the family share link can see trip progress. Raw location is deleted within 24 hours after Arrived. I can stop anytime.</span></label>
+<button class="big" id="startBtn" disabled>Start trip and share location</button>
+<button class="big stop" id="stopBtn" hidden>Stop sharing now</button>
+<div class="err" id="err" role="alert"></div>
+<p class="small">No GPS? Use the stage buttons below. The trip still updates and emails still go out. Keep this page open and your phone unlocked while driving only when safe and legal. Use a mount, do not type while driving.</p></section>
+
+<section class="card"><div class="status"><span class="dot" id="dot"></span><div><h2 id="statusTitle" style="margin:0">Not sharing yet</h2><p class="small" id="statusText" style="margin:3px 0 0">Consent, then Start trip.</p></div></div>
+<div class="meta"><div><b id="eta">--</b><span>ETA to YUL</span></div><div><b id="dist">--</b><span>Distance</span></div><div><b id="acc">--</b><span>GPS accuracy</span></div></div>
+<p class="small" id="lastPing">No location sent yet.</p></section>
+
+<section class="card"><h2>Trip stage</h2><div class="grid" id="stages">
+<button class="stage" data-stage="driver_en_route">On my way to airport</button>
+<button class="stage" data-stage="at_airport">At airport</button>
+<button class="stage" data-stage="met_student">Met student</button>
+<button class="stage" data-stage="on_road">On the road home</button>
+<button class="stage" data-stage="arrived_home">Arrived home</button>
+<button class="stage" data-stage="settled">Settled, handover done</button>
+</div><p class="small">Each stage writes to Operations, updates the dashboard and tracking page, and queues one email to all parties. Duplicate taps are deduped server-side.</p></section>
+
+<section class="card"><h2>Activity</h2><ul class="log" id="log"></ul></section>
+<p class="small"><a href="track.html">See student tracking page</a> · <a href="index.html">BuddyRide home</a> · Emergency: call 911 first.</p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const SAMPLE=params.get("sample")==="1"||!location.hash.includes("token=");
+const token=new URLSearchParams(location.hash.slice(1)).get("token")||"";
+const API_BASE=params.get("api")||"/api";
+const AIRPORT={lat:45.4706,lng:-73.7408,name:"YUL"};
+let watchId=null,lastSent=0,lastPos=null,queue=[],wakeLock=null,sampleTimer=null,sampleStep=0,sharing=false;
+if(SAMPLE)$("modePill").textContent="Preview sample trip";
+function log(msg){const li=document.createElement("li");li.textContent=new Date().toLocaleTimeString("en-CA",{hour:"numeric",minute:"2-digit",second:"2-digit"})+"  "+msg;$("log").prepend(li)}
+function showErr(msg){$("err").textContent=msg;$("err").classList.toggle("show",!!msg)}
+function haversineKm(a,b){const R=6371,dLat=(b.lat-a.lat)*Math.PI/180,dLng=(b.lng-a.lng)*Math.PI/180;
+ const x=Math.sin(dLat/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLng/2)**2;
+ return 2*R*Math.asin(Math.sqrt(x))}
+async function post(path,body){
+ if(SAMPLE){log("Sample only, would POST "+path+" "+JSON.stringify(body).slice(0,140));return{ok:true,sample:true}}
+ const res=await fetch(API_BASE+path,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify(body),keepalive:true});
+ if(!res.ok)throw new Error("Server "+res.status);
+ return res.json().catch(()=>({ok:true}));
+}
+async function sendPing(pos,force){
+ const now=Date.now();
+ if(!force&&now-lastSent<15000)return;
+ if(!force&&lastPos&&haversineKm(lastPos,pos)<0.025&&now-lastSent<30000)return;
+ lastSent=now;lastPos=pos;
+ const payload={lat:+pos.lat.toFixed(6),lng:+pos.lng.toFixed(6),accuracyM:Math.round(pos.accuracy||0),
+  heading:pos.heading==null?null:Math.round(pos.heading),speedKmh:pos.speed==null?null:Math.round(pos.speed*3.6),
+  recordedAt:new Date(now).toISOString(),clientEventId:crypto.randomUUID()};
+ try{await post("/trips/current/location",payload);queue=[];
+  $("lastPing").textContent="Last location sent "+new Date(now).toLocaleTimeString("en-CA")+(SAMPLE?" (sample, nothing sent)":"");
+ }catch(e){queue.push(payload);log("Offline. Location queued in memory, will retry. "+e.message)}
+}
+function onPosition(p){
+ const pos={lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy,heading:p.coords.heading,speed:p.coords.speed};
+ const km=haversineKm(pos,AIRPORT),etaMin=Math.max(1,Math.round(km/0.75));
+ $("eta").textContent=etaMin+" min";$("dist").textContent=km.toFixed(1)+" km";$("acc").textContent=Math.round(pos.accuracy||0)+" m";
+ $("statusText").textContent="Heading to "+AIRPORT.name+". Student and welfare map updating.";
+ sendPing(pos,false);
+}
+function onGeoError(e){
+ showErr(e.code===1?"Location permission denied. Allow location for this site, or use the stage buttons below. Trip emails still work.":
+  "GPS unavailable right now. Keep the page open, move near a window, or use stage buttons. "+e.message);
+ log("GPS error: "+e.message);
+}
+async function start(){
+ showErr("");sharing=true;$("dot").classList.add("live");
+ $("statusTitle").textContent="Sharing live location";$("startBtn").hidden=true;$("stopBtn").hidden=false;
+ await post("/trips/current/stage",{stage:"driver_en_route",clientEventId:crypto.randomUUID()}).catch(e=>log(e.message));
+ markStage("driver_en_route");
+ try{wakeLock=await navigator.wakeLock?.request("screen")}catch(e){}
+ if(SAMPLE){
+  const route=[{lat:45.45,lng:-73.98},{lat:45.455,lng:-73.92},{lat:45.462,lng:-73.86},{lat:45.468,lng:-73.80},{lat:45.4706,lng:-73.7408}];
+  const tick=()=>{const p=route[Math.min(sampleStep,route.length-1)];
+   onPosition({coords:{latitude:p.lat,longitude:p.lng,accuracy:18,heading:82,speed:14}});
+   sampleStep++;if(sampleStep>=route.length){clearInterval(sampleTimer);log("Sample driver reached YUL.")}};
+  tick();sampleTimer=setInterval(tick,2500);log("Sample GPS started toward YUL. No real location collected.");
+ }else{
+  if(!("geolocation"in navigator)){onGeoError({code:2,message:"Geolocation not supported"});return}
+  watchId=navigator.geolocation.watchPosition(onPosition,onGeoError,{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+  log("GPS watch started.");
+ }
+}
+function stop(reason){
+ sharing=false;if(watchId!=null)navigator.geolocation.clearWatch(watchId);watchId=null;
+ clearInterval(sampleTimer);wakeLock?.release().catch(()=>{});wakeLock=null;
+ $("dot").classList.remove("live");$("statusTitle").textContent="Location sharing stopped";
+ $("statusText").textContent=reason;$("startBtn").hidden=false;$("stopBtn").hidden=true;
+ log("Sharing stopped: "+reason);
+}
+function markStage(stage){document.querySelectorAll(".stage").forEach(b=>b.classList.toggle("on",b.dataset.stage===stage))}
+$("consent").addEventListener("change",e=>$("startBtn").disabled=!e.target.checked);
+$("startBtn").addEventListener("click",start);
+$("stopBtn").addEventListener("click",async()=>{await post("/trips/current/location/stop",{reason:"driver_stopped"}).catch(()=>{});stop("Stopped by driver.")});
+document.querySelectorAll(".stage").forEach(btn=>btn.addEventListener("click",async()=>{
+ const stage=btn.dataset.stage;markStage(stage);
+ try{await post("/trips/current/stage",{stage,clientEventId:crypto.randomUUID()});
+  log("Stage updated: "+btn.textContent.trim()+". Email queued to all parties.");
+ }catch(e){showErr("Could not update stage. Check connection and tap again. "+e.message)}
+ if(stage==="arrived_home"&&sharing){await post("/trips/current/location/stop",{reason:"arrived_home"}).catch(()=>{});stop("Arrived home. Sharing stopped automatically.")}
+}));
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&sharing&&lastPos)sendPing(lastPos,true)});
+window.addEventListener("online",()=>{if(queue.length&&lastPos)sendPing(lastPos,true)});
+log(SAMPLE?"Preview mode. Add ?sample=0 with a secure token link in production.":"Secure driver link loaded.");
+</script></body></html>
