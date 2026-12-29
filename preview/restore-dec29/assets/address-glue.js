@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',function(){var i=document.querySelector('[name=dropoffLine1]');if(!i)return;function split(){if(i.value.split(',').length>=3&&window.BuddyRideFillAddress)window.BuddyRideFillAddress({label:i.value});}i.addEventListener('change',split);i.addEventListener('blur',split);});

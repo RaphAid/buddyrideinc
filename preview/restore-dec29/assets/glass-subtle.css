@@ -1,0 +1,35 @@
+/* BuddyRide subtle glass, Raphael Dec 29 2026 12:22 Toronto.
+   Keep the old UI/UX design. Glass only as an accent where there is
+   something behind it: sticky nav, hero booking card over video,
+   entry card. Body, footer, admin and email stay plain solid.
+   Hover lifts some cards. Some text boxes carry soft BuddyRide
+   colours. Crisp text, plain fallback, no em-dashes. */
+:root{--br-navy:#0d2f45;--br-blue:#5dafd4;--br-green:#9db637;--br-sky:#c6dcea;--br-mist:#eef6fb;--br-hover-ring:rgba(93,175,212,.45);--br-focus-ring:rgba(157,182,55,.55)}
+header,.site-header,.topbar{background:rgba(255,255,255,.94);border-bottom:1px solid rgba(13,47,69,.14)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ header,.site-header,.topbar{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35)}
+ .hero .booking,.hero .booking-card,.booking-card{background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-color:rgba(255,255,255,.65);box-shadow:0 18px 44px rgba(13,47,69,.22)}
+}
+.hero .booking,.hero .booking-card,.booking-card{background:rgba(255,255,255,.97);border:1px solid rgba(13,47,69,.14);border-radius:24px}
+/* Cards: old design, colour accent on top, hover lift on some cards */
+.card,.safety-card,.learn-card,.team-card,.vacancy-card,.stat-card{background:#fff;border:1px solid rgba(13,47,69,.14);border-top:5px solid var(--br-sky);border-radius:20px;transition:transform 180ms ease,border-color 180ms ease,box-shadow 180ms ease,background-color 180ms ease}
+.card:nth-child(2n),.learn-card:nth-child(2n){border-top-color:var(--br-green)}
+.card:nth-child(3n),.team-card:nth-child(3n){border-top-color:var(--br-blue)}
+@media (hover:hover) and (pointer:fine){
+ .card:hover,.safety-card:hover,.learn-card:hover,.team-card:hover,.vacancy-card:hover,.stat-card:hover{transform:translateY(-4px);border-color:rgba(93,175,212,.65);background:#fbfdff;box-shadow:0 16px 34px rgba(13,47,69,.16)}
+ input:hover:not(:disabled),select:hover:not(:disabled),textarea:hover:not(:disabled),.combo-field:hover,.pill-field:hover,.field-pill:hover{transform:translateY(-1px);border-color:var(--br-blue);background-color:#fff;box-shadow:0 6px 18px rgba(13,47,69,.12),0 0 0 3px var(--br-hover-ring)}
+ .btn:hover,button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06)}
+ header a:hover{text-decoration-color:var(--br-green);text-underline-offset:4px}
+}
+/* Coloured text boxes: soft tints, white on hover and focus */
+.field.tint-green,.combo-field.tint-green{background:#eef5dc}
+.field.tint-blue,.combo-field.tint-blue{background:#e3f1f9}
+.field.tint-lime,.combo-field.tint-lime{background:#f6f9e3}
+.field.tint-sky,.combo-field.tint-sky{background:#eaf4fa}
+.field.tint-warm,.combo-field.tint-warm{background:#fff4df}
+input,select,textarea,.combo-field,.pill-field,.field-pill{transition:transform 160ms ease,border-color 160ms ease,box-shadow 160ms ease,background-color 160ms ease}
+input:focus-visible,select:focus-visible,textarea:focus-visible,.combo-field:focus-within,.pill-field:focus-within,.field-pill:focus-within{transform:translateY(-1px);border-color:var(--br-green);background-color:#fff;outline:none;box-shadow:0 8px 22px rgba(13,47,69,.14),0 0 0 4px var(--br-focus-ring)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--br-focus-ring);outline-offset:3px}
+@media (prefers-reduced-transparency:reduce){header,.site-header,.topbar,.hero .booking,.hero .booking-card,.booking-card{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.card:hover,.btn:hover,button:hover,input:hover,.combo-field:hover{transform:none}}
+@media (max-width:640px){@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hero .booking,.hero .booking-card,.booking-card{background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}}}

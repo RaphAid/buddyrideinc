@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>BuddyRide Driver: Start Trip</title>
+<link rel="stylesheet" href="assets/driver-1.css"><link rel="stylesheet" href="assets/driver-2.css">
+<link rel="stylesheet" href="assets/driver-3.css">
+<link rel="stylesheet" href="assets/driver-attrs.css"></head><body>
+<header class="top"><a href="index.html"><img src="buddyride-logo-transparent.png" alt="BuddyRide"></a><span class="pill" id="modePill">Secure driver link</span></header>
+<main class="wrap">
+<div class="kicker">Driver trip</div><h1>Start trip to YUL</h1>
+<p class="sub">Tap Start trip when you leave. Your phone GPS updates the student, welfare buddy and family map every 15 to 30 seconds. Sharing stops automatically when you tap Arrived home.</p>
+
+<section class="card"><h2>Sample pickup</h2><div class="trip">
+<div><span>Airport</span><b>Montreal YUL, Arrivals</b></div><div><span>Flight</span><b>Sample AC 000</b></div>
+<div><span>Student</span><b>First name shared after assignment</b></div><div><span>Welfare buddy</span><b>Sees same progress</b></div></div>
+<p class="small">Production: this page opens only from the secure driver link issued after approval, on travel day. The token stays in the link fragment, is sent as a bearer token over HTTPS, and is never shown on screen.</p></section>
+
+<section class="card"><h2>Location consent</h2>
+<label class="consent"><input type="checkbox" id="consent"><span><b>I agree to share my live location for this trip only.</b><br>Student, welfare buddy, coordinators and the family share link can see trip progress. Raw location is deleted within 24 hours after Arrived. I can stop anytime.</span></label>
+<button class="big" id="startBtn" disabled>Start trip and share location</button>
+<button class="big stop" id="stopBtn" hidden>Stop sharing now</button>
+<div class="err" id="err" role="alert"></div>
+<p class="small">No GPS? Use the stage buttons below. The trip still updates and emails still go out. Keep this page open and your phone unlocked while driving only when safe and legal. Use a mount, do not type while driving.</p></section>
+
+<section class="card"><div class="status"><span class="dot" id="dot"></span><div><h2 class="br-s11696618 br-s11696618" id="statusTitle">Not sharing yet</h2><p class="br-s7d6b07ad br-s7d6b07ad small" id="statusText">Consent, then Start trip.</p></div></div>
+<div class="meta"><div><b id="eta">--</b><span>ETA to YUL</span></div><div><b id="dist">--</b><span>Distance</span></div><div><b id="acc">--</b><span>GPS accuracy</span></div></div>
+<p class="small" id="lastPing">No location sent yet.</p></section>
+
+<section class="card"><h2>Trip stage</h2><div class="grid" id="stages">
+<button class="stage" data-stage="driver_en_route">On my way to airport</button>
+<button class="stage" data-stage="at_airport">At airport</button>
+<button class="stage" data-stage="met_student">Met student</button>
+<button class="stage" data-stage="on_road">On the road home</button>
+<button class="stage" data-stage="arrived_home">Arrived home</button>
+<button class="stage" data-stage="settled">Settled, handover done</button>
+</div><p class="small">Each stage writes to Operations, updates the dashboard and tracking page, and queues one email to all parties. Duplicate taps are deduped server-side.</p></section>
+
+<section class="card"><h2>Activity</h2><ul class="log" id="log"></ul></section>
+<p class="small"><a href="track.html">See student tracking page</a> · <a href="index.html">BuddyRide home</a> · Emergency: call 911 first.</p>
+</main>
+<script src="assets/driver-1.js"></script>
+<link rel="stylesheet" href="assets/driver-4.css">
+<footer class="br-footer" aria-label="BuddyRide footer"><div class="br-wrap">
+<p class="br-hint">Select a heading to see links and details.</p>
+<div class="br-grid">
+<div class="br-brand">
+<img src="buddyride-logo-transparent.png" alt="BuddyRide">
+<p>Free airport rides and settlement guidance for international students coming to Canada and the USA.</p>
+<p>No account needed to book a ride, book settlement slots, or choose volunteer slots.</p>
+<div class="br-contact"><a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a><a href="https://www.buddyride.org/">buddyride.org</a></div>
+<div class="br-social" aria-label="BuddyRide on social media">
+<a href="https://www.instagram.com/buddyrideinc/" target="_blank" rel="noopener" aria-label="Instagram @buddyrideinc" title="Instagram @buddyrideinc"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><defs><linearGradient id="br-ig-grad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><path fill="url(#br-ig-grad)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+<a href="https://www.tiktok.com/@buddyrideinc" target="_blank" rel="noopener" aria-label="TikTok @buddyrideinc" title="TikTok @buddyrideinc"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="#000000" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+<a href="https://www.facebook.com/buddyrideinc" target="_blank" rel="noopener" aria-label="Facebook @buddyrideinc" title="Facebook @buddyrideinc"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="#1877F2" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+<a href="https://www.linkedin.com/company/buddyrideinc" target="_blank" rel="noopener" aria-label="LinkedIn BuddyRide" title="LinkedIn BuddyRide"><svg viewBox="0 0 72 72" width="26" height="26" aria-hidden="true" focusable="false"><path fill="#0A66C2" d="M62,62 L51.315625,62 L51.315625,43.8021149 C51.315625,38.8127542 49.4197917,36.0245323 45.4707031,36.0245323 C41.1746094,36.0245323 38.9300781,38.9261103 38.9300781,43.8021149 L38.9300781,62 L28.6333333,62 L28.6333333,27.3333333 L38.9300781,27.3333333 L38.9300781,32.0029283 C38.9300781,32.0029283 42.0260417,26.2742151 49.3825521,26.2742151 C56.7356771,26.2742151 62,30.7644705 62,40.051212 L62,62 Z M16.349349,22.7940133 C12.8420573,22.7940133 10,19.9296567 10,16.3970067 C10,12.8643566 12.8420573,10 16.349349,10 C19.8566406,10 22.6970052,12.8643566 22.6970052,16.3970067 C22.6970052,19.9296567 19.8566406,22.7940133 16.349349,22.7940133 Z M11.0325521,62 L21.769401,62 L21.769401,27.3333333 L11.0325521,62 Z"/></svg></a>
+<a href="https://www.youtube.com/@BuddyRideInc" target="_blank" rel="noopener" aria-label="YouTube @BuddyRideInc" title="YouTube @BuddyRideInc"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true" focusable="false"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.2 5.6v8.8L19 10z" fill="#fff"/></svg></a>
+</div>
+</div>
+<nav class="br-acc" aria-label="Students"><h3><button class="br-toggle" type="button" aria-expanded="false" aria-controls="br-footer-students">Students<span class="br-chev" aria-hidden="true">&#8964;</span></button></h3><div class="br-panel" id="br-footer-students"><div class="br-panel-inner"><ul><li><a href="index.html#rideForm">Ride booking</a></li><li><a href="index.html#settlementForm">Book settlement slots</a></li><li><a href="index.html#settlement">Settlement guidance</a></li><li><a href="learn.html">Learn with BuddyRide</a></li><li><a href="index.html#pgwp">PGWP Step by Step</a></li><li><a href="index.html#winter">Winter 2027 Project</a></li><li><a href="index.html#safety">Safety</a></li><li><a href="track.html">Track your ride</a></li><li><a href="index.html#how">How it works</a></li></ul></div></div></nav>
+<nav class="br-acc" aria-label="Buddies"><h3><button class="br-toggle" type="button" aria-expanded="false" aria-controls="br-footer-buddies">Buddies<span class="br-chev" aria-hidden="true">&#8964;</span></button></h3><div class="br-panel" id="br-footer-buddies"><div class="br-panel-inner"><ul><li><a href="index.html#volunteerForm">Become a buddy</a></li><li><a href="index.html#volunteerForm">Volunteer slots</a></li><li><a href="index.html#volunteer">Buddy roles and guidelines</a></li><li><a href="meet-team.html">Meet the team</a></li><li><a href="index.html#how">How BuddyRide works</a></li></ul></div></div></nav>
+<nav class="br-acc" aria-label="Automatic matching"><h3><button class="br-toggle" type="button" aria-expanded="false" aria-controls="br-footer-matching">Automatic matching<span class="br-chev" aria-hidden="true">&#8964;</span></button></h3><div class="br-panel" id="br-footer-matching"><div class="br-panel-inner"><p>When a request comes in, BuddyRide looks for the right volunteers for that city, date and role. A person still confirms before anything is final.</p><ol class="br-match"><li><b>1</b><span>You book a ride or a settlement slot.</span></li><li><b>2</b><span>Volunteers who marked that time as available are matched by city and role.</span></li><li><b>3</b><span>Your driver, welfare buddy or settlement guide confirms, then you get the details by email.</span></li></ol></div></div></nav>
+<nav class="br-acc" aria-label="Company"><h3><button class="br-toggle" type="button" aria-expanded="false" aria-controls="br-footer-company">Company<span class="br-chev" aria-hidden="true">&#8964;</span></button></h3><div class="br-panel" id="br-footer-company"><div class="br-panel-inner"><ul><li><a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a></li><li><a href="https://www.buddyride.org/">buddyride.org</a></li><li><a href="about.html">About BuddyRide</a></li><li><a href="meet-team.html">Meet the team</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="help.html">Help and FAQ</a></li><li><a href="mailto:buddyrideinc@gmail.com">Contact</a></li></ul></div></div></nav>
+</div>
+<div class="br-bottom">
+<span>Copyright &copy; 2026 BuddyRide &middot; buddyride.org</span>
+<nav class="br-legal" aria-label="Legal"><a href="terms.html#privacy">Privacy</a><a href="terms.html#terms">Terms</a><a href="help.html">Accessibility</a></nav>
+<a href="admin.html">Team sign in (admin only)</a>
+</div>
+</div></footer>
+<script id="br-footer-js" src="assets/driver-2.js"></script>
+</body></html>

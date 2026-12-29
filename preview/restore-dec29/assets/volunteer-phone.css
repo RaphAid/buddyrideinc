@@ -1,0 +1,60 @@
+/* Volunteer form phone optimisation Dec 29: same layout as Book a ride */
+#volunteer .volunteer{box-sizing:border-box;max-width:100%;overflow:hidden}
+#volunteerForm{background:#fff;border-radius:36px;padding:34px 30px;box-sizing:border-box;max-width:760px;margin:28px auto 0;text-align:left}
+#volunteerForm *{box-sizing:border-box;min-width:0}
+#volunteerForm .collapse-toggle{background:#f2f2f2!important;color:#000!important;border:0;border-radius:16px;width:100%;min-height:64px;padding:18px 20px;font-size:19px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left}
+#volunteerForm h3{color:#000;font-size:34px;line-height:1.08;letter-spacing:-.02em;margin:26px 0 10px}
+#volunteerForm .vol-intro{color:#666;font-size:17px;line-height:1.55;margin:0 0 22px}
+#volunteerForm .vol-stepdots{display:flex;gap:8px;margin:4px 0 12px}
+#volunteerForm .vol-stepdots i{height:6px;flex:1;border-radius:99px;background:#e3e3e3}
+#volunteerForm .vol-stepdots i.on{background:#000}
+#volunteerForm .vol-steplabel{font-size:16px;font-weight:700;color:#000;margin-bottom:18px}
+#volunteerForm .vol-step{display:none}
+#volunteerForm .vol-step.on{display:block}
+#volunteerForm .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#volunteerForm .field{position:relative;background:#f2f2f2!important;border:0!important;border-radius:20px!important;padding:20px 22px 20px 86px!important;margin:0;width:100%;overflow:visible}
+#volunteerForm .field.wide{grid-column:1/-1}
+#volunteerForm .field>span{font-size:17px!important;color:#777!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;display:block;margin-bottom:6px;overflow-wrap:anywhere}
+#volunteerForm .field input,#volunteerForm .field select,#volunteerForm .field textarea{font-size:20px!important;font-weight:500!important;color:#000!important;border:0!important;background:transparent!important;outline:none!important;width:100%;max-width:100%;padding:0!important;min-height:38px!important;}
+#volunteerForm .field select{appearance:none;-webkit-appearance:none;padding-right:34px!important;white-space:normal;line-height:1.25}
+#volunteerForm .field.has-select:after{content:"⌄";position:absolute;right:22px;bottom:24px;font-size:28px;line-height:1;color:#000;pointer-events:none}
+#volunteerForm .field textarea{min-height:96px!important;resize:vertical;line-height:1.4}
+#volunteerForm .field:focus-within{background:#fff!important;outline:2px solid #000!important}
+#volunteerForm .field-icon{left:22px;top:26px;width:42px;height:42px}
+#volunteerForm .combo{display:flex;align-items:center;gap:14px;width:100%}
+#volunteerForm .combo input{flex:1;min-width:0}
+#volunteerForm .combo:after{font-size:26px;color:#000;flex:none}
+#volunteerForm .hint{color:#888;font-size:13px;line-height:1.45;margin-top:6px}
+#volunteerForm .suggest{left:-86px;right:-22px;border-radius:18px;border:1px solid #e5e5e5;max-width:none}
+#volunteerForm .vol-avail-title{font-size:22px;font-weight:800;color:#000;margin:4px 0 16px}
+#volunteerForm .choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#volunteerForm .choice{display:flex;align-items:center;gap:14px;background:#f2f2f2;border-radius:18px;padding:18px;font-size:18px;font-weight:600;color:#000;line-height:1.3;min-height:72px;cursor:pointer;overflow-wrap:anywhere}
+#volunteerForm .choice input{width:26px;height:26px;flex:none;accent-color:#000;margin:0}
+#volunteerForm .choice:has(input:checked){background:#eef8cf;outline:2px solid #9db637}
+#volunteerForm .consent-stack{display:grid;gap:14px;margin-top:18px}
+#volunteerForm .consent-box{display:flex;gap:14px;align-items:flex-start;background:#f2f2f2;border-radius:18px;padding:18px;font-size:15px;line-height:1.55;color:#333;overflow-wrap:anywhere}
+#volunteerForm .consent-box input{width:26px;height:26px;flex:none;accent-color:#000;margin:2px 0 0}
+#volunteerForm .vol-nav{display:flex;gap:14px;margin-top:22px}
+#volunteerForm .vol-back,#volunteerForm .vol-next{border-radius:16px;min-height:64px;padding:18px 22px;font-size:20px;font-weight:700;cursor:pointer}
+#volunteerForm .vol-back{background:#f2f2f2;color:#000;border:0;flex:0 0 34%}
+#volunteerForm .vol-next{background:#000;color:#fff;border:0;flex:1}
+#volunteerForm .form-submit{background:#000!important;color:#fff!important;border:0;border-radius:16px!important;padding:20px!important;font-size:20px!important;font-weight:700;min-height:64px;width:100%;margin-top:22px}
+#volunteerForm .vol-error{display:none;background:#fff1f1;color:#8a1111;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:600;margin-top:16px;line-height:1.45}
+#volunteerForm .vol-error.on{display:block}
+@media(max-width:700px){
+ #volunteer{padding-left:0;padding-right:0}
+ #volunteer .volunteer{padding:30px 18px!important;border-radius:30px}
+ #volunteer .volunteer h2{font-size:36px;line-height:1.08;overflow-wrap:anywhere}
+ #volunteerForm{padding:26px 18px;border-radius:30px;margin-top:22px}
+ #volunteerForm h3{font-size:32px}
+ #volunteerForm .form-grid{grid-template-columns:1fr;gap:14px}
+ #volunteerForm .field{padding:18px 18px 18px 76px!important;border-radius:20px!important}
+ #volunteerForm .field-icon{left:19px;top:24px;width:38px;height:38px}
+ #volunteerForm .field input,#volunteerForm .field select,#volunteerForm .field textarea{font-size:19px!important}
+ #volunteerForm .suggest{left:-76px;right:-18px}
+ #volunteerForm .choice-grid{grid-template-columns:1fr;gap:12px}
+ #volunteerForm .choice{min-height:66px;font-size:18px}
+ #volunteerForm .vol-nav{position:sticky;bottom:12px;background:#fff;padding-top:8px}
+}
+#volunteerForm .field textarea{font-family:inherit;display:block}
+#volunteerForm .vol-step .form-grid{width:100%}

@@ -1,0 +1,22 @@
+/* BuddyRide form expand, Dec 29 2026. Plain solid colours, no blur,
+   no heavy shadow. External file only, strict CSP safe. */
+.br-expand-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;
+  padding:10px 18px;border:2px solid #0d2f45;border-radius:999px;background:#fff;
+  color:#0d2f45;font:700 16px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.br-expand-btn:hover{background:#eef6fb}
+.br-expand-btn:focus-visible{outline:3px solid #5dafd4;outline-offset:2px}
+.br-expand-bar{display:flex;justify-content:flex-end;margin:0 0 14px}
+body.br-form-open{overflow:hidden}
+.br-form-expanded{position:fixed;inset:0;z-index:1200;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;background:#eef6fb;padding:18px 14px 40px;
+  box-sizing:border-box}
+.br-form-expanded>*{max-width:860px;margin-left:auto;margin-right:auto}
+.br-form-expanded form,.br-form-expanded .booking-card{background:#fff;
+  border-radius:24px;padding:26px 22px;box-sizing:border-box}
+@media (min-width:760px){
+  .br-form-expanded{padding:36px 24px 56px}
+  .br-form-expanded form,.br-form-expanded .booking-card{padding:38px 40px}
+}
+@media (prefers-reduced-motion:reduce){.br-form-expanded{scroll-behavior:auto}}
+
+.br-expand-btn{font-size:22px;line-height:1;width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}

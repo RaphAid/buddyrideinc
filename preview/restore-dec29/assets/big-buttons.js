@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-open-form]').forEach(function(link){link.addEventListener('click',function(){var id=link.getAttribute('data-open-form');var body=document.getElementById(id+'Body');var toggle=document.getElementById(id+'Toggle');if(body&&body.hidden&&toggle){toggle.click();}});});

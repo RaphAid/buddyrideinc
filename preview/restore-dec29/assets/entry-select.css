@@ -1,0 +1,21 @@
+/* BuddyRide entry choice: Student or Admin. Plain solid colours, no blur, no shadows. */
+.entry-overlay{position:fixed;inset:0;z-index:200;background:#0d2f45;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.entry-overlay[hidden]{display:none}
+.entry-card{background:#fff;border-radius:28px;max-width:560px;width:100%;padding:36px 28px;text-align:center}
+.entry-card img{height:56px;width:auto;margin:0 auto 14px;display:block}
+.entry-card h1{font-size:32px;line-height:1.15;margin:0 0 8px;color:#0d2f45}
+.entry-card p{font-size:17px;line-height:1.5;color:#444;margin:0 0 24px}
+.entry-choices{display:grid;gap:14px}
+.entry-choice{display:block;width:100%;text-align:left;border:2px solid #c6dcea;background:#eef6fb;border-radius:20px;padding:20px;cursor:pointer;font:inherit}
+.entry-choice:hover,.entry-choice:focus-visible{border-color:#5dafd4;outline:3px solid #5dafd4;outline-offset:2px}
+.entry-choice strong{display:block;font-size:22px;color:#0d2f45;margin-bottom:4px}
+.entry-choice span{display:block;font-size:16px;line-height:1.45;color:#333}
+.entry-choice.admin{background:#0d2f45;border-color:#0d2f45}
+.entry-choice.admin strong{color:#fff}
+.entry-choice.admin span{color:#c6dcea}
+.entry-note{font-size:14px;color:#666;margin:18px 0 0}
+.entry-switch{font:inherit;font-size:14px;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:6px}
+.admin-access-btn{display:inline-block;background:#9db637;color:#0d2f45;font-weight:700;border-radius:999px;padding:10px 18px;text-decoration:none}
+body[data-entry="student"] .admin-only{display:none!important}
+body[data-entry="admin"] .admin-only{display:inline-block}
+@media (max-width:480px){.entry-card{padding:28px 20px}.entry-card h1{font-size:28px}.entry-choice strong{font-size:20px}}

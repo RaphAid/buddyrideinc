@@ -1,0 +1,50 @@
+/* Reference design Dec 29: white card, grey pill fields, flag + value, black button */
+.booking{background:#fff!important;border-radius:36px!important;padding:38px 34px!important}
+.booking h2{color:#000!important;font-weight:800;letter-spacing:-.02em;line-height:1.04}
+.booking>p{color:#666!important}
+.booking .field{background:#f2f2f2!important;border-radius:18px!important;padding:16px 20px!important;min-height:0!important}
+.booking .field>span{font-size:16px!important;letter-spacing:0!important;text-transform:none!important;color:#777!important;font-weight:500!important;display:block;margin-bottom:4px}
+.booking .field input,.booking .field select,.booking .field textarea{font-size:19px!important;font-weight:500!important;color:#000!important;min-height:30px!important;border:0!important;background:transparent!important;outline:none!important;width:100%;box-sizing:border-box;padding:0!important}
+.booking .field input::placeholder{color:#9a9a9a;font-weight:400}
+.booking .field:focus-within{background:#fff!important;outline:2px solid #000!important;outline-offset:0}
+.booking .hint{color:#888!important;font-size:13px!important}
+.booking .combo{display:flex;align-items:center;gap:10px}
+.booking .combo input{flex:1;min-width:0}
+.booking .combo:after{position:static;transform:none;color:#000;font-size:20px;flex:none}
+.flag-chip{flex:none;width:34px;height:24px;border-radius:4px;overflow:hidden;display:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);font-size:24px;line-height:24px;text-align:center}
+.flag-chip.on{display:block}
+.flag-chip img{width:100%;height:100%;object-fit:cover;display:block}
+.field-icon{position:absolute;left:20px;top:22px;width:30px;height:30px;color:#000;pointer-events:none}
+.field-icon svg{width:100%;height:100%}
+.booking .field.has-icon{position:relative;padding-left:66px!important}
+.booking .field.has-icon .suggest{left:-66px}
+.booking .suggest{border-radius:18px!important;border:1px solid #e5e5e5!important}
+.booking .suggest button{font-weight:500!important;color:#000!important;font-size:16px!important}
+.booking .suggest button small{color:#888!important;font-weight:500!important}
+.suggest-flag{flex:none;width:30px;height:21px;border-radius:3px;overflow:hidden;display:inline-block;vertical-align:-4px;margin-right:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);font-size:20px;line-height:21px;text-align:center}
+.suggest-flag img{width:100%;height:100%;object-fit:cover;display:block}
+.booking input[type=date]{text-align:center;font-size:20px!important}
+.booking .nextbtn{background:#000!important;color:#fff!important;border-radius:16px!important;padding:20px!important;font-size:20px!important;font-weight:700;min-height:64px}
+.booking .nextbtn:hover{background:#222!important}
+.booking .backbtn{border-radius:16px!important;min-height:64px}
+.booking .collapse-toggle{background:#f2f2f2!important;color:#000!important;border-radius:16px!important}
+@media(max-width:640px){.booking{padding:30px 22px!important;border-radius:30px!important}.booking h2{font-size:38px!important}.booking .field input{font-size:17px!important}}
+/* Large flag + icon, same interface all steps/forms Dec 29 */
+.booking .field{padding:20px 22px!important;border-radius:20px!important}
+.booking .field>span{font-size:17px!important;margin-bottom:6px}
+.booking .field input,.booking .field select,.booking .field textarea{font-size:21px!important;min-height:38px!important}
+.booking .combo{gap:14px}
+.booking .combo:after{font-size:26px}
+.flag-chip{width:52px;height:37px;border-radius:6px;font-size:36px;line-height:37px}
+.field-icon{left:22px;top:26px;width:42px;height:42px}
+.booking .field.has-icon{padding-left:86px!important}
+.booking .field.has-icon .suggest{left:-86px}
+.suggest-flag{width:44px;height:31px;border-radius:5px;font-size:29px;line-height:31px;margin-right:12px}
+.booking .suggest button{font-size:18px!important;padding:14px 18px!important}
+.booking input[type=date]{font-size:22px!important}
+#settlementForm .field,#volunteerForm .field,#partnerForm .field{background:#f2f2f2!important;border-radius:20px!important;padding:20px 22px!important;border:0!important}
+#settlementForm .field>span,#volunteerForm .field>span,#partnerForm .field>span{font-size:17px!important;letter-spacing:0!important;text-transform:none!important;color:#777!important;font-weight:500!important;display:block;margin-bottom:6px}
+#settlementForm input,#settlementForm select,#settlementForm textarea,#volunteerForm input,#volunteerForm select,#volunteerForm textarea,#partnerForm input,#partnerForm select,#partnerForm textarea{font-size:19px!important;font-weight:500!important;color:#000!important;border:0!important;background:transparent!important;outline:none!important;width:100%;box-sizing:border-box;padding:0!important;min-height:34px!important}
+#settlementForm .field:focus-within,#volunteerForm .field:focus-within,#partnerForm .field:focus-within{background:#fff!important;outline:2px solid #000!important}
+#settlementForm .form-submit,#volunteerForm .form-submit,#partnerForm .form-submit{background:#000!important;color:#fff!important;border-radius:16px!important;padding:20px!important;font-size:20px!important;font-weight:700;min-height:64px;width:100%}
+@media(max-width:640px){.flag-chip{width:48px;height:34px;font-size:33px;line-height:34px}.field-icon{width:38px;height:38px;left:20px}.booking .field.has-icon{padding-left:78px!important}.booking .field.has-icon .suggest{left:-78px}.booking .field input{font-size:19px!important}}

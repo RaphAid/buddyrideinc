@@ -1,0 +1,14 @@
+.cities{gap:8px}
+.city-explore{display:inline-flex;flex:none;white-space:nowrap;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.45);background:#fff;color:#0d2f45;padding:6px 10px;border-radius:999px;font:inherit;font-size:13px;font-weight:850;line-height:1;cursor:pointer}
+.city-explore:hover{background:#c6dcea}
+.city-explore:focus-visible{outline:3px solid #9db637;outline-offset:2px}
+.city-explore[aria-expanded="true"]{background:#9db637;color:#0d2f45;border-color:#9db637}
+.city-explore .chev{font-size:12px}
+.city-panel{background:#fff;color:#0d2f45;border-radius:20px;padding:20px 22px;margin:0 0 22px;max-width:760px}
+.city-panel h3{margin:0 0 4px;font-size:22px}
+.city-panel .city-sub{margin:0 0 12px;color:#33566e;font-weight:700}
+.city-panel ul{margin:0 0 16px;padding-left:20px;line-height:1.55}
+.city-panel li{margin:4px 0}
+.city-book{display:inline-block;background:#0d2f45;color:#fff;text-decoration:none;font-weight:850;font-size:15px;padding:10px 16px;border-radius:999px}
+.city-book:hover{background:#123f5c}
+@media(max-width:800px){.city-panel{padding:18px}.city-explore{padding:7px 10px}}

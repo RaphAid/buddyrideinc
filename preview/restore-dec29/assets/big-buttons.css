@@ -1,0 +1,6 @@
+.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 26px;max-width:640px}
+.hero-action{display:flex;align-items:center;justify-content:center;min-height:72px;padding:18px 20px;border-radius:18px;font-family:Sora,Inter,sans-serif;font-size:clamp(19px,2.4vw,24px);font-weight:800;line-height:1.15;text-align:center;text-decoration:none}
+.hero-action.book{background:#9db637;color:#0d2f45}
+.hero-action.volunteer{background:#fff;color:#0d2f45}
+.hero-action:focus-visible{outline:3px solid #5dafd4;outline-offset:3px}
+@media(max-width:560px){.hero-actions{grid-template-columns:1fr;gap:12px}.hero-action{min-height:68px;font-size:21px}}

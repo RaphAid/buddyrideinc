@@ -1,0 +1,113 @@
+/* BuddyRide modern interactive layer, Raphael 2026-12-29 12:19 Toronto.
+   Plain solid BuddyRide colours, crisp text. Motion is small and optional:
+   every animation here is disabled under prefers-reduced-motion.
+   External file only, strict CSP safe. No blur on text. */
+:root{
+  --br-navy:#0d2f45; --br-blue:#5dafd4; --br-green:#9db637;
+  --br-sky:#c6dcea; --br-mist:#eef6fb; --br-lime:#d9f08a;
+  --br-ease:cubic-bezier(.22,.61,.36,1);
+}
+html{scroll-behavior:smooth}
+section[id],form[id],div[id]{scroll-margin-top:92px}
+
+/* 1. Scroll progress bar */
+.br-scroll-progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:1200;
+  background:linear-gradient(90deg,var(--br-green),var(--br-blue));
+  transform-origin:0 50%;pointer-events:none}
+
+/* 2. Scroll reveal. JS adds .br-reveal only when motion is allowed,
+      so no-JS and reduced-motion visitors always see content. */
+.br-reveal{opacity:0;transform:translateY(22px);
+  transition:opacity .65s var(--br-ease),transform .65s var(--br-ease);
+  transition-delay:var(--br-delay,0ms);will-change:opacity,transform}
+.br-reveal.br-in{opacity:1;transform:none;will-change:auto}
+
+/* 3. Back to top */
+.br-to-top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));
+  z-index:1100;width:52px;height:52px;border-radius:999px;border:2px solid #fff;
+  background:var(--br-navy);color:#fff;font-size:22px;line-height:1;cursor:pointer;
+  opacity:0;transform:translateY(12px);pointer-events:none;
+  transition:opacity .3s var(--br-ease),transform .3s var(--br-ease),background .2s}
+.br-to-top.br-show{opacity:1;transform:none;pointer-events:auto}
+.br-to-top:hover{background:#123c57}
+.br-to-top:focus-visible{outline:3px solid var(--br-blue);outline-offset:3px}
+/* Lift above the sticky action bar on phones so they never overlap */
+@media (max-width:760px){.br-to-top{bottom:calc(92px + env(safe-area-inset-bottom))}}
+
+/* 4. Sticky action bar, phone only. Hidden while a form, the entry
+      choice, or an expanded form is on screen (JS toggles .br-hide). */
+.br-sticky-actions{position:fixed;left:0;right:0;bottom:0;z-index:1050;display:none;
+  gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:#fff;border-top:1px solid var(--br-sky);
+  transform:translateY(110%);transition:transform .35s var(--br-ease)}
+.br-sticky-actions a{flex:1;text-align:center;text-decoration:none;font-weight:800;
+  font-size:16px;padding:15px 10px;border-radius:999px;border:2px solid var(--br-navy)}
+.br-sticky-actions .br-act-book{background:var(--br-green);color:var(--br-navy);border-color:var(--br-green)}
+.br-sticky-actions .br-act-vol{background:#fff;color:var(--br-navy)}
+.br-sticky-actions a:active{transform:scale(.98)}
+@media (max-width:760px){
+  .br-sticky-actions{display:flex}
+  .br-sticky-actions.br-show{transform:none}
+  body.br-has-sticky{padding-bottom:86px}
+}
+
+/* 5. Skeleton loading placeholders for async areas (Learn cards, stats).
+      Use with aria-busy="true" on the container. */
+.br-skeleton{border-radius:16px;background:var(--br-mist);overflow:hidden;position:relative;min-height:18px}
+.br-skeleton::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.85) 50%,transparent 80%);
+  transform:translateX(-100%);animation:br-shimmer 1.4s infinite}
+@keyframes br-shimmer{to{transform:translateX(100%)}}
+.br-skeleton-lines{display:grid;gap:10px}
+.br-skeleton-lines .br-skeleton:nth-child(1){height:26px;width:62%}
+.br-skeleton-lines .br-skeleton:nth-child(2){height:16px;width:92%}
+.br-skeleton-lines .br-skeleton:nth-child(3){height:16px;width:78%}
+
+/* 6. Microinteractions */
+a,button,.chip,[role="button"]{-webkit-tap-highlight-color:transparent}
+button,.btn,a[class*="btn"]{transition:transform .15s var(--br-ease),background-color .2s,border-color .2s,color .2s}
+button:active,.btn:active,a[class*="btn"]:active{transform:scale(.975)}
+@media (hover:hover) and (pointer:fine){
+  .card,.stat-card,.learn-card,.city-card{transition:transform .25s var(--br-ease),border-color .25s}
+  .card:hover,.stat-card:hover,.learn-card:hover,.city-card:hover{transform:translateY(-4px)}
+  nav a,.side-pane a{position:relative}
+  nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:3px;
+    border-radius:3px;background:var(--br-green);transition:right .25s var(--br-ease)}
+  nav a:hover::after,nav a:focus-visible::after{right:0}
+}
+:focus-visible{outline:3px solid var(--br-blue);outline-offset:2px;border-radius:6px}
+input,select,textarea{transition:border-color .2s,background-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--br-blue);
+  box-shadow:0 0 0 3px rgba(93,175,212,.35);outline:none}
+/* Form step dots and progress fill animate between steps */
+.step-dot,.how-progress-fill,#howProgress{transition:width .45s var(--br-ease),background-color .3s,transform .3s var(--br-ease)}
+.step-dot.active{transform:scale(1.25)}
+/* Images fade in once loaded, no layout shift (width/height stay in HTML) */
+img.br-fade{opacity:0;transition:opacity .5s var(--br-ease)}
+img.br-fade.br-loaded{opacity:1}
+/* Smooth collapsible panels, opt in with .br-collapse on the wrapper */
+.br-collapse{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--br-ease)}
+.br-collapse>div{overflow:hidden;min-height:0}
+.br-collapse.br-open{grid-template-rows:1fr}
+/* Header gains a plain border once the page scrolls */
+header.br-scrolled,nav.br-scrolled{border-bottom:1px solid var(--br-sky)}
+
+/* 7. Toast, small confirmation such as Link copied */
+.br-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));
+  transform:translate(-50%,16px);z-index:1300;background:var(--br-navy);color:#fff;
+  font-weight:700;font-size:15px;padding:13px 20px;border-radius:999px;opacity:0;
+  pointer-events:none;transition:opacity .3s var(--br-ease),transform .3s var(--br-ease);
+  max-width:92vw;text-align:center}
+.br-toast.br-show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:761px){.br-toast{bottom:28px}}
+
+/* Reduced motion: everything still works, nothing moves */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .br-reveal{opacity:1;transform:none;transition:none}
+  .br-skeleton::after{animation:none}
+  .br-to-top,.br-sticky-actions,.br-toast,.br-collapse{transition:none}
+  button:active,.btn:active,.br-sticky-actions a:active{transform:none}
+  .card:hover,.stat-card:hover,.learn-card:hover,.city-card:hover{transform:none}
+  img.br-fade{opacity:1;transition:none}
+}

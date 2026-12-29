@@ -1,0 +1,37 @@
+/* Desktop and laptop redesign Dec 29 12:08 Toronto.
+   Problem: on desktop the booking card is about half the hero width, and
+   Coming from shared one row with Language preference. The large icon
+   (86px left padding) plus large flag (52px) left only about 60px for the
+   country name, so it was cut off, while Language with no flag showed fine.
+   The field box was also too tall and big for a laptop screen.
+   Fix, tablet and up only (phone keeps the large flag design):
+   1. Coming from and Language preference each take a full width row, so
+      flag, icon and the full country name all have room.
+   2. Slimmer box: less padding, smaller label and value, icon 34px,
+      flag still large at 46x33.
+   Append this block to the end of web/site/assets/form-flags.css. */
+@media(min-width:641px){
+ .booking{padding:32px 30px!important}
+ .booking .field{padding:14px 18px!important;border-radius:18px!important}
+ .booking .field>span{font-size:14.5px!important;margin-bottom:2px}
+ .booking .field input,.booking .field select,.booking .field textarea{font-size:18.5px!important;min-height:32px!important}
+ .booking .combo{gap:12px}
+ .booking .combo:after{font-size:22px}
+ .booking .flag-chip{width:46px;height:33px;font-size:31px;line-height:33px}
+ .booking .field-icon{left:18px;top:20px;width:34px;height:34px}
+ .booking .field.has-icon{padding-left:68px!important}
+ .booking .field.has-icon .suggest{left:-68px}
+ .booking .suggest-flag{width:40px;height:28px;font-size:26px;line-height:28px}
+ .booking .suggest button{font-size:17px!important;padding:12px 16px!important}
+ /* Country and language: full width rows, never squeezed side by side */
+ .booking .field:has(> .combo > input[name="fromCountry"]),
+ .booking .field:has(> .combo > input[name="language"]){grid-column:1/-1}
+ .booking .field:has(> .combo > input[name="fromCountry"]) input,
+ .booking .field:has(> .combo > input[name="language"]) input{min-width:0;text-overflow:ellipsis}
+}
+@media(min-width:641px) and (max-width:1200px){
+ /* Laptop: card is narrower, keep the box compact */
+ .booking{padding:28px 24px!important}
+ .booking h2{font-size:40px!important}
+ .booking>p{font-size:17px!important}
+}

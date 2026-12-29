@@ -1,0 +1,44 @@
+/* Spacious plain layout + smooth navigation, Raphael Dec 29 09:12 */
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{background:#fff;text-shadow:none}
+nav{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+.links a{padding:10px 4px;border-bottom:3px solid transparent;transition:color .2s,border-color .2s}
+.links a:hover,.links a:focus-visible,.links a.active{color:#0d2f45;border-bottom-color:#9db637}
+.hero-shade{background:rgba(6,26,40,.72)!important}
+.hero-copy,.hero-copy h1,.hero-copy .lead{text-shadow:none!important}
+.hero-inner{align-items:start!important;gap:clamp(40px,5vw,64px)!important;padding:72px 22px 88px!important;min-height:0!important}
+.hero-copy{padding:28px 0 0!important;min-width:0}
+.hero-copy .lead{margin:0}
+.simple-steps{margin-top:40px!important;padding:30px!important;box-shadow:none!important;border:1px solid #c6dcea}
+.simple-steps ol{gap:22px!important;margin-top:20px!important}
+.booking{margin:0!important;padding:36px!important;box-shadow:0 10px 30px rgba(13,47,69,.16)!important;min-width:0}
+.booking h2{margin-bottom:12px}
+section{padding:clamp(80px,9vw,116px) 0!important}
+section[id],form[id],.winter[id]{scroll-margin-top:104px}
+.grid{margin-top:56px!important;gap:24px!important}
+.cards{gap:24px!important;margin-top:44px!important}
+.card,.step,.connect a{box-shadow:none!important;border:1px solid #c6dcea}
+.card:hover,.step:hover,.connect a:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(13,47,69,.10)!important}
+.btn{box-shadow:none!important}
+.btn:hover{transform:translateY(-2px);box-shadow:none!important}
+.btn:after{display:none!important}
+.pause{box-shadow:none!important}
+.collapse-toggle{transition:background .2s,transform .2s}
+.collapse-toggle:hover{background:#175a7d;color:#fff}
+.booking .collapse-toggle:hover{background:#0d2f45;color:#fff}
+@media(max-width:900px){
+ .hero-inner{grid-template-columns:1fr!important;gap:40px!important;padding:230px 20px 72px!important}
+ .hero-copy{padding-top:0!important}
+ .simple-steps{margin-top:32px!important}
+ .booking{padding:30px 24px!important}
+}
+@media(max-width:640px){
+ html{scroll-padding-top:92px}
+ section[id],form[id]{scroll-margin-top:92px}
+ .hero-inner{padding:210px 18px 64px!important;gap:36px!important}
+ .simple-steps{padding:24px 20px!important}
+ .booking{padding:28px 20px 20px!important}
+ section{padding:72px 0!important}
+ .grid{margin-top:44px!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -1,0 +1,25 @@
+/* Destination address split fields, Dec 29 12:14 Toronto.
+   Raphael: when he selects the destination address, separate it the usual
+   way: first line, second line, city, postal code, province, and let him
+   edit the details himself.
+   Append to web/site/assets/form-flags.css in the Dec 30 batched deploy.
+   Same grey pill interface, plain solid colours, no shadows or blur. */
+.booking .address-group{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.booking .address-group .field{margin:0}
+.booking .address-group .addr-wide{grid-column:1/-1}
+.booking .address-title{grid-column:1/-1;font-size:17px;font-weight:700;color:#000;margin:2px 0 0}
+.booking .address-hint{grid-column:1/-1;color:#888;font-size:13.5px;line-height:1.45;margin:0}
+.booking .address-error{grid-column:1/-1;display:none;color:#b00020;font-size:14.5px;font-weight:600;line-height:1.45}
+.booking .address-error.show{display:block}
+.booking .address-group .field.invalid{background:#fdecec!important;outline:2px solid #b00020}
+.booking .address-group input{text-transform:none}
+.booking .address-group input[name="dropoffPostal"]{text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:640px){
+ .booking .address-group{grid-template-columns:1fr;gap:12px}
+ .booking .address-group .field{grid-column:1/-1}
+}
+@media(min-width:641px){
+ .booking .address-group .field{padding:14px 18px!important;border-radius:18px!important}
+ .booking .address-group .field>span{font-size:14.5px!important;margin-bottom:2px}
+ .booking .address-group input{font-size:18.5px!important;min-height:32px!important}
+}

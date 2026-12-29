@@ -1,0 +1,54 @@
+/* Retractable LOGIN panel, full Operations dashboard.
+   Raphael correction 2026-12-29: it is the login that retracts, not the
+   dashboard. Plain solid colours, no shadows or blur. */
+/* Login: collapsible, retracts out of the way after approved sign in */
+.login{background:#fff;border:2px solid #c6dcea;border-radius:24px;overflow:hidden;align-self:start}
+.login-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border:0;background:#0d2f45;color:#fff;font:inherit;text-align:left;cursor:pointer;min-height:68px}
+.login-bar b{font-family:Sora,Inter,sans-serif;font-size:19px;display:block}
+.login-bar span span{color:#c6dcea;font-size:13.5px;font-weight:650;display:block;margin-top:2px}
+.login-chev{flex:none;width:38px;height:38px;border-radius:50%;background:#d9f08a;color:#0d2f45;display:grid;place-items:center;font-size:21px;font-weight:900;transition:transform .25s}
+.login.is-open .login-chev{transform:rotate(180deg)}
+.login-panel{display:none}
+.login.is-open .login-panel{display:block}
+.login-panel .card{border:0;border-radius:0}
+/* Dashboard: full width, always shown, never retractable */
+.dash{margin-top:34px;background:#fff;border:2px solid #c6dcea;border-radius:24px;overflow:hidden}
+.dash-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px;background:#0d2f45;color:#fff;min-height:72px}
+.dash-head b{font-family:Sora,Inter,sans-serif;font-size:20px;display:block}
+.dash-head span span{color:#c6dcea;font-size:14px;font-weight:650;display:block;margin-top:2px}
+.dash-panel{display:block;padding:22px}
+.dash-lock{display:flex;gap:14px;align-items:flex-start;background:#eef6fb;border:1px solid #c6dcea;border-left:6px solid #9db637;border-radius:16px;padding:16px 18px}
+.dash-lock p{margin:0;color:#40566f}
+.dash-lock b{color:#0d2f45}
+.dash-modules{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.dash-modules div{border:1px solid #d7e6f0;border-radius:14px;padding:13px 14px}
+.dash-modules b{color:#0d2f45;display:block;font-size:15px}
+.dash-modules span{color:#5a7189;font-size:13px}
+.dash-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dash-open{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:14px;border:0;background:#9db637;color:#0d2f45;font:inherit;font-weight:900;cursor:pointer;text-decoration:none}
+.dash-open[aria-disabled="true"]{background:#d7e6f0;color:#5a7189;cursor:not-allowed}
+.dash-note{color:#5a7189;font-size:13.5px;margin:12px 0 0}
+.dash-frame-wrap{display:none;margin-top:18px;border:2px solid #0d2f45;border-radius:18px;overflow:hidden}
+.dash-frame-wrap.is-live{display:block}
+.dash-frame{width:100%;height:calc(100vh - 40px);min-height:640px;border:0;display:block;background:#fff}
+@media(max-width:760px){.dash-modules{grid-template-columns:1fr 1fr}.dash-panel{padding:16px}.dash-head{padding:16px}.login-bar{padding:16px}.dash-frame{height:calc(100vh - 24px);min-height:520px}}
+@media(prefers-reduced-motion:reduce){.login-chev{transition:none}}
+/* Live dashboard app: plain solid colours, spacious, phone first */
+.login-panel label,.dash-panel label{display:block;font-weight:800;color:#0d2f45;margin:14px 0 6px}
+.login-panel input,.login-panel select,.dash-panel input,.dash-panel select{width:100%;min-height:52px;padding:12px 14px;border:2px solid #c6dcea;border-radius:12px;font:inherit;font-size:16px;background:#fff;color:#102a3d;box-sizing:border-box}
+.dash-head{gap:10px;flex-wrap:wrap}
+.dash-refresh{min-height:48px;padding:0 18px;border:0;border-radius:12px;background:#d9f08a;color:#0d2f45;font:inherit;font-weight:900;cursor:pointer}
+.dash-counts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.dash-counts div{background:#eef6fb;border:1px solid #c6dcea;border-radius:14px;padding:14px}
+.dash-counts b{font-family:Sora,Inter,sans-serif;font-size:28px;color:#0d2f45;display:block}
+.dash-counts span{color:#40566f;font-size:13px;font-weight:700}
+.dash-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.dash-tabs button{min-height:48px;padding:0 18px;border:2px solid #0d2f45;border-radius:999px;background:#fff;color:#0d2f45;font:inherit;font-weight:900;cursor:pointer}
+.dash-tabs button.on{background:#0d2f45;color:#fff}
+.dash-card{border:1px solid #d7e6f0;border-left:6px solid #5dafd4;border-radius:16px;padding:16px 18px;margin:12px 0;background:#fff}
+.dash-card h4{margin:0 0 6px;color:#0d2f45;font-size:18px}
+.dash-card p{margin:3px 0;color:#40566f;overflow-wrap:anywhere}
+.dash-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:end}
+.dash-btns button{min-height:48px;padding:0 16px;border:0;border-radius:12px;background:#9db637;color:#0d2f45;font:inherit;font-weight:900;cursor:pointer}
+.dash-btns label{flex:1 1 160px;margin:0}
+@media(max-width:760px){.dash-counts{grid-template-columns:1fr 1fr}}
