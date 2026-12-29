@@ -275,6 +275,8 @@ footer .social{margin-top:12px}footer .social a{width:38px;height:38px}
 .field-error{display:none;color:#b42318;font-size:13.5px;font-weight:750;line-height:1.45;margin-top:7px}
 .field.invalid{box-shadow:0 0 0 3px #f3b8b1;background:#fff5f4}
 .field.invalid .field-error{display:block}
+.field-warning{display:none;color:#7a4a00;background:#fff4d6;border:1px solid #f2c94c;border-radius:12px;padding:9px 11px;font-size:13.5px;font-weight:750;line-height:1.45;margin-top:8px}
+.field-warning.show{display:block}
 
 /* Direct on-screen forms: ride, settlement, volunteer. No external booking platform. */
 .onscreen{margin-top:34px;background:#fff;border:1px solid #d7e4ee;border-radius:34px;padding:30px;box-shadow:0 28px 70px rgba(13,47,69,.13);text-align:left}
@@ -291,11 +293,35 @@ footer .social{margin-top:12px}footer .social a{width:38px;height:38px}
 .volunteer{text-align:left}.volunteer .sub{margin-left:0}.volunteer .onscreen{box-shadow:0 28px 70px rgba(13,47,69,.16)}
 @media(max-width:760px){.onscreen{padding:22px 16px;border-radius:28px}.form-grid{grid-template-columns:1fr}.choice-grid{grid-template-columns:1fr 1fr}.choice{font-size:14px;padding:12px}}
 @media(max-width:420px){.choice-grid{grid-template-columns:1fr}}
+
+.burger{flex:none;width:52px;height:52px;border-radius:16px;border:2px solid var(--sky,#c6dcea);background:#fff;cursor:pointer;display:grid;place-items:center}
+.burger span{display:block;width:24px;height:3px;border-radius:3px;background:var(--navy,#0d2f45);margin:2.5px 0;transition:.25s}
+.side-scrim{position:fixed;inset:0;background:rgba(13,47,69,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.3s;z-index:60}
+.side-scrim.open{opacity:1;pointer-events:auto}
+.sidepane{position:fixed;top:0;left:0;height:100dvh;width:min(340px,88vw);background:#fff;z-index:61;transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.8,.25,1);box-shadow:24px 0 60px rgba(13,47,69,.28);display:flex;flex-direction:column;overflow:hidden}
+.sidepane.open{transform:none}
+.side-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--sky,#c6dcea);background:var(--mist,#eef6fb)}
+.side-head img{width:150px;display:block}
+.side-close{width:48px;height:48px;border-radius:14px;border:2px solid var(--sky,#c6dcea);background:#fff;font-size:20px;cursor:pointer;color:var(--navy,#0d2f45)}
+.side-scroll{overflow-y:auto;padding:14px 16px 22px;flex:1}
+.side-sec{border:1px solid var(--sky,#c6dcea);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.side-sec>button{width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border:0;background:#fff;font:inherit;font-weight:850;font-size:16px;color:var(--navy,#0d2f45);cursor:pointer;text-align:left}
+.side-sec>button .chev{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--mist,#eef6fb);transition:transform .25s}
+.side-sec.open>button .chev{transform:rotate(180deg)}
+.side-panel{display:none;padding:4px 10px 12px}
+.side-sec.open .side-panel{display:block}
+.side-panel a{display:flex;align-items:center;min-height:50px;padding:10px 12px;border-radius:12px;font-weight:700;color:#40566f}
+.side-panel a:hover,.side-panel a:focus{background:var(--mist,#eef6fb);color:var(--navy,#0d2f45)}
+.side-panel a[aria-current=page]{background:var(--navy,#0d2f45);color:#fff}
+.side-book{margin:6px 0 14px;display:block;text-align:center;background:linear-gradient(135deg,var(--navy,#0d2f45),var(--blue,#5dafd4));color:#fff;font-weight:900;border-radius:16px;padding:17px;min-height:56px}
+.side-foot{padding:14px 18px;border-top:1px solid var(--sky,#c6dcea);font-size:14px;color:#5a7189}
+.side-foot a{font-weight:800;color:var(--navy,#0d2f45)}
+@media(prefers-reduced-motion:reduce){.sidepane,.side-scrim{transition:none}}
 </style></head><body>
 <div class="preview">Preview only, not deployed</div>
-<nav><div class="wrap nav"><a class="brand" href="#" aria-label="BuddyRide home"><img src="buddyride-logo-transparent.png" alt="BuddyRide"></a>
+<nav><div class="wrap nav"><button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sidePane"><span></span><span></span><span></span></button><a class="brand" href="#" aria-label="BuddyRide home"><img src="buddyride-logo-transparent.png" alt="BuddyRide"></a>
 <div class="links"><a href="#winter">Winter 2027</a><a href="#settlement">Settlement</a><a href="learn.html">Learn</a><a href="#volunteer">Volunteer</a></div>
-<a class="btn primary" href="https://www.buddyride.org/">Request a ride</a></div></nav>
+<a class="btn primary" href="#rideForm">Book a ride</a></div></nav><div class="side-scrim" id="sideScrim"></div><aside class="sidepane" id="sidePane" aria-label="Site menu" aria-hidden="true"><div class="side-head"><img src="buddyride-logo-transparent.png" alt="BuddyRide"><button class="side-close" id="sideClose" aria-label="Close menu">✕</button></div><div class="side-scroll"><a class="side-book" href="index.html#rideForm">Book your free pickup</a><div class="side-sec open"><button type="button" aria-expanded="true">Students<span class="chev">⌄</span></button><div class="side-panel"><a href="index.html" aria-current="page">Home</a><a href="index.html#rideForm">Book a ride</a><a href="index.html#settlementForm">Book settlement slots</a><a href="index.html#settlement">Settlement guidance</a><a href="index.html#safety">Safety</a><a href="learn.html">Learn with BuddyRide</a></div></div><div class="side-sec"><button type="button" aria-expanded="false">Volunteers<span class="chev">⌄</span></button><div class="side-panel"><a href="index.html#volunteerForm">Become a buddy</a><a href="index.html#volunteer">Volunteer slots</a><a href="meet-team.html">Meet the team</a></div></div><div class="side-sec"><button type="button" aria-expanded="false">About BuddyRide<span class="chev">⌄</span></button><div class="side-panel"><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="index.html#winter">Winter 2027</a><a href="index.html#how">How it works</a></div></div><div class="side-sec"><button type="button" aria-expanded="false">Help<span class="chev">⌄</span></button><div class="side-panel"><a href="help.html">Help and FAQ</a><a href="help.html#contact">Contact</a><a href="admin.html">Team sign in (admin only)</a></div></div></div><div class="side-foot">No account needed to book.<br><a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a></div></aside>
 
 <header class="hero">
 <video class="hero-video" id="heroVideo" autoplay muted loop playsinline poster="airport-poster.jpg"><source src="airport-bg.mp4" type="video/mp4"></video>
@@ -328,7 +354,7 @@ footer .social{margin-top:12px}footer .social a{width:38px;height:38px}
 </div>
 <form class="booking" id="rideForm" novalidate>
 <h2>Arriving in a new country?</h2>
-<p>Get a buddy and a ride waiting when you land. Same form as our Google Form, one database. Please send at least 4 days before your flight.</p>
+<p>Get a buddy and a ride waiting when you land. Same form as our Google Form, one database. Please send your request at least one week before your flight so we can match your driver and welfare buddy.</p>
 <div class="stepdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
 <div class="steplabel" id="stepLabel">Step 1 of 4: Your trip</div>
 
@@ -346,7 +372,7 @@ footer .social{margin-top:12px}footer .social a{width:38px;height:38px}
 
 <div class="fstep" data-label="Your flight">
 <div class="fgrid">
-<label class="field"><span>Arrival date</span><input type="date" name="arrivalDate" required></label>
+<label class="field"><span>Arrival date</span><input type="date" name="arrivalDate" required><div class="hint">Send at least one week before your flight.</div><div class="field-warning" id="arrivalWarning" role="alert">Your flight is in less than one week. Please still send this request now. We will flag it urgent and try to match you, but a pickup is not guaranteed.</div></label>
 <label class="field"><span>Arrival time</span><input type="time" name="arrivalTime" required></label>
 <label class="field wide"><span>Time zone</span><select name="timezone" required><option value="">Choose time zone</option><option>America/Toronto</option><option>America/Montreal</option><option>America/Winnipeg</option><option>America/New_York</option><option>America/Phoenix</option><option>Other, write in special requests</option></select></label>
 <label class="field wide"><span>Flight name and number</span><input name="flight" required placeholder="Air Canada AC123"></label>
@@ -387,9 +413,17 @@ const v=document.getElementById('heroVideo'),b=document.getElementById('pauseBtn
 b.onclick=()=>{if(v.paused){v.play();b.textContent='❚❚'}else{v.pause();b.textContent='▶'}};
 
 const form=document.getElementById('rideForm'),steps=[...form.querySelectorAll('.fstep')],dots=[...form.querySelectorAll('.stepdots i')],label=document.getElementById('stepLabel'),back=document.getElementById('backBtn'),next=document.getElementById('nextBtn'),msg=document.getElementById('formMsg');let cur=0;
-function show(){steps.forEach((el,i)=>el.classList.toggle('on',i===cur));dots.forEach((el,i)=>el.classList.toggle('on',i<=cur));label.textContent='Step '+(cur+1)+' of 4: '+steps[cur].dataset.label;back.hidden=cur===0;next.textContent=cur===3?'Book your free pickup':'Continue';msg.textContent='';if(cur===3){const f=new FormData(form);document.getElementById('reviewBox').textContent=[f.get('fullName'),f.get('airport')+' to '+f.get('university'),f.get('arrivalDate')+' '+f.get('arrivalTime')+' '+f.get('timezone'),f.get('flight')+' | '+f.get('passengers')+' passenger(s), '+f.get('luggage')+' large, '+f.get('carryOn')+' carry-on','Drop-off: '+f.get('dropoff')].join('\n')}form.scrollTo({top:0,behavior:'smooth'})}
+function show(){steps.forEach((el,i)=>el.classList.toggle('on',i===cur));dots.forEach((el,i)=>el.classList.toggle('on',i<=cur));label.textContent='Step '+(cur+1)+' of 4: '+steps[cur].dataset.label;back.hidden=cur===0;next.textContent=cur===3?'Book your free pickup':'Continue';msg.textContent='';if(cur===3){const f=new FormData(form);document.getElementById('reviewBox').textContent=[f.get('fullName'),f.get('airport')+' to '+f.get('university'),f.get('arrivalDate')+' '+f.get('arrivalTime')+' '+f.get('timezone'),f.get('flight')+' | '+f.get('passengers')+' passenger(s), '+f.get('luggage')+' large, '+f.get('carryOn')+' carry-on','Drop-off: '+f.get('dropoff')].concat(arrivalIsUrgent()?['Timing: URGENT, flight in less than one week. Pickup is not guaranteed.']:[]).join('\n')}form.scrollTo({top:0,behavior:'smooth'})}
 function validStep(){for(const el of steps[cur].querySelectorAll('[required]')){if(el.type==='checkbox'?!el.checked:!el.value.trim()){el.focus();msg.textContent='Please complete: '+el.closest('label').querySelector('span').textContent;return false}if(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value)){el.focus();msg.textContent='Please enter a valid email.';return false}}return true}
-next.onclick=()=>{if(!validStep())return;if(cur<3){cur++;show();return}msg.innerHTML='Preview only: this would save one Pending row to Ride Request Dashboard, source Website, and email your receipt. No data was sent.'};
+
+const arrivalDateInput=form.querySelector('[name=arrivalDate]'),arrivalTimeInput=form.querySelector('[name=arrivalTime]'),arrivalWarning=document.getElementById('arrivalWarning');
+function arrivalIsUrgent(){if(!arrivalDateInput.value)return false;const when=new Date(arrivalDateInput.value+'T'+(arrivalTimeInput.value||'12:00'));if(isNaN(when))return false;return (when-Date.now())<7*24*60*60*1000}
+function updateArrivalWarning(){const urgent=arrivalIsUrgent();if(arrivalWarning)arrivalWarning.classList.toggle('show',urgent);return urgent}
+arrivalDateInput.addEventListener('input',updateArrivalWarning);
+arrivalDateInput.addEventListener('change',updateArrivalWarning);
+arrivalTimeInput.addEventListener('input',updateArrivalWarning);
+arrivalTimeInput.addEventListener('change',updateArrivalWarning);
+next.onclick=()=>{updateArrivalWarning();if(!validStep())return;if(cur<3){cur++;show();return}msg.innerHTML='Preview only: this would save one Pending row to Ride Request Dashboard, source Website'+(arrivalIsUrgent()?', flagged URGENT because the flight is in less than one week':'')+', and email your receipt. No data was sent.'};
 back.onclick=()=>{if(cur>0){cur--;show()}};
 show();
 
@@ -638,7 +672,7 @@ validStep=function(){return _validStep()&&validateSearchFields(true)};
 <ul>
 <li><a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a></li>
 <li><a href="https://www.buddyride.org/">buddyride.org</a></li>
-<li><a href="#how">About BuddyRide</a></li>
+<li><a href="about.html">About BuddyRide</a></li><li><a href="meet-team.html">Meet the team</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="help.html">Help and FAQ</a></li>
 <li><a href="mailto:buddyrideinc@gmail.com?subject=BuddyRide%20help">Help center</a></li>
 <li><a href="mailto:buddyrideinc@gmail.com">Contact</a></li>
 </ul></div></div>
@@ -697,5 +731,18 @@ document.querySelectorAll('#settlementForm,#volunteerForm').forEach(function(for
   msg.scrollIntoView({behavior:'smooth',block:'nearest'});
  });
 });
+</script>
+
+<script>
+(function(){var p=document.getElementById('sidePane'),s=document.getElementById('sideScrim'),b=document.getElementById('burgerBtn'),c=document.getElementById('sideClose');
+function open(){p.classList.add('open');s.classList.add('open');p.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';c.focus()}
+function close(){p.classList.remove('open');s.classList.remove('open');p.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');document.body.style.overflow='';b.focus()}
+b.addEventListener('click',open);c.addEventListener('click',close);s.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('open'))close()});
+p.querySelectorAll('.side-sec>button').forEach(function(btn){btn.addEventListener('click',function(){var sec=btn.parentElement,was=sec.classList.contains('open');
+p.querySelectorAll('.side-sec').forEach(function(x){x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});
+if(!was){sec.classList.add('open');btn.setAttribute('aria-expanded','true')}})});
+p.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){p.classList.remove('open');s.classList.remove('open');document.body.style.overflow=''})});
+})();
 </script>
 </body></html>
