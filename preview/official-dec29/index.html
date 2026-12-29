@@ -275,6 +275,22 @@ footer .social{margin-top:12px}footer .social a{width:38px;height:38px}
 .field-error{display:none;color:#b42318;font-size:13.5px;font-weight:750;line-height:1.45;margin-top:7px}
 .field.invalid{box-shadow:0 0 0 3px #f3b8b1;background:#fff5f4}
 .field.invalid .field-error{display:block}
+
+/* Direct on-screen forms: ride, settlement, volunteer. No external booking platform. */
+.onscreen{margin-top:34px;background:#fff;border:1px solid #d7e4ee;border-radius:34px;padding:30px;box-shadow:0 28px 70px rgba(13,47,69,.13);text-align:left}
+.onscreen h3{font-size:clamp(28px,3vw,40px);margin:0 0 8px}.onscreen>p{color:#526a80;line-height:1.6;margin:0 0 22px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .wide{grid-column:1/-1}
+.onscreen .field{display:block;background:#f1f5f8;border-radius:18px;padding:12px 16px;min-height:68px}
+.onscreen .field>span{display:block;font-size:12.5px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:#5a7189;margin-bottom:4px}
+.onscreen input,.onscreen select,.onscreen textarea{width:100%;border:0;background:transparent;font:inherit;font-size:16px;font-weight:650;color:#111;outline:none;min-height:32px}
+.onscreen textarea{min-height:76px;resize:vertical}.onscreen .field:focus-within{outline:3px solid var(--br-blue);outline-offset:2px}
+.choice-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.choice{display:flex;gap:9px;align-items:center;background:#f1f5f8;border-radius:16px;padding:14px;font-weight:750;min-height:54px;cursor:pointer}
+.choice input{width:20px;height:20px;accent-color:#71851f;flex:none}.choice:has(input:checked){background:#eef8cf;outline:2px solid #9db637}
+.form-submit{width:100%;border:0;cursor:pointer;margin-top:16px;background:var(--br-navy);color:#fff;border-radius:18px;padding:18px;font-family:var(--font-display);font-size:18px;font-weight:900;min-height:60px}
+.form-submit:hover{background:#9db637;color:var(--br-navy)}.form-msg{display:none;margin-top:14px;padding:15px 17px;border-radius:16px;background:#eef8cf;color:#43560f;font-weight:750;line-height:1.55}.form-msg.show{display:block}
+.volunteer{text-align:left}.volunteer .sub{margin-left:0}.volunteer .onscreen{box-shadow:0 28px 70px rgba(13,47,69,.16)}
+@media(max-width:760px){.onscreen{padding:22px 16px;border-radius:28px}.form-grid{grid-template-columns:1fr}.choice-grid{grid-template-columns:1fr 1fr}.choice{font-size:14px;padding:12px}}
+@media(max-width:420px){.choice-grid{grid-template-columns:1fr}}
 </style></head><body>
 <div class="preview">Preview only, not deployed</div>
 <nav><div class="wrap nav"><a class="brand" href="#" aria-label="BuddyRide home"><img src="buddyride-logo-transparent.png" alt="BuddyRide"></a>
@@ -438,7 +454,7 @@ validStep=function(){return _validStep()&&validateSearchFields(true)};
 </div>
 
 <section id="how"><div class="wrap"><div class="kicker">How BuddyRide works</div><h2>Landing is hard. Your first journey should not be.</h2><div class="cards" style="grid-template-columns:repeat(4,1fr)">
-<div class="card"><div class="icon">1</div><h3>Book your ride</h3><p>Flight details and destination at buddyride.org. Free, a few minutes.</p></div>
+<div class="card"><div class="icon">1</div><h3>Book your ride</h3><p>Flight details and destination in the form on this screen. Free, a few minutes.</p></div>
 <div class="card"><div class="icon">2</div><h3>Get matched</h3><p>Driver and welfare volunteer matched to your arrival.</p></div>
 <div class="card"><div class="icon">3</div><h3>Meet at arrivals</h3><p>A friendly first face, help with luggage.</p></div>
 <div class="card"><div class="icon">4</div><h3>Ride home, then settle</h3><p>Settlement guidance for your first week.</p></div></div></div></section>
@@ -446,7 +462,7 @@ validStep=function(){return _validStep()&&validateSearchFields(true)};
 <div class="kicker">Winter 2027 Project</div><h2>100+ free airport pickups for students coming to Canada.</h2>
 <p class="sub">December 10, 2026 to January 31, 2027. Book early so a driver and welfare volunteer can confirm your pickup.</p>
 <div class="cities"><span class="city">Montreal</span><span class="city">Guelph</span><span class="city">Toronto</span><span class="city">Winnipeg</span></div>
-<a class="btn lime" href="https://www.buddyride.org/">Book at buddyride.org</a>
+<a class="btn lime" href="#rideForm">Book your free pickup here</a>
 </div></div></section>
 
 
@@ -469,7 +485,32 @@ validStep=function(){return _validStep()&&validateSearchFields(true)};
 <div class="card"><div class="icon">🚌</div><h3>Transit and winter</h3><p>Learn your route to school and dress for your first Canadian winter.</p></div>
 <div class="card"><div class="icon">🏥</div><h3>Health coverage</h3><p>Understand your school health plan and where to get care.</p></div>
 <div class="card"><div class="icon">🛒</div><h3>Groceries and community</h3><p>Closest groceries, essentials shops and a community that feels like home.</p></div>
-</div></div></section>
+</div>
+<form class="onscreen" id="settlementForm" novalidate>
+<h3>Book settlement slots here</h3><p>Direct on this screen. No account and no external booking platform. Choose what you need, then pick a date and time. The team confirms with your driver, welfare buddy and settlement guide.</p>
+<div class="form-grid">
+<label class="field"><span>Your full name</span><input name="name" required autocomplete="name" placeholder="Full name"></label>
+<label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+<label class="field"><span>City</span><select name="city" required><option value="">Choose city</option><option>Montreal</option><option>Toronto</option><option>Guelph</option><option>Winnipeg</option><option>Online</option><option>Other</option></select></label>
+<label class="field"><span>Preferred date</span><input name="date" type="date" required></label>
+<label class="field"><span>Preferred time</span><input name="time" type="time" required></label>
+<label class="field"><span>Online or in person</span><select name="mode" required><option value="">Choose</option><option>In person</option><option>Online</option><option>Either works</option></select></label>
+</div>
+<p style="font-weight:850;color:var(--br-navy);margin:20px 0 10px">What do you need help with?</p>
+<div class="choice-grid">
+<label class="choice"><input type="checkbox" name="help" value="Housing and documents">Housing</label>
+<label class="choice"><input type="checkbox" name="help" value="Phone and bank">Phone and bank</label>
+<label class="choice"><input type="checkbox" name="help" value="SIN and Service Canada">SIN</label>
+<label class="choice"><input type="checkbox" name="help" value="Transit and winter">Transit</label>
+<label class="choice"><input type="checkbox" name="help" value="Health coverage">Health</label>
+<label class="choice"><input type="checkbox" name="help" value="Groceries and community">Groceries</label>
+<label class="choice"><input type="checkbox" name="help" value="Study permit and university">University</label>
+<label class="choice"><input type="checkbox" name="help" value="Other">Other</label>
+</div>
+<button class="form-submit" type="submit">Request settlement help</button>
+<div class="form-msg" role="status"></div>
+</form>
+</div></section>
 
 <section id="pgwp" style="background:#fff"><div class="wrap">
 <div class="kicker">Learn with BuddyRide</div><h2>PGWP Step by Step</h2>
@@ -491,7 +532,38 @@ validStep=function(){return _validStep()&&validateSearchFields(true)};
 <section id="volunteer"><div class="wrap"><div class="volunteer">
 <div class="kicker">Volunteer with us</div><h2>Be the reason their first day feels like home.</h2>
 <p class="sub" style="margin:auto">Drive, welcome, guide settlement, design, communicate, fundraise, build tech or support operations. Choose your main role, add a second if you like, and select slots across the Winter 2027 timeline.</p>
-<div class="actions" style="justify-content:center"><a class="btn primary" href="https://www.buddyride.org/">Join BuddyRide as a volunteer</a></div>
+
+<form class="onscreen" id="volunteerForm" novalidate>
+<h3>Join and choose your volunteer slots here</h3><p>Direct on this screen. No account needed. Choose your main role first, this is required. A second role is optional. Availability covers the whole Winter 2027 timeline, Dec 10 to Jan 31, and you can update it later.</p>
+<div class="form-grid">
+<label class="field"><span>Full name</span><input name="name" required autocomplete="name" placeholder="Full name"></label>
+<label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+<label class="field"><span>WhatsApp number</span><input name="whatsapp" required autocomplete="tel" placeholder="+1 ..."></label>
+<label class="field"><span>City</span><input name="city" required placeholder="Montreal, Toronto, Winnipeg, Online"></label>
+<label class="field"><span>University or school</span><input name="school" placeholder="McGill University"></label>
+<label class="field"><span>Maximum tasks per week</span><select name="weekly" required><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4 or more</option></select></label>
+<label class="field wide"><span>Main role, required</span><select name="primaryRole" required><option value="">Choose your main role</option><option>Driver</option><option>Welfare, Welcome and Settlement Guidance</option><option>Communications and Social Media</option><option>Creative Design and Media</option><option>Operations and Logistics</option><option>Finance and Fundraising</option><option>Outreach and People</option><option>Web and Tech Development</option></select></label>
+<label class="field wide"><span>Second role, optional</span><select name="secondRole"><option value="">No second role</option><option>Driver</option><option>Welfare, Welcome and Settlement Guidance</option><option>Communications and Social Media</option><option>Creative Design and Media</option><option>Operations and Logistics</option><option>Finance and Fundraising</option><option>Outreach and People</option><option>Web and Tech Development</option></select></label>
+</div>
+<p style="font-weight:850;color:var(--br-navy);margin:20px 0 10px">When are you usually available?</p>
+<div class="choice-grid">
+<label class="choice"><input type="checkbox" name="days" value="Weekday mornings">Weekday mornings</label>
+<label class="choice"><input type="checkbox" name="days" value="Weekday afternoons">Weekday afternoons</label>
+<label class="choice"><input type="checkbox" name="days" value="Weekday evenings">Weekday evenings</label>
+<label class="choice"><input type="checkbox" name="days" value="Weekends">Weekends</label>
+<label class="choice"><input type="checkbox" name="days" value="Late night arrivals">Late nights</label>
+<label class="choice"><input type="checkbox" name="days" value="Online only">Online only</label>
+<label class="choice"><input type="checkbox" name="days" value="All Winter 2027">All Winter 2027</label>
+<label class="choice"><input type="checkbox" name="days" value="Flexible, ask me">Flexible, ask me</label>
+</div>
+<div class="form-grid" style="margin-top:12px">
+<label class="field wide"><span>Skills or anything we should know</span><textarea name="skills" placeholder="Driving, languages, design, welcome calls, settlement guidance..."></textarea></label>
+</div>
+<label class="choice" style="margin-top:12px"><input type="checkbox" name="consent" required><span>I agree BuddyRide can contact me about volunteering and matching me by city, role and availability.</span></label>
+<button class="form-submit" type="submit">Join BuddyRide as a volunteer</button>
+<div class="form-msg" role="status"></div>
+</form>
+
 </div></div></section>
 
 <section style="background:#fff"><div class="wrap"><div class="kicker">Connect with BuddyRide</div><h2>Follow @buddyrideinc</h2><p class="sub">Every button is labelled with its platform and handle.</p><div class="connect">
@@ -527,7 +599,7 @@ validStep=function(){return _validStep()&&validateSearchFields(true)};
 <div class="footer-panel" id="footer-students-panel"><div class="footer-panel-inner">
 <ul>
 <li><a href="#rideForm">Ride booking</a></li>
-<li><a href="https://raphaid.github.io/buddyrideinc/operations/settlement-booking/">Book settlement slots</a></li>
+<li><a href="#settlementForm">Book settlement slots</a></li>
 <li><a href="#settlement">Settlement guidance</a></li>
 <li><a href="#pgwp">PGWP Step by Step</a></li>
 <li><a href="#winter">Winter 2027 Project</a></li>
@@ -540,8 +612,8 @@ validStep=function(){return _validStep()&&validateSearchFields(true)};
 <h3><button class="footer-toggle" type="button" aria-expanded="false" aria-controls="footer-buddies-panel">Buddies<span class="footer-chevron" aria-hidden="true">⌄</span></button></h3>
 <div class="footer-panel" id="footer-buddies-panel"><div class="footer-panel-inner">
 <ul>
-<li><a href="https://www.buddyride.org/">Become a buddy</a></li>
-<li><a href="https://raphaid.github.io/buddyrideinc/operations/volunteer-availability/">Volunteer slots</a></li>
+<li><a href="#volunteerForm">Become a buddy</a></li>
+<li><a href="#volunteerForm">Volunteer slots</a></li>
 <li><a href="#volunteer">Buddy roles and guidelines</a></li>
 <li><a href="#how">How BuddyRide works</a></li>
 </ul></div></div>
@@ -613,5 +685,15 @@ document.querySelectorAll('section .card,section .step,.safety-card,.help-moment
 (function(){var c=document.getElementById('journeyCard');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 function tilt(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(1000px) rotateX('+(-y*5)+'deg) rotateY('+(x*6)+'deg)'}
 c.addEventListener('pointermove',tilt);c.addEventListener('pointerleave',function(){c.style.transform=''});})();
+</script>
+<script>
+document.querySelectorAll('#settlementForm,#volunteerForm').forEach(function(form){
+ form.addEventListener('submit',function(e){e.preventDefault();
+  if(!form.checkValidity()){form.reportValidity();return}
+  var msg=form.querySelector('.form-msg');msg.classList.add('show');
+  msg.textContent=form.id==='volunteerForm'?'Preview only: your volunteer form is ready on this screen. In production it will send to the BuddyRide volunteer sheet, then Cephas or Donald reviews it. Nothing was sent in this preview.':'Preview only: your settlement request is ready on this screen. In production it will send to the BuddyRide sheet for matching and confirmation. Nothing was sent in this preview.';
+  msg.scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+});
 </script>
 </body></html>
