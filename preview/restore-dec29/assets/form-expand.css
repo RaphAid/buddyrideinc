@@ -20,3 +20,17 @@ body.br-form-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.br-form-expanded{scroll-behavior:auto}}
 
 .br-expand-btn{font-size:22px;line-height:1;width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+
+/* Collapse stays visible below the sticky header (Raphael Dec 29 13:00).
+   The expanded form lives inside the hero stacking layer, so the header
+   paints above it: offset the expanded view below the header and keep
+   the collapse bar sticky there while the form scrolls. */
+:root{--br-header-h:92px}
+.br-form-expanded{padding-top:calc(var(--br-header-h) + 16px)}
+.br-form-expanded .br-expand-bar{position:sticky;top:calc(var(--br-header-h) + 12px);
+  z-index:80;margin:0 0 14px;padding:6px 0;background:transparent}
+.br-form-expanded .br-expand-btn{width:52px;height:52px;font-size:26px;
+  background:#0d2f45;color:#fff;border-color:#0d2f45;
+  box-shadow:0 10px 26px rgba(13,47,69,.35)}
+.br-form-expanded .br-expand-btn:hover{background:#155a7d}
+@media (max-width:760px){:root{--br-header-h:84px}}
