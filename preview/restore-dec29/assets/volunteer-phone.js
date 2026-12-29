@@ -19,7 +19,7 @@ var ICONS={
 Object.keys(ICONS).forEach(function(name){
  var input=form.querySelector('[name="'+name+'"]');if(!input)return;
  var field=input.closest('.field');if(!field||field.querySelector('.field-icon'))return;
- var icon=document.createElement('span');icon.className='field-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML=ICONS[name];field.appendChild(icon);
+ field.classList.add('has-icon');var icon=document.createElement('span');icon.className='field-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML=ICONS[name];field.appendChild(icon);
  if(input.tagName==='SELECT')field.classList.add('has-select');
 });
 var CA_CITIES=['montreal','montréal','toronto','winnipeg','guelph','vancouver','calgary','edmonton','ottawa','quebec','halifax','hamilton','waterloo','kingston','london ontario','saskatoon','regina','victoria','kelowna','fredericton','charlottetown'];

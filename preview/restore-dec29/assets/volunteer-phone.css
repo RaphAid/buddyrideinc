@@ -58,3 +58,25 @@
 }
 #volunteerForm .field textarea{font-family:inherit;display:block}
 #volunteerForm .vol-step .form-grid{width:100%}
+
+/* Icon spacing fix Dec 29 13:03 Toronto: desktop-selection.css loads after
+   this file and reset field padding, so icons overlapped label and value.
+   Higher specificity (.vol-step) keeps a clear icon gutter at every width. */
+#volunteerForm .vol-step .field{padding:20px 24px 20px 94px!important}
+#volunteerForm .vol-step .field>.field-icon{left:24px;top:28px;width:42px;height:42px;z-index:1}
+#volunteerForm .vol-step .field>span,
+#volunteerForm .vol-step .field input,
+#volunteerForm .vol-step .field select,
+#volunteerForm .vol-step .field textarea,
+#volunteerForm .vol-step .field .hint{margin-left:0!important}
+#volunteerForm .vol-step .combo{gap:16px}
+#volunteerForm .vol-step .flag-chip{flex:none;width:46px;height:33px}
+#volunteerForm .vol-step .field select{padding-right:42px!important}
+#volunteerForm .vol-step .suggest{left:-94px;right:-24px}
+@media(max-width:700px){
+ #volunteerForm .vol-step .field{padding:18px 20px 18px 82px!important}
+ #volunteerForm .vol-step .field>.field-icon{left:20px;top:26px;width:38px;height:38px}
+ #volunteerForm .vol-step .combo{gap:12px}
+ #volunteerForm .vol-step .flag-chip{width:44px;height:31px}
+ #volunteerForm .vol-step .suggest{left:-82px;right:-20px}
+}
