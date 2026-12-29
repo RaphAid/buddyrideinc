@@ -68,11 +68,43 @@ li:not(.done):not(.now){opacity:.62}
 .emails{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .emails li{display:flex;gap:11px;background:var(--mist);border:1px solid var(--line);border-radius:16px;padding:12px}
 .emails b{color:var(--navy);display:block;font-size:14px}.emails span{color:var(--muted);font-size:13px;line-height:1.45;display:block}
+.msgcard{border:2px solid #b9d9ea;background:linear-gradient(180deg,#fff,#f4fbff)}
+.msgintro{color:var(--muted);line-height:1.55;margin:-4px 0 16px}
+.msglabel{display:block;color:var(--navy);font-weight:900;margin:16px 0 9px}
+.msglabel:first-of-type{margin-top:0}
+.catgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.catgrid label{position:relative}
+.catgrid input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.catgrid span{display:flex;align-items:center;min-height:52px;padding:11px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font-weight:800;line-height:1.25}
+.catgrid input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 10px 24px rgba(13,47,69,.18)}
+.catgrid input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.msgcard textarea,.msgcard select{width:100%;border:1px solid #b9cddd;border-radius:16px;background:#fff;color:var(--ink);font:inherit;font-size:16px;padding:13px 14px}
+.msgcard textarea{min-height:118px;resize:vertical;line-height:1.5}
+.msgcard textarea:focus,.msgcard select:focus{outline:3px solid rgba(93,175,212,.45);border-color:var(--blue)}
+.msgmeta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin-top:6px}
+.routing{background:var(--mist);border:1px solid var(--line);border-radius:16px;padding:12px 13px;color:var(--muted);line-height:1.5;font-size:14px;margin-top:14px}
+.routing b{color:var(--navy)}
+.urgent{display:flex;gap:11px;align-items:flex-start;background:#fff7f7;border:1px solid #f2caca;border-radius:16px;padding:12px 13px;margin-top:12px;color:#6d2525;line-height:1.45}
+.urgent input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#b42318}
+.urgent b{color:#8f1d14}
+.msgerror{display:none;background:#fff1f1;border:1px solid #f0b8b8;color:#8f1d14;border-radius:14px;padding:11px 12px;line-height:1.45;margin-top:12px;font-weight:750}
+.msgerror.show{display:block}
+.sendbtn{width:100%;min-height:58px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--navy),#17506f);color:#fff;font-weight:900;font-size:16px;padding:14px 18px;margin-top:14px;box-shadow:0 14px 30px rgba(13,47,69,.2)}
+.sendbtn:hover{background:#15425f}
+.contactgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.contactbtn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;padding:12px 13px;text-decoration:none;font-weight:900;text-align:center;line-height:1.25}
+.whatsapp{background:#128c4a;color:#fff}.whatsapp:hover{background:#0d733c}
+.callbtn{background:#b42318;color:#fff}.callbtn:hover{background:#941d14}
+.msglog{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.msglog:empty{display:none}
+.msglog li{background:#f2f9e8;border:1px solid #d7eabd;border-radius:16px;padding:12px;color:#42551a;line-height:1.5;font-size:14px}
+.msglog b{color:var(--navy);display:block}
+.previewonly{color:var(--muted);font-size:13px;line-height:1.5;margin:12px 0 0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--navy);color:#fff;padding:14px 18px;border-radius:999px;font-weight:800;box-shadow:0 18px 42px rgba(13,47,69,.3);transition:.35s;z-index:50;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
 footer{max-width:1180px;margin:auto;padding:0 18px 44px;color:var(--muted);font-size:14px;line-height:1.6}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.map{height:470px}.top nav{display:none}.hero{align-items:start;flex-direction:column}.sharebtn{width:100%}}
-@media(max-width:620px){.mapchip{max-width:60%;padding:10px 11px}.mapchip b{font-size:15px}.eta{padding:10px 11px}.wrap{padding:16px 12px 54px}.map{height:430px;border-radius:0}.mapcard{border-radius:24px}.sheet{padding:17px}.statusline h2{font-size:24px}.eta b{font-size:23px}.flightmeta{grid-template-columns:1fr 1fr}.driver{align-items:flex-start}.actions{flex-direction:column}.primary{flex-basis:100%}.ghost{flex:1}}
+@media(max-width:620px){.mapchip{max-width:60%;padding:10px 11px}.mapchip b{font-size:15px}.eta{padding:10px 11px}.wrap{padding:16px 12px 54px}.map{height:430px;border-radius:0}.mapcard{border-radius:24px}.sheet{padding:17px}.statusline h2{font-size:24px}.eta b{font-size:23px}.flightmeta{grid-template-columns:1fr 1fr}.driver{align-items:flex-start}.actions{flex-direction:column}.primary{flex-basis:100%}.ghost{flex:1}.catgrid{grid-template-columns:1fr}.contactgrid{grid-template-columns:1fr}.msgmeta{flex-direction:column;gap:2px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body>
@@ -135,6 +167,45 @@ footer{max-width:1180px;margin:auto;padding:0 18px 44px;color:var(--muted);font-
 
 <section class="card"><h2>Trip progress</h2><ol class="timeline" id="timeline"></ol></section>
 
+<section class="card msgcard" aria-labelledby="messageTitle">
+<h2 id="messageTitle">Message BuddyRide</h2>
+<p class="msgintro">Flight delayed, baggage problem, trouble meeting your driver, or another inconvenience? Send an update here. We will email the responsible people for your trip.</p>
+<form id="tripMessageForm" novalidate>
+<span class="msglabel" id="categoryLabel">What happened?</span>
+<div class="catgrid" role="radiogroup" aria-labelledby="categoryLabel">
+<label><input type="radio" name="messageCategory" value="Flight delay"><span>Flight delay</span></label>
+<label><input type="radio" name="messageCategory" value="Baggage"><span>Baggage</span></label>
+<label><input type="radio" name="messageCategory" value="Driver or meeting point"><span>Driver or meeting point</span></label>
+<label><input type="radio" name="messageCategory" value="Welfare or settlement"><span>Welfare or settlement</span></label>
+<label><input type="radio" name="messageCategory" value="Other inconvenience"><span>Other inconvenience</span></label>
+</div>
+
+<label class="msglabel" for="tripMessage">Your update</label>
+<textarea id="tripMessage" maxlength="1000" placeholder="Example: My flight is delayed by 2 hours. I am still at the departure airport and my bags are checked in."></textarea>
+<div class="msgmeta"><span>Please do not include passport, study permit or payment details.</span><span id="messageCount">0 / 1000</span></div>
+
+<label class="msglabel" for="replyMethod">Best way to reach you</label>
+<select id="replyMethod">
+<option value="Email">Email</option>
+<option value="WhatsApp">WhatsApp</option>
+<option value="Phone call">Phone call</option>
+</select>
+
+<div class="routing" id="routingPreview" aria-live="polite"><b>Email routing:</b> choose a category and we will show who receives your update.</div>
+
+<label class="urgent"><input type="checkbox" id="urgentMessage"><span><b>This is urgent.</b> Mark it urgent for a faster team response. For a true emergency, call 911 first.</span></label>
+
+<div class="msgerror" id="messageError" role="alert"></div>
+<button class="sendbtn" type="submit">Send update to BuddyRide team</button>
+<div class="contactgrid">
+<a class="contactbtn whatsapp" id="whatsappBtn" href="https://wa.me/15146380643?text=Hello%20BuddyRide%2C%20I%20need%20to%20send%20an%20update%20about%20my%20pickup." target="_blank" rel="noopener">WhatsApp BuddyRide</a>
+<a class="contactbtn callbtn" href="tel:+15146380643">Urgent: call BuddyRide</a>
+</div>
+<p class="previewonly">Preview only: this form validates your message but does not send it yet. In production, the secure trip link identifies your ride, saves the update to Operations, and emails your driver, welfare buddy and coordinators.</p>
+<ul class="msglog" id="messageLog" aria-live="polite"></ul>
+</form>
+</section>
+
 <section class="card"><h2>Location sharing and privacy</h2>
 <div class="toggle"><div><b>Driver location</b><span>Driver taps Start sharing. Stops automatically at Arrived.</span></div><label class="switch"><input type="checkbox" id="driverShare" checked><i></i></label></div>
 <div class="toggle"><div><b>Student location</b><span>Optional after landing, only to help you meet.</span></div><label class="switch"><input type="checkbox" id="studentShare"><i></i></label></div>
@@ -186,5 +257,42 @@ $('shareBtn').onclick=async()=>{const link=location.href.split('#')[0]+'#family-
  try{await navigator.clipboard.writeText(link);toast('Family preview link copied. Real links expire after arrival.')}
  catch(e){toast('Family share link ready in production with expiry and revoke.')}};
 ['driverShare','studentShare','familyShare'].forEach(id=>$(id).addEventListener('change',e=>toast(e.target.checked?'Sharing on for this preview':'Sharing off. Location stops right away.')));
+
+const messageRoutes={
+'Flight delay':'<b>Email routing:</b> To your driver and welfare buddy. Cc Cephas Amoah, Derrick Kpakpo Allotey and Donald Bimpong. Francis Ala Adjetey is copied for Manitoba pickups.',
+'Baggage':'<b>Email routing:</b> To your welfare buddy and driver. Cc Cephas Amoah, Derrick Kpakpo Allotey and Donald Bimpong. Francis Ala Adjetey is copied for Manitoba pickups.',
+'Driver or meeting point':'<b>Email routing:</b> To your welfare buddy and Donald Bimpong in Operations. Cc your driver, Cephas Amoah and Derrick Kpakpo Allotey. Francis Ala Adjetey is copied for Manitoba pickups.',
+'Welfare or settlement':'<b>Email routing:</b> To your welfare buddy and Derrick Kpakpo Allotey. Cc your driver, Cephas Amoah and Donald Bimpong. Francis Ala Adjetey is copied for Manitoba pickups.',
+'Other inconvenience':'<b>Email routing:</b> To your driver and welfare buddy. Cc Cephas Amoah, Derrick Kpakpo Allotey and Donald Bimpong. Francis Ala Adjetey is copied for Manitoba pickups.'
+};
+const categoryInputs=[...document.querySelectorAll('input[name="messageCategory"]')];
+function selectedCategory(){const picked=categoryInputs.find(input=>input.checked);return picked?picked.value:''}
+function escapeHtml(value){return value.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function updateMessageTools(){
+ const category=selectedCategory(),message=$('tripMessage').value.trim(),urgent=$('urgentMessage').checked;
+ $('messageCount').textContent=$('tripMessage').value.length+' / 1000';
+ if(category)$('routingPreview').innerHTML=messageRoutes[category]+(urgent?' <b>Marked urgent.</b>':'');
+ const whatsappText='Hello BuddyRide, I need to send an update about my pickup.'+(category?' Category: '+category+'.':'')+(message?' '+message:'')+(urgent?' This is urgent.':'');
+ $('whatsappBtn').href='https://wa.me/15146380643?text='+encodeURIComponent(whatsappText);
+}
+categoryInputs.forEach(input=>input.addEventListener('change',updateMessageTools));
+$('tripMessage').addEventListener('input',updateMessageTools);
+$('urgentMessage').addEventListener('change',updateMessageTools);
+$('replyMethod').addEventListener('change',updateMessageTools);
+$('tripMessageForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const category=selectedCategory(),message=$('tripMessage').value.trim(),error=$('messageError');
+ let problem='';
+ if(!category)problem='Please choose what happened, for example Flight delay or Baggage.';
+ else if(message.length<10)problem='Please write a short update of at least 10 characters so the team knows how to help.';
+ if(problem){error.textContent=problem;error.classList.add('show');error.scrollIntoView({behavior:'smooth',block:'center'});return}
+ error.textContent='';error.classList.remove('show');
+ const urgent=$('urgentMessage').checked,reply=$('replyMethod').value;
+ const reference='PREVIEW-'+Math.random().toString(36).slice(2,8).toUpperCase();
+ $('messageLog').innerHTML='<li><b>Preview ready: '+escapeHtml(category)+(urgent?' (urgent)':'')+'</b>'+escapeHtml(message)+'<br>Reply by '+escapeHtml(reply)+'. Reference '+reference+'. Nothing was sent in this preview.</li>'+$('messageLog').innerHTML;
+ toast('Preview validated. Production will email the responsible team.');
+ $('tripMessage').value='';$('urgentMessage').checked=false;updateMessageTools();
+});
+updateMessageTools();
 render();
 </script></body></html>
