@@ -59,7 +59,25 @@ footer{text-align:center;color:var(--muted);padding:38px 20px 46px;font-size:14p
 @media(max-width:920px){.hero{grid-template-columns:1fr;gap:28px}.card{position:static;order:-1}.steps{grid-template-columns:1fr}.rolewrap{grid-template-columns:1fr}.rolelist{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){main{padding:22px 14px 6px}.logo{width:138px}.chip{display:none}h1{font-size:34px}.lead{font-size:16.5px}.card{padding:24px 18px;border-radius:22px}.mfa{gap:6px}.mfa input{height:50px;font-size:20px}.rolelist{grid-template-columns:1fr}.sessions{grid-template-columns:1fr}.student{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
+</style>
+<style id="plain-crisp">
+/* Plain and crisp: no blur, no text shadow, no heavy shadows. Raphael Dec 29. */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{background:#fff}
+*,*:before,*:after{text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+nav.top,.topbar,header.top{background:#fff!important}
+.sidepane,.side-panel{background:#fff!important}
+.side-scrim{background:rgba(13,47,69,.55)!important}
+.hero-video{animation:none!important;transform:none!important}
+.hero-shade{background:rgba(6,26,40,.68)!important}
+.hero-copy,.hero-copy h1,.hero-copy .lead,.hero-copy .route{color:#fff!important}
+.hero-copy .pill{background:#fff!important;color:#0d2f45!important}
+.reveal{opacity:1!important;transform:none!important}
+a:hover,button:hover,.card:hover,.btn:hover,.side-book:hover,.side-panel a:hover,.side-simple a:hover{transform:none!important}
+:focus-visible{outline:3px solid #5dafd4!important;outline-offset:2px}
+input:focus,select:focus,textarea:focus{outline:3px solid #5dafd4!important;outline-offset:0}
+</style>
+</head><body>
 <div class="mock"><b>Mock preview</b> · No real sign in · No credentials collected</div>
 <header><div class="nav"><a href="index.html" aria-label="BuddyRide home"><img class="logo" src="buddyride-logo-transparent.png" alt="BuddyRide"></a><span class="chip">admin.buddyride.org · Team only · Invite only</span></div></header>
 <main>
