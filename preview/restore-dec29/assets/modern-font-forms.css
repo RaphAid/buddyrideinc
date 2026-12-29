@@ -1,0 +1,53 @@
+/* Modern font + form alignment, Raphael Dec 29 13:09 Toronto.
+   Loaded LAST on every page. Old UI/UX kept, features only:
+   Sora display + Inter body everywhere, volunteer form aligned with
+   Book a ride: grey pills, large icon, large flag, no overlap. */
+:root{--font-display:"Sora","Inter",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body,button,input,select,textarea,option,label,span,p,a,li,td,th,summary{font-family:var(--font-body)}
+h1,h2,h3,h4,.num,.booking h2,.book-btn,.nextbtn,.form-submit,.vol-next,.vol-back,.hero-action,.collapse-toggle,.vol-steplabel,.vol-avail-title{font-family:var(--font-display)}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:-.005em}
+h1,h2,h3{letter-spacing:-.025em;text-wrap:balance}
+input,select,textarea{font-family:var(--font-body)!important;letter-spacing:-.01em}
+/* Every form: text never runs under icon, flag or chevron */
+.booking .field,#settlementForm .field,#volunteerForm .field,#partnerForm .field,#vacancyForm .field{position:relative;min-width:0;overflow:visible}
+.booking .field>span,#settlementForm .field>span,#volunteerForm .field>span,#partnerForm .field>span,#vacancyForm .field>span{overflow-wrap:anywhere;line-height:1.3}
+.booking .combo,#settlementForm .combo,#volunteerForm .combo,#partnerForm .combo,#vacancyForm .combo{display:flex;align-items:center;min-width:0;width:100%}
+.booking .combo input,#settlementForm .combo input,#volunteerForm .combo input,#partnerForm .combo input,#vacancyForm .combo input{flex:1 1 auto;min-width:0}
+.flag-chip{flex:0 0 auto}
+.flag-chip.on{width:52px;height:37px}
+.field-icon{flex:0 0 auto;pointer-events:none;z-index:1}
+.field-icon svg{display:block;width:100%;height:100%}
+/* Volunteer: same layout as Book a ride, every field full width row */
+#volunteerForm{max-width:760px}
+#volunteerForm .vol-step .form-grid{grid-template-columns:1fr!important;gap:16px}
+#volunteerForm .vol-step .field{grid-column:1/-1!important;padding:20px 24px 20px 94px!important;border-radius:20px!important;background:#f2f2f2}
+#volunteerForm .vol-step .field>.field-icon{left:24px;top:28px;width:42px;height:42px}
+#volunteerForm .vol-step .field>span{font-size:17px!important;margin:0 0 6px}
+#volunteerForm .vol-step .field input,#volunteerForm .vol-step .field select,#volunteerForm .vol-step .field textarea{font-size:20px!important;line-height:1.3;min-height:38px!important}
+#volunteerForm .vol-step .field select{padding-right:44px!important;white-space:normal;overflow-wrap:anywhere}
+#volunteerForm .vol-step .combo{gap:16px}
+#volunteerForm .vol-step .flag-chip.on{width:52px;height:37px}
+#volunteerForm .vol-step .suggest{left:-94px;right:-24px;max-width:none;z-index:30}
+#volunteerForm .vol-step .suggest button{font-family:var(--font-body);overflow-wrap:anywhere}
+#volunteerForm .choice,#volunteerForm .consent-box{overflow-wrap:anywhere;line-height:1.45}
+/* Soft colours on some volunteer boxes, white on hover/focus */
+#volunteerForm .field:has(input[name="email"]){background:#eef5dc!important}
+#volunteerForm .field:has(input[name="city"]){background:#e3f1f9!important}
+#volunteerForm .field:has(input[name="school"]){background:#f6f9e3!important}
+#volunteerForm .field:has(select[name="primaryRole"]){background:#eef5dc!important}
+#volunteerForm .field:has(select[name="secondRole"]){background:#eaf4fa!important}
+@media (hover:hover) and (pointer:fine){
+ #volunteerForm .field:hover,.booking .field:hover,#settlementForm .field:hover,#partnerForm .field:hover,#vacancyForm .field:hover{background:#fff!important;box-shadow:0 8px 22px rgba(13,47,69,.13),0 0 0 3px rgba(93,175,212,.4)}
+}
+#volunteerForm .field:focus-within{background:#fff!important;outline:2px solid #000!important}
+@media(max-width:700px){
+ .flag-chip.on{width:48px;height:34px}
+ #volunteerForm .vol-step .field{padding:18px 20px 18px 82px!important}
+ #volunteerForm .vol-step .field>.field-icon{left:20px;top:26px;width:38px;height:38px}
+ #volunteerForm .vol-step .combo{gap:12px}
+ #volunteerForm .vol-step .flag-chip.on{width:48px;height:34px}
+ #volunteerForm .vol-step .field input,#volunteerForm .vol-step .field select,#volunteerForm .vol-step .field textarea{font-size:19px!important}
+ #volunteerForm .vol-step .suggest{left:-82px;right:-20px}
+ #volunteerForm .choice-grid{grid-template-columns:1fr!important}
+}
+@media (prefers-reduced-motion:reduce){#volunteerForm .field,.booking .field{transition:none!important}}
