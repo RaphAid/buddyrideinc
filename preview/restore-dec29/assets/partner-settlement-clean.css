@@ -1,0 +1,58 @@
+/* Partner + settlement, reference clean spacious. Raphael Dec 29 13:14 Toronto.
+   White card, black Sora heading, grey lead, grey pill fields, icon left,
+   label above value, spacious selection cards, black button. */
+#settlementForm,#partnerForm{background:#fff!important;border-radius:32px!important;padding:42px!important;box-shadow:none!important;font-family:Inter,system-ui,sans-serif!important}
+#settlementForm h3,#partnerForm h3{font-family:Sora,Inter,sans-serif!important;font-size:40px!important;line-height:1.12!important;font-weight:800!important;letter-spacing:-.02em!important;color:#000!important;margin:26px 0 12px!important}
+#settlementForm .collapsible-body>p,#partnerForm .collapsible-body>p{font-size:19px!important;line-height:1.55!important;color:#666!important;margin:0 0 30px!important;max-width:760px}
+#settlementForm .form-grid,#partnerForm .form-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:16px!important;margin:0 0 8px!important}
+#settlementForm .field,#partnerForm .field{position:relative!important;display:block!important;background:#f2f2f2!important;border:0!important;border-radius:18px!important;padding:17px 20px 17px 68px!important;margin:0!important;min-height:86px!important;box-sizing:border-box!important;transition:background .18s,box-shadow .18s}
+#settlementForm .field:hover,#partnerForm .field:hover{background:#ececec!important}
+#settlementForm .field:focus-within,#partnerForm .field:focus-within{background:#fff!important;box-shadow:inset 0 0 0 2px #9db637!important}
+#settlementForm .field.wide,#partnerForm .field.wide{grid-column:1/-1!important}
+#settlementForm .field>span:first-child,#partnerForm .field>span:first-child{display:block!important;font-size:15px!important;font-weight:500!important;color:#777!important;margin:0 0 3px!important;line-height:1.35!important}
+#settlementForm .field input,#settlementForm .field select,#settlementForm .field textarea,
+#partnerForm .field input,#partnerForm .field select,#partnerForm .field textarea{width:100%!important;border:0!important;outline:0!important;background:transparent!important;padding:0!important;margin:0!important;font-family:Inter,system-ui,sans-serif!important;font-size:19px!important;font-weight:500!important;color:#000!important;line-height:1.4!important;box-sizing:border-box!important;appearance:none!important;-webkit-appearance:none!important}
+#settlementForm .field textarea,#partnerForm .field textarea{min-height:96px!important;resize:vertical!important}
+#settlementForm .field select,#partnerForm .field select{padding-right:34px!important;cursor:pointer!important}
+#settlementForm .field-icon,#partnerForm .field-icon{position:absolute!important;left:20px!important;top:50%!important;transform:translateY(-50%)!important;width:32px!important;height:32px!important;color:#000!important;display:block!important;pointer-events:none!important}
+#settlementForm .field-icon svg,#partnerForm .field-icon svg{width:100%!important;height:100%!important;display:block!important}
+#settlementForm .optional-tag,#partnerForm .optional-tag{font-size:13px!important;font-weight:600!important;color:#888!important}
+/* flag chip inside city value row */
+.ps-flag{display:inline-flex;vertical-align:-3px;width:34px;height:25px;border-radius:4px;overflow:hidden;margin-right:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.ps-flag svg{width:100%;height:100%;display:block}
+.ps-flag[hidden]{display:none!important}
+/* selection heading + count */
+.ps-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;margin:34px 0 6px!important}
+.ps-heading h4{font-family:Sora,Inter,sans-serif!important;font-size:26px!important;font-weight:800!important;letter-spacing:-.01em!important;color:#000!important;margin:0!important;line-height:1.2!important}
+.ps-count{flex:none;background:#f2f2f2;color:#555;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.ps-sub{font-size:16px!important;color:#777!important;margin:0 0 18px!important;line-height:1.5!important}
+/* spacious selection cards */
+#settlementForm .choice-grid,#partnerForm .choice-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:16px!important;margin:0 0 8px!important}
+#settlementForm .choice,#partnerForm .choice{position:relative!important;display:flex!important;align-items:center!important;gap:16px!important;background:#f2f2f2!important;border-radius:20px!important;padding:20px 52px 20px 20px!important;min-height:96px!important;box-sizing:border-box!important;cursor:pointer!important;font-family:Inter,system-ui,sans-serif!important;transition:background .18s,box-shadow .18s,transform .18s}
+#settlementForm .choice:hover,#partnerForm .choice:hover{background:#ececec!important;transform:translateY(-1px)}
+#settlementForm .choice:has(input:checked),#partnerForm .choice:has(input:checked){background:#eef8cf!important;box-shadow:inset 0 0 0 2px #9db637!important}
+#settlementForm .choice:has(input:focus-visible),#partnerForm .choice:has(input:focus-visible){box-shadow:inset 0 0 0 3px #5dafd4!important}
+#settlementForm .choice input,#partnerForm .choice input{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;margin:0!important}
+.ps-ico{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center}
+.ps-ico svg{width:27px;height:27px;display:block}
+.ps-txt{display:block;min-width:0}
+.ps-txt b{display:block;font-size:19px;font-weight:650;color:#000;line-height:1.3;overflow-wrap:anywhere}
+.ps-txt small{display:block;font-size:15px;font-weight:400;color:#777;line-height:1.45;margin-top:3px;overflow-wrap:anywhere}
+.ps-check{position:absolute;right:18px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #d8d8d8;color:transparent;display:flex;align-items:center;justify-content:center;transition:background .18s,color .18s}
+.ps-check svg{width:17px;height:17px;display:block}
+#settlementForm .choice:has(input:checked) .ps-check,#partnerForm .choice:has(input:checked) .ps-check{background:#9db637;box-shadow:none;color:#fff}
+/* consent + submit */
+#settlementForm .consent-stack,#partnerForm .consent-stack{display:grid!important;gap:14px!important;margin:30px 0 22px!important}
+#settlementForm .consent-box,#partnerForm .consent-box{display:flex!important;gap:14px!important;align-items:flex-start!important;background:#f7f7f7!important;border-radius:18px!important;padding:20px!important;font-size:16px!important;line-height:1.55!important;color:#444!important;cursor:pointer}
+#settlementForm .consent-box input,#partnerForm .consent-box input{width:24px!important;height:24px!important;flex:none!important;accent-color:#000!important;margin:2px 0 0!important}
+#settlementForm .form-submit,#partnerForm .form-submit{width:100%!important;min-height:66px!important;border:0!important;border-radius:16px!important;background:#000!important;color:#fff!important;font-family:Sora,Inter,sans-serif!important;font-size:19px!important;font-weight:700!important;cursor:pointer!important;transition:background .18s,transform .18s}
+#settlementForm .form-submit:hover,#partnerForm .form-submit:hover{background:#1c1c1c!important;transform:translateY(-1px)}
+@media(max-width:820px){
+ #settlementForm,#partnerForm{padding:30px 22px!important;border-radius:28px!important}
+ #settlementForm h3,#partnerForm h3{font-size:34px!important}
+ #settlementForm .form-grid,#partnerForm .form-grid{grid-template-columns:1fr!important}
+ #settlementForm .choice-grid,#partnerForm .choice-grid{grid-template-columns:1fr!important;gap:12px!important}
+ #settlementForm .choice,#partnerForm .choice{min-height:88px!important;padding:18px 50px 18px 18px!important}
+ .ps-heading h4{font-size:23px!important}
+}
+@media(prefers-reduced-motion:reduce){#settlementForm .choice,#partnerForm .choice,#settlementForm .field,#partnerForm .field{transition:none!important}}
