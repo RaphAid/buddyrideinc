@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BuddyRide: Free Airport Rides and Settlement Guidance for International Students</title>
 <meta name="description" content="BuddyRide gives free airport rides and settlement guidance to international students coming to Canada and the USA. Winter 2027: 100+ free airport pickups, Dec 10 to Jan 31.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,6 +89,15 @@ section{padding:clamp(64px,9vw,112px) 0}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:520px){h1{font-size:clamp(2.5rem,11vw,3rem)}body{font-size:1rem}.field select,.field input{font-size:1rem}}
+
+/* Compact essential brand block so collapsed footer stays short */
+.footer-brand img{width:175px;margin-bottom:10px}
+.footer-brand p{font-size:14px;line-height:1.55;margin-bottom:10px}
+.no-account{font-size:12.5px;padding:8px 11px;margin-bottom:12px}
+.footer-contact{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+footer .social{margin-top:12px}footer .social a{width:38px;height:38px}
+.footer-grid{gap:22px;padding-bottom:24px}.footer-bottom{padding:16px 0 20px}
+@media(max-width:620px){.footer-brand img{width:155px}.footer-bottom{padding-bottom:84px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.hero-video{animation:none}.route-plane{display:none}}
 /* United form: same fields as Google Form, multi-step, mobile first */
 .booking{max-height:min(860px,calc(100svh - 110px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
@@ -205,6 +214,42 @@ footer{padding-top:44px}
  .footer-toggle{min-height:58px;font-size:15px}.footer-bottom{padding-bottom:84px}
 }
 @media(prefers-reduced-motion:reduce){.footer-panel,.footer-chevron,.footer-accordion{transition:none}}
+
+/* Compact essential brand block so collapsed footer stays short */
+.footer-brand img{width:175px;margin-bottom:10px}
+.footer-brand p{font-size:14px;line-height:1.55;margin-bottom:10px}
+.no-account{font-size:12.5px;padding:8px 11px;margin-bottom:12px}
+.footer-contact{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+footer .social{margin-top:12px}footer .social a{width:38px;height:38px}
+.footer-grid{gap:22px;padding-bottom:24px}.footer-bottom{padding:16px 0 20px}
+@media(max-width:620px){.footer-brand img{width:155px}.footer-bottom{padding-bottom:84px}}
+
+/* Dec 29: smaller phone title, searchable fields */
+@media(max-width:640px){
+ .hero-copy h1{font-size:34px;line-height:1.08;letter-spacing:-.02em;margin:16px 0 12px}
+ .hero-copy .lead{font-size:16.5px;line-height:1.55}
+ .booking h2{font-size:30px}
+ .pill{font-size:13px;padding:8px 12px}
+ .brand img{width:138px}
+}
+@media(max-width:380px){.hero-copy h1{font-size:31px}}
+.combo{position:relative}
+.combo input{padding-right:28px}
+.combo:after{content:"⌄";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:#5a7189;font-weight:900;pointer-events:none}
+.suggest{position:absolute;left:-16px;right:-16px;top:calc(100% + 10px);background:#fff;border:1px solid var(--br-sky);border-radius:18px;box-shadow:0 24px 55px rgba(13,47,69,.28);z-index:30;max-height:264px;overflow:auto;padding:6px;display:none}
+.suggest.open{display:block}
+.suggest button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;background:transparent;font:inherit;font-size:15px;font-weight:650;color:var(--br-navy);padding:12px 12px;border-radius:12px;cursor:pointer;min-height:48px;align-items:center}
+.suggest button small{color:#71851f;font-weight:900;white-space:nowrap}
+.suggest button:hover,.suggest button.active{background:var(--br-mist)}
+.suggest .none{padding:14px;color:#5a7189;font-size:14px;line-height:1.5}
+.field.combo-field{overflow:visible}
+.booking{overflow:visible}
+@media(min-width:641px){.booking{overflow:auto}}
+.hint{font-size:12.5px;color:#71851f;font-weight:750;margin-top:4px}
+
+.field-error{display:none;color:#b42318;font-size:13.5px;font-weight:750;line-height:1.45;margin-top:7px}
+.field.invalid{box-shadow:0 0 0 3px #f3b8b1;background:#fff5f4}
+.field.invalid .field-error{display:block}
 </style></head><body>
 <div class="preview">Preview only, not deployed</div>
 <nav><div class="wrap nav"><a class="brand" href="#" aria-label="BuddyRide home"><img src="buddyride-logo-transparent.png" alt="BuddyRide"></a>
@@ -234,13 +279,11 @@ footer{padding-top:44px}
 
 <div class="fstep on" data-label="Your trip">
 <div class="fgrid">
-<label class="field wide"><span>Flying into</span><select name="airport" required>
-<option value="">Choose airport</option><option>Montreal (YUL), Canada</option><option>Toronto Pearson (YYZ), Canada</option><option>Winnipeg (YWG), Canada</option><option>Guelph / Toronto area, Canada</option><option>Phoenix (PHX), USA</option><option>Pittsburgh (PIT), USA</option><option>Other airport</option>
-</select></label>
-<label class="field wide"><span>Going to university</span><input name="university" required placeholder="University name" autocomplete="organization"></label>
+<label class="field wide combo-field"><span>Flying into (Canada or USA airport)</span><div class="combo"><input name="airport" required placeholder="Type city or code, example Toronto or YYZ" autocomplete="off" role="combobox" aria-expanded="false" data-search="airports"></div><div class="hint">Start typing, then tap your airport.</div><div class="field-error" id="airportError">BuddyRide pickups are only in Canada and the USA. Please choose a Canada or USA airport from the list.</div></label>
+<label class="field wide combo-field"><span>Going to university</span><div class="combo"><input name="university" required placeholder="Type university name, example McGill" autocomplete="off" role="combobox" aria-expanded="false" data-search="universities"></div><div class="hint">Start typing, then tap your university. Not listed? Type the full name.</div></label>
 <label class="field"><span>University email</span><input type="email" name="universityEmail" required placeholder="you@university.ca" autocomplete="email"></label>
 <label class="field"><span>Level</span><select name="level" required><option value="">Choose</option><option>Undergraduate</option><option>Masters</option><option>PhD</option><option>College / Diploma</option><option>Other</option></select></label>
-<label class="field"><span>Travelling from country</span><input name="fromCountry" required placeholder="Country"></label>
+<label class="field combo-field"><span>Coming from (any country)</span><div class="combo"><input name="fromCountry" required placeholder="Type country, example Ghana" autocomplete="off" role="combobox" aria-expanded="false" data-search="countries"></div><div class="field-error" id="fromCountryError">Please choose your country from the list. All countries are welcome.</div></label>
 <label class="field"><span>Home continent</span><select name="continent" required><option value="">Choose</option><option>Africa</option><option>Asia</option><option>Europe</option><option>North America</option><option>South America</option><option>Oceania</option></select></label>
 <label class="field"><span>Travelling to</span><select name="toCountry" required><option value="">Choose</option><option>Canada</option><option>USA</option></select></label>
 <label class="field"><span>Province or State</span><input name="provinceState" required placeholder="Quebec, Ontario, Manitoba, PA"></label>
@@ -294,6 +337,58 @@ function validStep(){for(const el of steps[cur].querySelectorAll('[required]')){
 next.onclick=()=>{if(!validStep())return;if(cur<3){cur++;show();return}msg.innerHTML='Preview only: this would save one Pending row to Ride Request Dashboard, source Website, and email your receipt. No data was sent.'};
 back.onclick=()=>{if(cur>0){cur--;show()}};
 show();
+
+// Searchable fields Dec 29: destination airports Canada/USA only, origin all countries, universities
+const AIRPORTS=[
+["Montreal","YUL","Canada"],["Toronto Pearson","YYZ","Canada"],["Toronto Billy Bishop","YTZ","Canada"],["Winnipeg","YWG","Canada"],["Vancouver","YVR","Canada"],["Calgary","YYC","Canada"],["Edmonton","YEG","Canada"],["Ottawa","YOW","Canada"],["Halifax","YHZ","Canada"],["Quebec City","YQB","Canada"],["Hamilton","YHM","Canada"],["Waterloo / Kitchener","YKF","Canada"],["London Ontario","YXU","Canada"],["Windsor","YQG","Canada"],["Regina","YQR","Canada"],["Saskatoon","YXE","Canada"],["Victoria","YYJ","Canada"],["Kelowna","YLW","Canada"],["St. John's","YYT","Canada"],["Moncton","YQM","Canada"],["Fredericton","YFC","Canada"],["Charlottetown","YYG","Canada"],["Thunder Bay","YQT","Canada"],["Sudbury","YSB","Canada"],["Kingston","YGK","Canada"],["Abbotsford","YXX","Canada"],["Prince George","YXS","Canada"],["Whitehorse","YXY","Canada"],["Yellowknife","YZF","Canada"],["Guelph area via Toronto Pearson","YYZ","Canada"],
+["Phoenix","PHX","USA"],["Pittsburgh","PIT","USA"],["New York JFK","JFK","USA"],["New York LaGuardia","LGA","USA"],["Newark","EWR","USA"],["Boston","BOS","USA"],["Chicago O'Hare","ORD","USA"],["Chicago Midway","MDW","USA"],["Atlanta","ATL","USA"],["Dallas Fort Worth","DFW","USA"],["Houston","IAH","USA"],["Los Angeles","LAX","USA"],["San Francisco","SFO","USA"],["Seattle","SEA","USA"],["Denver","DEN","USA"],["Miami","MIA","USA"],["Orlando","MCO","USA"],["Washington Dulles","IAD","USA"],["Washington Reagan","DCA","USA"],["Philadelphia","PHL","USA"],["Detroit","DTW","USA"],["Minneapolis","MSP","USA"],["Charlotte","CLT","USA"],["Nashville","BNA","USA"],["Austin","AUS","USA"],["San Diego","SAN","USA"],["Las Vegas","LAS","USA"],["Portland","PDX","USA"],["Salt Lake City","SLC","USA"],["St. Louis","STL","USA"],["Kansas City","MCI","USA"],["Columbus","CMH","USA"],["Cleveland","CLE","USA"],["Cincinnati","CVG","USA"],["Indianapolis","IND","USA"],["Milwaukee","MKE","USA"],["Buffalo","BUF","USA"],["Rochester","ROC","USA"],["Syracuse","SYR","USA"],["Albany","ALB","USA"],["Hartford","BDL","USA"],["Providence","PVD","USA"],["Baltimore","BWI","USA"],["Richmond","RIC","USA"],["Raleigh Durham","RDU","USA"],["Charleston","CHS","USA"],["Savannah","SAV","USA"],["Jacksonville","JAX","USA"],["Tampa","TPA","USA"],["New Orleans","MSY","USA"],["Memphis","MEM","USA"],["Birmingham","BHM","USA"],["Louisville","SDF","USA"],["Oklahoma City","OKC","USA"],["Tulsa","TUL","USA"],["Albuquerque","ABQ","USA"],["Tucson","TUS","USA"],["Sacramento","SMF","USA"],["San Jose","SJC","USA"],["Oakland","OAK","USA"],["Fresno","FAT","USA"],["Boise","BOI","USA"],["Spokane","GEG","USA"],["Anchorage","ANC","USA"],["Honolulu","HNL","USA"],["Morgantown area via Pittsburgh","PIT","USA"]
+].map(a=>({label:a[0]+" ("+a[1]+"), "+a[2],tag:a[1]+" · "+a[2],keys:(a[0]+" "+a[1]+" "+a[2]).toLowerCase()}));
+const COUNTRIES=("Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|Argentina|Armenia|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Belgium|Belize|Benin|Bhutan|Bolivia|Bosnia and Herzegovina|Botswana|Brazil|Brunei|Bulgaria|Burkina Faso|Burundi|Cabo Verde|Cambodia|Cameroon|Canada|Central African Republic|Chad|Chile|China|Colombia|Comoros|Congo|Costa Rica|Croatia|Cuba|Cyprus|Czechia|Denmark|Djibouti|Dominica|Dominican Republic|Ecuador|Egypt|El Salvador|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Fiji|Finland|France|Gabon|Gambia|Georgia|Germany|Ghana|Greece|Grenada|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hungary|Iceland|India|Indonesia|Iran|Iraq|Ireland|Israel|Italy|Jamaica|Japan|Jordan|Kazakhstan|Kenya|Kiribati|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Marshall Islands|Mauritania|Mauritius|Mexico|Micronesia|Moldova|Monaco|Mongolia|Montenegro|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Netherlands|New Zealand|Nicaragua|Niger|Nigeria|North Korea|North Macedonia|Norway|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Poland|Portugal|Qatar|Romania|Russia|Rwanda|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Samoa|San Marino|Sao Tome and Principe|Saudi Arabia|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Slovakia|Slovenia|Solomon Islands|Somalia|South Africa|South Korea|South Sudan|Spain|Sri Lanka|Sudan|Suriname|Sweden|Switzerland|Syria|Taiwan|Tajikistan|Tanzania|Thailand|Timor-Leste|Togo|Tonga|Trinidad and Tobago|Tunisia|Turkey|Turkmenistan|Tuvalu|Uganda|Ukraine|United Arab Emirates|United Kingdom|United States|Uruguay|Uzbekistan|Vanuatu|Vatican City|Venezuela|Vietnam|Yemen|Zambia|Zimbabwe").split("|").map(c=>({label:c,tag:"",keys:c.toLowerCase()}));
+const UNIVERSITIES=["McGill University, Montreal","Concordia University, Montreal","Universite de Montreal","University of Toronto","York University, Toronto","Toronto Metropolitan University","McMaster University, Hamilton","University of Guelph","University of Waterloo","Wilfrid Laurier University, Waterloo","Western University, London","Queen's University, Kingston","University of Ottawa","Carleton University, Ottawa","University of Manitoba, Winnipeg","University of Winnipeg","University of British Columbia, Vancouver","Simon Fraser University","University of Calgary","University of Alberta, Edmonton","University of Saskatchewan","University of Regina","Dalhousie University, Halifax","Memorial University, St. John's","University of New Brunswick","University of Prince Edward Island","Universite Laval, Quebec City","Brock University","University of Windsor","Ontario Tech University, Oshawa","Trent University","Lakehead University","Laurentian University","University of Victoria","University of Northern British Columbia","Arizona State University, Phoenix","University of Pittsburgh","West Virginia University, Morgantown","Carnegie Mellon University, Pittsburgh","Penn State University","Ohio State University","University of Michigan","Michigan State University","University of Illinois Chicago","Northwestern University","New York University","Columbia University","Boston University","Northeastern University","Harvard University","MIT","University of Washington, Seattle","University of California Berkeley","UCLA","Stanford University","University of Texas at Austin","Texas A&M University","Georgia Tech","University of Florida","University of Miami","Arizona University, Tucson","University at Buffalo","Syracuse University","Rutgers University","Temple University","Drexel University","George Mason University","Virginia Tech","North Carolina State University","Duke University","Vanderbilt University","Purdue University","Indiana University","University of Minnesota","University of Wisconsin Madison","University of Colorado Boulder","University of Utah","Portland State University"].map(u=>({label:u,tag:"",keys:u.toLowerCase()}));
+const SEARCH={airports:AIRPORTS,countries:COUNTRIES,universities:UNIVERSITIES};
+document.querySelectorAll('[data-search]').forEach(input=>{
+ const box=document.createElement('div');box.className='suggest';box.setAttribute('role','listbox');input.closest('.combo').appendChild(box);
+ const data=SEARCH[input.dataset.search];let active=-1,items=[];
+ function render(){
+  const q=input.value.trim().toLowerCase();
+  items=(q?data.filter(d=>d.keys.includes(q)||q.split(/\s+/).every(w=>d.keys.includes(w))):data.slice(0,8)).slice(0,8);
+  // rank starts-with first
+  items.sort((a,b)=>(b.keys.startsWith(q)?1:0)-(a.keys.startsWith(q)?1:0));
+  active=items.length?0:-1;
+  box.innerHTML=items.length?items.map((d,i)=>'<button type="button" role="option" data-i="'+i+'" class="'+(i===active?'active':'')+'"><span>'+d.label+'</span>'+(d.tag?'<small>'+d.tag+'</small>':'')+'</button>').join(''):'<div class="none">No match found. Check the spelling, or type the full name and continue.</div>';
+  box.classList.add('open');input.setAttribute('aria-expanded','true');
+  box.querySelectorAll('button').forEach(btn=>btn.addEventListener('mousedown',e=>{e.preventDefault();pick(+btn.dataset.i)}));
+ }
+ function pick(i){if(items[i]){input.value=items[i].label;close();input.dispatchEvent(new Event('change',{bubbles:true}))}}
+ function close(){box.classList.remove('open');input.setAttribute('aria-expanded','false')}
+ input.addEventListener('focus',render);
+ input.addEventListener('input',render);
+ input.addEventListener('blur',()=>setTimeout(close,150));
+ input.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!box.classList.contains('open'))render();active=Math.min(items.length-1,Math.max(0,active+(e.key==='ArrowDown'?1:-1)));[...box.querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('active',i===active))}
+  else if(e.key==='Enter'&&box.classList.contains('open')&&active>=0){e.preventDefault();pick(active)}
+  else if(e.key==='Escape')close();
+ });
+});
+
+// Validation Dec 29: destination Canada/USA only, origin any listed country, region must match
+function setInvalid(input,bad){input.closest('.field').classList.toggle('invalid',bad);return !bad}
+function validateSearchFields(showErrors){
+ const airport=form.querySelector('[name=airport]'),from=form.querySelector('[name=fromCountry]'),to=form.querySelector('[name=toCountry]');
+ let ok=true;
+ const airportMatch=AIRPORTS.find(a=>a.label.toLowerCase()===airport.value.trim().toLowerCase());
+ if(airport.value.trim()&&!airportMatch){ok=setInvalid(airport,true)&&ok;document.getElementById('airportError').textContent='BuddyRide pickups are only in Canada and the USA. "'+airport.value.trim()+'" is not a Canada or USA airport in our list. Please type a city or code, then tap an airport from the suggestions.'}
+ else if(airportMatch&&to.value&&!airportMatch.label.endsWith(to.value)){ok=setInvalid(airport,true)&&ok;document.getElementById('airportError').textContent='This airport is in '+airportMatch.label.split(', ').pop()+', but Travelling to says '+to.value+'. Please make them match.'}
+ else setInvalid(airport,false);
+ const fromMatch=COUNTRIES.find(c=>c.label.toLowerCase()===from.value.trim().toLowerCase());
+ if(from.value.trim()&&!fromMatch){ok=setInvalid(from,true)&&ok}
+ else setInvalid(from,false);
+ if(!ok&&showErrors){msg.textContent='Please fix the highlighted field before you continue.';(airport.closest('.field').classList.contains('invalid')?airport:from).focus()}
+ return ok;
+}
+['airport','fromCountry','toCountry'].forEach(n=>{const el=form.querySelector('[name='+n+']');el.addEventListener('change',()=>validateSearchFields(false));el.addEventListener('blur',()=>validateSearchFields(false))});
+const _validStep=validStep;
+validStep=function(){return _validStep()&&validateSearchFields(true)};
 </script>
 
 <div class="wrap grid">
@@ -369,7 +464,7 @@ show();
 <a href="https://www.linkedin.com/company/buddyrideinc">LinkedIn<span>@buddyrideinc</span></a>
 </div></div></section>
 <footer aria-label="BuddyRide footer"><div class="wrap">
-<p class="footer-hint">Tap a heading to see links and details.</p>
+<p class="footer-hint">Select a heading to see links and details.</p>
 <div class="footer-grid">
 <div class="footer-brand">
 <img src="buddyride-logo-transparent.png" alt="BuddyRide">
@@ -380,11 +475,11 @@ show();
 <a href="https://www.buddyride.org/">buddyride.org</a>
 </div>
 <div class="social" aria-label="BuddyRide on social media">
-<a href="https://www.instagram.com/buddyrideinc/" aria-label="Instagram @buddyrideinc" title="Instagram @buddyrideinc"><img src="https://raphaid.github.io/buddyrideinc/operations/email-assets/icon-instagram.png" alt="Instagram" width="30" height="30" loading="eager"></a>
-<a href="https://www.tiktok.com/@buddyrideinc" aria-label="TikTok @buddyrideinc" title="TikTok @buddyrideinc"><img src="https://raphaid.github.io/buddyrideinc/operations/email-assets/icon-tiktok.png" alt="TikTok" width="30" height="30" loading="eager"></a>
-<a href="https://www.facebook.com/buddyrideinc" aria-label="Facebook @buddyrideinc" title="Facebook @buddyrideinc"><img src="https://raphaid.github.io/buddyrideinc/operations/email-assets/icon-facebook.png" alt="Facebook" width="30" height="30" loading="eager"></a>
-<a href="https://www.linkedin.com/company/buddyrideinc" aria-label="LinkedIn BuddyRide" title="LinkedIn BuddyRide"><img src="https://raphaid.github.io/buddyrideinc/operations/email-assets/icon-linkedin.png" alt="LinkedIn" width="30" height="30" loading="eager"></a>
-<a href="https://www.youtube.com/@BuddyRideInc" aria-label="YouTube @BuddyRideInc" title="YouTube @BuddyRideInc"><img src="https://raphaid.github.io/buddyrideinc/operations/email-assets/icon-youtube.png" alt="YouTube" width="30" height="30" loading="eager"></a>
+<a href="https://www.instagram.com/buddyrideinc/" aria-label="Instagram @buddyrideinc" title="Instagram @buddyrideinc"><img src="icon-instagram.png" alt="Instagram" width="30" height="30" loading="eager"></a>
+<a href="https://www.tiktok.com/@buddyrideinc" aria-label="TikTok @buddyrideinc" title="TikTok @buddyrideinc"><img src="icon-tiktok.png" alt="TikTok" width="30" height="30" loading="eager"></a>
+<a href="https://www.facebook.com/buddyrideinc" aria-label="Facebook @buddyrideinc" title="Facebook @buddyrideinc"><img src="icon-facebook.png" alt="Facebook" width="30" height="30" loading="eager"></a>
+<a href="https://www.linkedin.com/company/buddyrideinc" aria-label="LinkedIn BuddyRide" title="LinkedIn BuddyRide"><img src="icon-linkedin.png" alt="LinkedIn" width="30" height="30" loading="eager"></a>
+<a href="https://www.youtube.com/@BuddyRideInc" aria-label="YouTube @BuddyRideInc" title="YouTube @BuddyRideInc"><img src="icon-youtube.png" alt="YouTube" width="30" height="30" loading="eager"></a>
 </div>
 </div>
 
