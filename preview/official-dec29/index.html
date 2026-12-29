@@ -468,25 +468,25 @@ footer{background:#f4f4f4!important}
 <div class="fstep on" data-label="Your trip">
 <div class="fgrid">
 <label class="field wide combo-field"><span>Flying into (Canada or USA airport)</span><div class="combo"><input name="airport" required placeholder="Type city or code, example Toronto or YYZ" autocomplete="off" role="combobox" aria-expanded="false" data-search="airports"></div><div class="hint">Start typing, then tap your airport. City, province or state, country and time zone fill automatically.</div><div class="field-error" id="airportError">BuddyRide pickups are only in Canada and the USA. Please choose a Canada or USA airport from the list.</div></label>
-<label class="field"><span>Arrival city (auto)</span><input name="arrivalCity" required placeholder="Fills from airport" autocomplete="address-level2"></label>
-<label class="field"><span>Province or State (auto)</span><input name="provinceState" required placeholder="Fills from airport"></label>
-<label class="field"><span>Travelling to (auto)</span><select name="toCountry" required><option value="">Choose</option><option>Canada</option><option>USA</option></select></label>
+<label class="field combo-field"><span>Arrival city (auto, editable)</span><div class="combo"><input name="arrivalCity" required placeholder="Type city to change" autocomplete="off" role="combobox" aria-expanded="false" data-search="cities"></div><div class="hint">Filled from your airport. Tap or type to change it.</div></label>
+<label class="field combo-field"><span>Province or State (auto, editable)</span><div class="combo"><input name="provinceState" required placeholder="Type province or state" autocomplete="off" role="combobox" aria-expanded="false" data-search="provinces"></div><div class="hint">Filled from your airport. Tap or type to change it.</div><div class="field-error" id="provinceError">Please choose a Canada province or USA state from the suggestions.</div></label>
+<label class="field combo-field"><span>Travelling to (auto, editable)</span><div class="combo"><input name="toCountry" required placeholder="Canada or USA" autocomplete="off" role="combobox" aria-expanded="false" data-search="destinations"></div><div class="hint">Filled from your airport. Tap to change.</div><div class="field-error" id="toCountryError">BuddyRide pickups are only in Canada and the USA.</div></label>
 <label class="field"><span>Destination country check</span><input name="destinationCheck" readonly placeholder="Airport and university must match"></label>
 <label class="field wide combo-field"><span>Going to university</span><div class="combo"><input name="university" required placeholder="Type university name, example McGill" autocomplete="off" role="combobox" aria-expanded="false" data-search="universities"></div><div class="hint">Search 2,506 universities and colleges in Canada and the USA. Start typing, then tap yours. Not listed? Choose Other and type the full name.</div></label>
-<label class="field"><span>University city (auto)</span><input name="universityCity" placeholder="Fills when known"></label>
-<label class="field"><span>University province/state and country (auto)</span><input name="universityLocation" readonly placeholder="Fills from university"></label>
+<label class="field combo-field"><span>University city (auto, editable)</span><div class="combo"><input name="universityCity" placeholder="Type city to change" autocomplete="off" role="combobox" aria-expanded="false" data-search="cities"></div><div class="hint">Filled from your university when known. Tap or type to change it.</div></label>
+<label class="field combo-field"><span>University province/state, country (auto, editable)</span><div class="combo"><input name="universityLocation" placeholder="Type province or state" autocomplete="off" role="combobox" aria-expanded="false" data-search="universityLocations"></div><div class="hint">Filled from your university. Tap or type to change it.</div><div class="field-error" id="universityLocationError">Please choose a province or state, then Canada or USA, from the suggestions.</div></label>
 <label class="field wide email-required"><span>University email <b class="email-badge required">Compulsory</b></span><input type="email" name="universityEmail" required placeholder="you@university.ca" autocomplete="email"><div class="hint">Use your official university or college email, not Gmail, Yahoo or Outlook. This confirms you are a student.</div><div class="field-warning" id="universityEmailWarning" role="alert">That looks like a personal email. Please enter your official university or college email. It is compulsory.</div></label>
 <label class="field wide email-preferred"><span>Preferred email we can easily reach you on <b class="email-badge recommended">Optional, recommended</b></span><input type="email" name="email" placeholder="you@email.com" autocomplete="email"><div class="hint"><strong>Add an email you check every day.</strong> Approval, confirmation and pickup emails will go here first. If you leave it blank, we will use your university email instead. Please check inbox and spam or junk for BuddyRide messages.</div></label>
 <label class="field"><span>Level</span><select name="level" required><option value="">Choose</option><option>Undergraduate</option><option>Masters</option><option>PhD</option><option>College / Diploma</option><option>Other</option></select></label>
 <label class="field combo-field"><span>Coming from (any country)</span><div class="combo"><input name="fromCountry" required placeholder="Type country, example Ghana" autocomplete="off" role="combobox" aria-expanded="false" data-search="countries"></div><div class="field-error" id="fromCountryError">Please choose your country from the list. All countries are welcome.</div></label>
-<label class="field"><span>Home continent (auto)</span><select name="continent" required><option value="">Choose</option><option>Africa</option><option>Asia</option><option>Europe</option><option>North America</option><option>South America</option><option>Oceania</option></select></label>
+<label class="field combo-field"><span>Home continent (auto, editable)</span><div class="combo"><input name="continent" required placeholder="Type continent to change" autocomplete="off" role="combobox" aria-expanded="false" data-search="continents"></div><div class="hint">Filled from your country. Tap or type to change it.</div><div class="field-error" id="continentError">Please choose a continent from the suggestions.</div></label>
 </div></div>
 
 <div class="fstep" data-label="Your flight">
 <div class="fgrid">
 <label class="field"><span>Arrival date</span><input type="date" name="arrivalDate" required><div class="hint">Send at least one week before your flight.</div><div class="field-warning" id="arrivalWarning" role="alert">Your flight is in less than one week. Please still send this request now. We will flag it urgent and try to match you, but a pickup is not guaranteed.</div></label>
 <label class="field"><span>Arrival time</span><input type="time" name="arrivalTime" required></label>
-<label class="field wide"><span>Time zone (auto from airport)</span><select name="timezone" required><option value="">Fills from airport</option><option>America/Toronto</option><option>America/Montreal</option><option>America/Winnipeg</option><option>America/Vancouver</option><option>America/Edmonton</option><option>America/Halifax</option><option>America/St_Johns</option><option>America/Regina</option><option>America/Whitehorse</option><option>America/Yellowknife</option><option>America/New_York</option><option>America/Chicago</option><option>America/Denver</option><option>America/Phoenix</option><option>America/Los_Angeles</option><option>America/Anchorage</option><option>Pacific/Honolulu</option><option>Other, write in special requests</option></select></label>
+<label class="field wide combo-field"><span>Time zone (auto, editable)</span><div class="combo"><input name="timezone" required placeholder="Type time zone, example Toronto" autocomplete="off" role="combobox" aria-expanded="false" data-search="timezones"></div><div class="hint">Filled from your airport. Tap or type to change it.</div><div class="field-error" id="timezoneError">Please choose a time zone from the suggestions.</div></label>
 <label class="field wide"><span>Flight name and number</span><input name="flight" required placeholder="Air Canada AC123"></label>
 <label class="field"><span>Passengers</span><input type="number" name="passengers" min="1" max="10" value="1" required inputmode="numeric"></label>
 <label class="field"><span>Large suitcases</span><input type="number" name="luggage" min="0" max="10" value="2" required inputmode="numeric"></label>
@@ -563,9 +563,17 @@ const UNI_CITY={"McGill University": "Montreal", "Concordia University": "Montre
 function uniItem(name,state,country){const label=name+(state?", "+state:"")+", "+country;return{label,tag:country==="Canada"?"CA":"USA",country,state,city:UNI_CITY[name]||"",keys:(name+" "+state+" "+country+" "+(UNI_ALIASES[name.toLowerCase()]||"")).toLowerCase()}}
 let UNIVERSITIES=[["McGill University","Quebec","Canada"],["Concordia University","Quebec","Canada"],["University of Toronto","Ontario","Canada"],["University of Guelph","Ontario","Canada"],["McMaster University","Ontario","Canada"],["University of Manitoba","Manitoba","Canada"],["Arizona State University","Arizona","USA"],["West Virginia University","West Virginia","USA"]].map(r=>uniItem(r[0],r[1],r[2]));
 fetch("universities-ca-us.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{UNIVERSITIES=d.institutions.map(r=>uniItem(r[0],r[1],r[2]));SEARCH.universities=UNIVERSITIES}).catch(()=>{});
-const SEARCH={airports:AIRPORTS,countries:COUNTRIES,universities:UNIVERSITIES};
 
-function setAuto(name,value){const el=form.querySelector('[name='+name+']');if(el&&value){el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}))}}
+// Editable auto-fill fields Dec 29: tap or type to change city, province/state, country, continent, time zone
+const PROVINCES=[["Alberta","Canada"],["British Columbia","Canada"],["Manitoba","Canada"],["New Brunswick","Canada"],["Newfoundland and Labrador","Canada"],["Northwest Territories","Canada"],["Nova Scotia","Canada"],["Nunavut","Canada"],["Ontario","Canada"],["Prince Edward Island","Canada"],["Quebec","Canada"],["Saskatchewan","Canada"],["Yukon","Canada"],["Alabama","USA"],["Alaska","USA"],["Arizona","USA"],["Arkansas","USA"],["California","USA"],["Colorado","USA"],["Connecticut","USA"],["Delaware","USA"],["District of Columbia","USA"],["Florida","USA"],["Georgia","USA"],["Hawaii","USA"],["Idaho","USA"],["Illinois","USA"],["Indiana","USA"],["Iowa","USA"],["Kansas","USA"],["Kentucky","USA"],["Louisiana","USA"],["Maine","USA"],["Maryland","USA"],["Massachusetts","USA"],["Michigan","USA"],["Minnesota","USA"],["Mississippi","USA"],["Missouri","USA"],["Montana","USA"],["Nebraska","USA"],["Nevada","USA"],["New Hampshire","USA"],["New Jersey","USA"],["New Mexico","USA"],["New York","USA"],["North Carolina","USA"],["North Dakota","USA"],["Ohio","USA"],["Oklahoma","USA"],["Oregon","USA"],["Pennsylvania","USA"],["Rhode Island","USA"],["South Carolina","USA"],["South Dakota","USA"],["Tennessee","USA"],["Texas","USA"],["Utah","USA"],["Vermont","USA"],["Virginia","USA"],["Washington","USA"],["West Virginia","USA"],["Wisconsin","USA"],["Wyoming","USA"]].map(r=>({label:r[0],tag:r[1],country:r[1],province:r[0],keys:(r[0]+" "+r[1]).toLowerCase()}));
+const UNIVERSITY_LOCATIONS=PROVINCES.map(r=>({label:r.label+", "+r.country,tag:r.country,country:r.country,province:r.label,keys:(r.label+" "+r.country).toLowerCase()}));
+const TIMEZONES=["America/St_Johns","America/Halifax","America/Moncton","America/Toronto","America/Montreal","America/Winnipeg","America/Regina","America/Edmonton","America/Vancouver","America/Whitehorse","America/Yellowknife","America/Iqaluit","America/New_York","America/Chicago","America/Denver","America/Phoenix","America/Los_Angeles","America/Anchorage","Pacific/Honolulu","America/Detroit","America/Indiana/Indianapolis","America/Kentucky/Louisville","America/Boise","America/Juneau"].map(z=>({label:z,tag:z.split("/").pop().replace(/_/g," "),keys:(z+" "+z.replace(/[\/_]/g," ")).toLowerCase()}));
+const CONTINENTS=["Africa","Asia","Europe","North America","South America","Oceania","Antarctica"].map(c=>({label:c,tag:"Continent",keys:c.toLowerCase()}));
+const DESTINATIONS=[{label:"Canada",tag:"CA",country:"Canada",keys:"canada ca"},{label:"USA",tag:"USA",country:"USA",keys:"usa united states america us"}];
+const CITIES=(()=>{const seen=new Map();AIRPORTS.forEach(a=>{if(a.city)seen.set(a.city+"|"+a.province+"|"+a.country,{label:a.city,tag:[a.province,a.country].filter(Boolean).join(", "),city:a.city,province:a.province,country:a.country,timezone:a.timezone,keys:(a.city+" "+a.province+" "+a.country).toLowerCase()})});Object.values(UNI_CITY).forEach(c=>{if(![...seen.values()].some(x=>x.label===c))seen.set(c+"||",{label:c,tag:"Canada / USA",city:c,province:"",country:"",timezone:"",keys:c.toLowerCase()})});return [...seen.values()].sort((a,b)=>a.label.localeCompare(b.label))})();
+const SEARCH={airports:AIRPORTS,countries:COUNTRIES,universities:UNIVERSITIES,cities:CITIES,provinces:PROVINCES,universityLocations:UNIVERSITY_LOCATIONS,timezones:TIMEZONES,continents:CONTINENTS,destinations:DESTINATIONS};
+
+function setAuto(name,value){const el=form.querySelector('[name='+name+']');if(el&&value!==undefined&&value!==null){el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}))}}
 function autoMatch(input,item){
  if(!item)return;
  if(input.name==='fromCountry'&&item.continent)setAuto('continent',item.continent);
@@ -574,10 +582,16 @@ function autoMatch(input,item){
  }
  if(input.name==='university'&&item.country){
    setAuto('universityCity',item.city||'');
-   const loc=form.querySelector('[name=universityLocation]');if(loc)loc.value=(item.city?item.city+', ':'')+(item.state?item.state+', ':'')+item.country;
+   const loc=form.querySelector('[name=universityLocation]');if(loc)loc.value=(item.state?item.state+', ':'')+item.country;
    const to=form.querySelector('[name=toCountry]');
    if(to&&!to.value)setAuto('toCountry',item.country);
  }
+ if((input.name==='arrivalCity'||input.name==='universityCity')&&item.city){
+   if(input.name==='arrivalCity'){if(item.province)setAuto('provinceState',item.province);if(item.country)setAuto('toCountry',item.country);if(item.timezone)setAuto('timezone',item.timezone)}
+   else if(item.province&&item.country)setAuto('universityLocation',item.province+', '+item.country);
+ }
+ if(input.name==='provinceState'&&item.country)setAuto('toCountry',item.country);
+ if(input.name==='universityLocation'&&item.country){const to2=form.querySelector('[name=toCountry]');if(to2&&!to2.value)setAuto('toCountry',item.country)}
  const airport=form.querySelector('[name=airport]'),uni=form.querySelector('[name=university]'),check=form.querySelector('[name=destinationCheck]');
  const a=AIRPORTS.find(x=>x.label.toLowerCase()===airport.value.trim().toLowerCase());
  const u=UNIVERSITIES.find(x=>x.label.toLowerCase()===uni.value.trim().toLowerCase());
@@ -591,7 +605,7 @@ function initSearchFields(){document.querySelectorAll('[data-search]').forEach(i
  function render(){
   const raw=input.value.trim(),q=norm(raw).trim(),data=SEARCH[input.dataset.search];
   const toEl=form.querySelector('[name=toCountry]'),pref=toEl?toEl.value:'';
-  if(!q){items=data.slice(0,8)}
+  if(!q||input.dataset.showAll){const exact=data.find(d=>d.label.toLowerCase()===raw.toLowerCase());items=(exact?[exact,...data.filter(d=>d!==exact)]:data).slice(0,8)}
   else{
    const words=q.split(/\s+/).filter(Boolean);
    items=data.map(d=>{const k=norm(d.keys);let score=-1;
@@ -607,10 +621,10 @@ function initSearchFields(){document.querySelectorAll('[data-search]').forEach(i
   box.classList.add('open');input.setAttribute('aria-expanded','true');
   box.querySelectorAll('button').forEach(btn=>btn.addEventListener('pointerdown',e=>{e.preventDefault();pick(+btn.dataset.i)}));
  }
- function pick(i){if(items[i]){input.value=items[i].label;close();autoMatch(input,items[i]);input.dispatchEvent(new Event('change',{bubbles:true}))}}
+ function pick(i){if(items[i]){input.value=items[i].label;delete input.dataset.showAll;close();autoMatch(input,items[i]);input.dispatchEvent(new Event('change',{bubbles:true}))}}
  function close(){box.classList.remove('open');input.setAttribute('aria-expanded','false')}
- input.addEventListener('focus',render);
- input.addEventListener('input',render);
+ input.addEventListener('focus',()=>{input.dataset.showAll='1';render();try{input.select()}catch(e){}});
+ input.addEventListener('input',()=>{delete input.dataset.showAll;render()});
  input.addEventListener('blur',()=>setTimeout(close,150));
  input.addEventListener('keydown',e=>{
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!box.classList.contains('open'))render();active=Math.min(items.length-1,Math.max(0,active+(e.key==='ArrowDown'?1:-1)));[...box.querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('active',i===active))}
@@ -632,11 +646,18 @@ function validateSearchFields(showErrors){
  const fromMatch=COUNTRIES.find(c=>c.label.toLowerCase()===from.value.trim().toLowerCase());
  if(from.value.trim()&&!fromMatch){ok=setInvalid(from,true)&&ok}
  else setInvalid(from,false);
- if(!ok&&showErrors){msg.textContent='Please fix the highlighted field before you continue.';(airport.closest('.field').classList.contains('invalid')?airport:from).focus()}
+ const checkList=(name,data,errId,text)=>{const el=form.querySelector('[name='+name+']');if(!el)return;const v=el.value.trim();const m=data.find(x=>x.label.toLowerCase()===v.toLowerCase());const bad=!!v&&!m;setInvalid(el,bad);if(bad){ok=false;const e=document.getElementById(errId);if(e)e.textContent=text}return m};
+ const provMatch=checkList('provinceState',PROVINCES,'provinceError','Please choose a Canada province or USA state from the suggestions. Tap the field or start typing to see options.');
+ checkList('toCountry',DESTINATIONS,'toCountryError','BuddyRide pickups are only in Canada and the USA. Please choose Canada or USA.');
+ checkList('continent',CONTINENTS,'continentError','Please choose a continent from the suggestions. Tap the field or start typing to see options.');
+ checkList('timezone',TIMEZONES,'timezoneError','Please choose a time zone from the suggestions. Tap the field or start typing, example Toronto.');
+ checkList('universityLocation',UNIVERSITY_LOCATIONS,'universityLocationError','Please choose a province or state, then Canada or USA, from the suggestions.');
+ if(provMatch&&to.value&&provMatch.country!==to.value){const el=form.querySelector('[name=provinceState]');setInvalid(el,true);ok=false;document.getElementById('provinceError').textContent=provMatch.label+' is in '+provMatch.country+', but Travelling to says '+to.value+'. Please make them match.'}
+ if(!ok&&showErrors){msg.textContent='Please fix the highlighted field before you continue. Tap it or start typing to see options.';const bad=form.querySelector('.fstep.on .field.invalid input')||form.querySelector('.field.invalid input');if(bad)bad.focus()}
  return ok;
 }
-['airport','fromCountry','university'].forEach(n=>{const el=form.querySelector('[name='+n+']');el.addEventListener('change',()=>{const data=n==='airport'?AIRPORTS:n==='fromCountry'?COUNTRIES:UNIVERSITIES;const m=data.find(x=>x.label.toLowerCase()===el.value.trim().toLowerCase());if(m)autoMatch(el,m)})});
-['airport','fromCountry','toCountry'].forEach(n=>{const el=form.querySelector('[name='+n+']');el.addEventListener('change',()=>validateSearchFields(false));el.addEventListener('blur',()=>validateSearchFields(false))});
+['airport','fromCountry','university','arrivalCity','universityCity','provinceState','universityLocation'].forEach(n=>{const el=form.querySelector('[name='+n+']');el.addEventListener('change',()=>{const data=SEARCH[el.dataset.search];const m=data&&data.find(x=>x.label.toLowerCase()===el.value.trim().toLowerCase());if(m)autoMatch(el,m)})});
+['airport','fromCountry','toCountry','arrivalCity','universityCity','provinceState','universityLocation','continent','timezone'].forEach(n=>{const el=form.querySelector('[name='+n+']');if(!el)return;el.addEventListener('change',()=>validateSearchFields(false));el.addEventListener('blur',()=>validateSearchFields(false))});
 const _validStep=validStep;
 validStep=function(){return _validStep()&&validateSearchFields(true)};
 </script>
