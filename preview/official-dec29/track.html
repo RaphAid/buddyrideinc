@@ -81,7 +81,7 @@ footer{max-width:1180px;margin:auto;padding:0 18px 44px;color:var(--muted);font-
 
 <main class="wrap">
 <div class="hero"><div><div class="kicker">Live trip tracking</div><h1>Your buddy is on the way.</h1>
-<p class="sub">Follow the flight, your driver and every step from booked to settled in one place. Family can follow with a private share link. No account needed.</p></div>
+<p class="sub">After booking you get an automated email: request received, with your progress. Your secure live tracking link is shared only after approval, when your travel day is due. No account needed.</p></div>
 <button class="sharebtn" id="shareBtn" type="button">Share with family</button></div>
 
 <div class="layout">
@@ -142,7 +142,7 @@ footer{max-width:1180px;margin:auto;padding:0 18px 44px;color:var(--muted);font-
 <div class="note" style="margin-top:14px"><b>Privacy by design:</b> exact home address is never shown on the family link. Location history is deleted after the trip, and only assigned driver, welfare buddy and coordinators can see live details.</div></section>
 
 <section class="card"><h2>Email updates at every step</h2><ul class="emails" id="emailLog"></ul>
-<p style="color:var(--muted);line-height:1.55;margin:14px 0 0">Each update goes to the student, copied to driver, welfare buddy, Cephas, Derrick and Donald. Francis is copied for Manitoba pickups. No duplicate sends.</p></section>
+<p style="color:var(--muted);line-height:1.55;margin:14px 0 0">Booking sends an automated request received email with progress only, no live tracking link. The secure tracking link is shared only after approval and when travel day is due. Dashboard updates at every step. Stage emails go to the student, copied to driver, welfare buddy, Cephas, Derrick and Donald. Francis is copied for Manitoba pickups. No duplicate sends.</p></section>
 </aside>
 </div></main>
 <footer>BuddyRide free airport rides and settlement guidance for international students. In an emergency, call 911 first, then contact BuddyRide at <a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a>.</footer>
@@ -150,8 +150,8 @@ footer{max-width:1180px;margin:auto;padding:0 18px 44px;color:var(--muted);font-
 
 <script>
 const stages=[
-{title:"Ride booked",head:"We received your request",text:"BuddyRide is matching a driver and welfare buddy for your arrival.",map:"Request received",eta:"Booked",etaLabel:"matching your buddy",flight:"Scheduled",gate:"To confirm",car:.02,plane:.18,email:"Request received: student, with team copied"},
-{title:"Driver assigned",head:"Your driver and welfare buddy are confirmed",text:"Names, meeting point and contact details are shared privately by email.",map:"Driver and welfare confirmed",eta:"Confirmed",etaLabel:"pickup team ready",flight:"On time",gate:"To confirm",car:.08,plane:.34,email:"Pickup confirmed: student cc driver, welfare and coordinators"},
+{title:"Ride booked",head:"We received your request",text:"BuddyRide is matching a driver and welfare buddy for your arrival.",map:"Request received",eta:"Booked",etaLabel:"matching your buddy",flight:"Scheduled",gate:"To confirm",car:.02,plane:.18,email:"Automated request received email: progress shows Request received and under review. No live tracking link yet"},
+{title:"Driver assigned",head:"Your driver and welfare buddy are confirmed",text:"Names, meeting point and contact details are shared privately by email.",map:"Driver and welfare confirmed",eta:"Confirmed",etaLabel:"pickup team ready",flight:"On time",gate:"To confirm",car:.08,plane:.34,email:"Approved email: progress updated. Secure tracking link shared when travel day is due, student cc driver, welfare and coordinators"},
 {title:"Driver en route",head:"Driver en route to the airport",text:"Your driver left on time. Your welfare buddy can see the same trip progress.",map:"Driver heading to YUL",eta:"18 min",etaLabel:"driver to airport",flight:"In the air",gate:"To confirm",car:.28,plane:.58,email:"Driver en route: all parties updated"},
 {title:"Flight landed",head:"Your flight has landed",text:"Take your time through immigration and baggage. Call your driver when you reach arrivals.",map:"Flight landed at YUL",eta:"Landed",etaLabel:"meet at arrivals",flight:"Landed",gate:"Arrivals",car:.48,plane:.92,email:"Have you landed: call driver first, WhatsApp second"},
 {title:"Met at arrivals",head:"You met your BuddyRide team",text:"Welcome to Canada. Your driver and welfare buddy will help with your bags.",map:"Met at arrivals",eta:"Met",etaLabel:"welcome to Canada",flight:"Arrived",gate:"Arrivals",car:.55,plane:1,email:"Met at arrivals: family and team updated"},
