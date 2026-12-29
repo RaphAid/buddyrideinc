@@ -37,7 +37,7 @@ next.onclick=async()=>{updateArrivalWarning();if(!validStep())return;if(cur<2){c
   const r=await fetch('/api/ride-request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok)throw new Error(j.error||'We could not send your request. Please email buddyrideinc@gmail.com.');
-  if(j.mode==='direct'){localStorage.setItem(localKey,j.reference);
+  if(j.preview){msg.innerHTML='Preview success. This preview has no live backend, so nothing was sent or saved. On buddyride.org this same form sends directly. Reference <b>PREVIEW-ONLY</b>.';}else if(j.mode==='direct'){localStorage.setItem(localKey,j.reference);
    msg.innerHTML=(j.duplicate?'We already have this exact request, so we did not add a duplicate. ':'Request received. ')+'Reference <b>'+j.reference+'</b>. This is not a confirmed pickup yet. Your receipt and approvals go to <b>'+j.effectiveEmail+'</b>. Please check inbox and spam.'+(arrivalIsUrgent()?' Flagged URGENT because your flight is in less than one week, pickup is not guaranteed.':'');
   }else{localStorage.setItem(localKey,j.reference);
    msg.innerHTML='Almost done, one last tap. Reference <b>'+j.reference+'</b>'+(prior?' (you started this same request before, please submit only once)':'')+'. We opened your completed BuddyRide form in a new tab. Press <b>Submit</b> there and your request lands in our system. Approvals go to <b>'+j.effectiveEmail+'</b>, please check inbox and spam. <a href="'+j.fallbackUrl+'" target="_blank" rel="noopener"><b>Open the form again</b></a>'+(arrivalIsUrgent()?' Flagged URGENT, flight in less than one week, pickup is not guaranteed.':'');

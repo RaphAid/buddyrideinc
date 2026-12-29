@@ -22,7 +22,7 @@ fetch('/api/vacancy',{method:'POST',headers:{'content-type':'application/json'},
 .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
 .then(function(res){var j=res.j;
  if(!res.ok||!j.ok){err.textContent=j.error||'We could not send your application. Please email buddyrideinc@gmail.com.';err.style.display='block';ok.style.display='none';return}
- if(j.mode==='direct'){ok.innerHTML=(j.duplicate?'We already have this exact application, so we did not add a duplicate. ':'Application received for <strong>'+role.value+'</strong>. ')+'<br>Reference: '+j.reference+'<br>We will email '+j.effectiveEmail+', please check inbox and spam.';}
+ if(j.preview){ok.innerHTML='Preview success. This preview has no live backend, so nothing was sent or saved. On buddyride.org this same form sends directly. Reference <b>PREVIEW-ONLY</b>.';}else if(j.mode==='direct'){ok.innerHTML=(j.duplicate?'We already have this exact application, so we did not add a duplicate. ':'Application received for <strong>'+role.value+'</strong>. ')+'<br>Reference: '+j.reference+'<br>We will email '+j.effectiveEmail+', please check inbox and spam.';}
  else{ok.innerHTML='Almost done, one last tap. Application for <strong>'+role.value+'</strong>.<br>Reference: '+j.reference+'<br>We opened an email to BuddyRide with your application filled in. Press <b>Send</b> and it reaches the team for review. <a href="'+j.mailto+'"><b>Open the email again</b></a>';window.location.href=j.mailto;}
  ok.style.display='block';ok.scrollIntoView({behavior:'smooth',block:'center'});})
 .catch(function(){err.textContent='We could not send your application. Please email buddyrideinc@gmail.com.';err.style.display='block';ok.style.display='none';});
