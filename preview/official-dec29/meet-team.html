@@ -131,6 +131,15 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(93,175,212,.45);b
 .field.email-preferred{outline:2px solid rgba(157,182,55,.8);background:linear-gradient(135deg,#fbfff0,#eef8cf)}
 .email-note{grid-column:1/-1;padding:14px 16px;border-radius:17px;background:#eef6fb;color:#40566f;font-weight:700;line-height:1.55}
 
+
+/* Terms consent Dec 29 */
+.consent-stack{display:grid;gap:12px;margin:18px 0}.consent-box{display:flex;gap:13px;align-items:flex-start;background:#fff8e8;border:2px solid #e8b44a;border-radius:18px;padding:16px;line-height:1.55;color:#173247;text-align:left}
+.consent-box.media{background:#eef6fb;border-color:#9fc9df}.consent-box input{width:26px;height:26px;min-height:26px;flex:none;margin-top:2px;accent-color:#0d2f45}
+.consent-box b{display:block;color:#0d2f45}.consent-box a{color:#0d2f45;font-weight:900;text-decoration:underline;text-underline-offset:3px}.consent-required{color:#9a3412;font-weight:900}.consent-optional{color:#175b7d;font-weight:900}
+.terms-dialog{width:min(680px,calc(100% - 28px));max-height:88vh;border:0;border-radius:28px;padding:0;box-shadow:0 30px 90px rgba(13,47,69,.35);color:#173247}
+.terms-dialog::backdrop{background:rgba(7,28,42,.68);backdrop-filter:blur(5px)}.terms-dialog-inner{padding:28px;overflow:auto;max-height:88vh}.terms-dialog h2{margin:0 42px 12px 0}.terms-dialog h3{color:#0d2f45;margin:22px 0 6px}.terms-dialog p,.terms-dialog li{color:#40566f;line-height:1.6}
+.terms-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:#eef6fb;color:#0d2f45;font-size:22px;font-weight:900;cursor:pointer}
+.terms-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.terms-actions a,.terms-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 20px;border-radius:999px;font-weight:900;text-decoration:none;cursor:pointer}.terms-actions a{background:#0d2f45;color:#fff}.terms-actions button{border:2px solid #0d2f45;background:#fff;color:#0d2f45}
 </style></head><body>
 <nav class="top"><div class="nav"><button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sidePane"><span></span><span></span><span></span></button><a class="brand" href="index.html" aria-label="BuddyRide home"><img src="buddyride-logo-transparent.png" alt="BuddyRide"></a>
 <div class="links"><a href="index.html#winter">Winter 2027</a><a href="learn.html">Learn</a><a href="meet-team.html">Meet the team</a><a href="index.html#volunteer">Volunteer</a></div>
@@ -151,7 +160,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(93,175,212,.45);b
 <div class="field"><label for="cv">CV or portfolio link (optional)</label><input id="cv" name="cv" type="url" placeholder="https://..."><span class="help">Share a viewable link only. Do not send passport or payment details.</span></div>
 <div class="field full"><label for="experience">Experience</label><textarea id="experience" name="experience" required minlength="30" placeholder="Tell us about relevant experience, volunteering, leadership, communications, outreach or people support."></textarea></div>
 <div class="field full"><label for="why">Why do you want this role?</label><textarea id="why" name="why" required minlength="30" placeholder="Why BuddyRide, why this role, and how much time can you give each week?"></textarea></div>
-<div class="field full consent"><input id="consent" name="consent" type="checkbox" required><label for="consent">I agree that BuddyRide may contact me about this application by email or WhatsApp, and I confirm the information I shared is true.</label></div>
+<div class="field full"><div class="consent-stack"><label class="consent-box"><input type="checkbox" id="consent" name="consent" required aria-required="true"><span><b>I agree to the BuddyRide terms and conditions. <span class="consent-required">Required.</span></b>I have read and agree to the <a href="terms.html#terms" data-terms-open>terms and conditions</a>, <a href="terms.html#consent" data-terms-open>consent form information</a> and <a href="terms.html#privacy" data-terms-open>privacy information</a> for this vacancy application and contact about it by email or WhatsApp. I understand my request cannot be made without this agreement.</span></label><label class="consent-box media"><input type="checkbox" name="mediaConsent" value="yes"><span><b>Photo and video media consent. <span class="consent-optional">Optional.</span></b>I agree BuddyRide may use selected photos or video of me for its website and social media, as explained in the <a href="terms.html#media" data-terms-open>media consent information</a>. Leaving this unticked will not affect my request.</span></label></div></div>
 </div>
 <div class="error" id="formError" role="alert"></div>
 <div class="success" id="formSuccess" role="status"></div>
@@ -191,11 +200,28 @@ if(!val('city'))problems.push('enter your city');
 if(val('cv')&&!/^https?:\/\//i.test(val('cv')))problems.push('CV link must start with https://');
 if(val('experience').length<30)problems.push('add a little more experience, at least 30 characters');
 if(val('why').length<30)problems.push('tell us why you want this role, at least 30 characters');
-if(!document.getElementById('consent').checked)problems.push('tick the consent box');
+if(!document.getElementById('consent').checked)problems.push('agree to the BuddyRide terms and conditions, your application cannot be made without agreement');
 if(problems.length){err.textContent='Please '+problems.join(', ')+'.';err.style.display='block';err.scrollIntoView({behavior:'smooth',block:'center'});return;}
 var ref='BR-ROLE-'+Date.now().toString(36).toUpperCase();
 ok.innerHTML='Preview application ready for <strong>'+role.value+'</strong>.<br>Reference: '+ref+'<br>Nothing was sent in this preview. In production, this application will be emailed to buddyrideinc@gmail.com and a receipt will go to '+val('email')+'.';
 ok.style.display='block';ok.scrollIntoView({behavior:'smooth',block:'center'});form.reset();});
+})();
+</script>
+
+<dialog class="terms-dialog" id="termsDialog" aria-labelledby="termsDialogTitle"><div class="terms-dialog-inner">
+<button class="terms-close" type="button" data-terms-close aria-label="Close terms">×</button>
+<h2 id="termsDialogTitle">Terms, consent and media</h2>
+<p><strong>Agreeing is required.</strong> Without agreement, your BuddyRide request cannot be made.</p>
+<h3>Terms and consent</h3><p>BuddyRide is a free volunteer supported service. Rides and appointments depend on availability, safety, accurate information and team approval. By agreeing, you confirm your information is true, you will update BuddyRide about changes, and BuddyRide may contact you and share necessary trip or appointment details with your assigned driver, welfare buddy, settlement guide and responsible coordinators.</p>
+<h3>Privacy</h3><p>BuddyRide uses your information to review, match, coordinate and follow up your request. Private contact details and exact addresses are not published on public pages.</p>
+<h3>Photo and video media</h3><p>Media consent is <strong>separate and optional</strong>. Ticking it allows BuddyRide to use selected pickup, settlement, volunteer or event photos and video on its website and social channels. Leaving it unticked does not affect your request.</p>
+<div class="terms-actions"><a href="terms.html" target="_blank" rel="noopener">Read full terms and consent form</a><button type="button" data-terms-close>I understand</button></div>
+</div></dialog>
+<script>
+(function(){var d=document.getElementById('termsDialog');if(!d)return;
+document.querySelectorAll('[data-terms-open]').forEach(function(a){a.addEventListener('click',function(e){if(typeof d.showModal==='function'){e.preventDefault();if(!d.open)d.showModal();var c=d.querySelector('[data-terms-close]');if(c)c.focus();}})});
+d.querySelectorAll('[data-terms-close]').forEach(function(b){b.addEventListener('click',function(){d.close()})});
+d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
 })();
 </script>
 </body></html>
