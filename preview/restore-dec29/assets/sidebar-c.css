@@ -45,3 +45,5 @@
 .sidepane .side-simple a.link{flex:0 0 auto;width:100%;box-sizing:border-box}
 .sidepane .side-simple a.link:after{content:none!important}
 .sidepane .side-head img{background:transparent!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
+/* Footer actions have no arrow. Page links keep their chevron. */
+.sidepane .side-foot a:after,.sidepane .side-foot a:before{content:none!important;display:none!important}
