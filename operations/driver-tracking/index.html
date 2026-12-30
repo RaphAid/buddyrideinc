@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>BuddyRide driver tracking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0d2f45; --blue:#5dafd4; --green:#9db637;
+    --ink:#14202a; --muted:#5a6b76; --line:#e3eaee; --field:#f2f5f7;
+    --red:#b42318; --amber-bg:#fff4d6; --amber:#7a5200;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#f6f9fa;color:var(--ink);
+    font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    letter-spacing:-.01em;line-height:1.5}
+  main{width:min(680px,100%);margin:0 auto;padding:18px 14px 56px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px 16px}
+  .logo-plate{background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:8px 14px;display:flex;align-items:center}
+  .logo-plate img{height:40px;width:auto;display:block}
+  .badge{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--navy);
+    border:1.5px solid var(--navy);border-radius:999px;padding:6px 11px;background:#fff;white-space:nowrap}
+  .card{background:#fff;border:1px solid var(--line);border-radius:24px;
+    padding:24px 22px;margin:0 0 16px;box-shadow:0 2px 14px rgba(13,47,69,.05)}
+  h1{font-size:clamp(26px,6vw,34px);line-height:1.1;letter-spacing:-.03em;margin:0 0 8px;color:var(--navy)}
+  h2{font-size:19px;letter-spacing:-.02em;margin:0 0 6px;color:var(--navy)}
+  .sub{color:var(--muted);margin:0}
+  .hint{color:var(--muted);font-size:14px;margin:10px 2px 0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 2px}
+  .chip{background:var(--field);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+  .chip b{color:var(--navy)}
+  .test-banner{display:none;background:var(--amber-bg);border:1.5px solid #e3b505;color:var(--amber);
+    border-radius:16px;padding:12px 15px;font-weight:800;margin:0 0 16px}
+  .test-banner.show{display:block}
+  .notice{background:#eef6fb;border:1px solid #cfe6f2;color:var(--navy);border-radius:16px;
+    padding:14px 16px;font-size:14.5px;margin:16px 0 0}
+  .notice p{margin:0 0 8px}
+  .notice p:last-child{margin:0}
+  .alert{display:none;background:#fff5f4;border:1.5px solid var(--red);color:var(--red);
+    border-radius:16px;padding:14px 16px;font-weight:700;margin:0 0 16px}
+  .alert.show{display:block}
+  button{font:inherit;cursor:pointer;border-radius:999px;border:1.5px solid transparent;
+    font-weight:800;min-height:56px;padding:14px 20px;width:100%}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .btn-activate{background:var(--navy);color:#fff;font-size:19px;min-height:68px;margin-top:18px}
+  .btn-activate:active{background:#123c58}
+  .btn-send{background:var(--green);color:#16240a;font-size:17px;margin-top:14px;display:none}
+  .btn-send.show{display:block}
+  .btn-copy{background:#fff;color:var(--navy);border-color:var(--navy);margin-top:10px;display:none}
+  .btn-copy.show{display:block}
+  .status{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:800;color:var(--navy)}
+  .dot{flex:0 0 auto;width:14px;height:14px;border-radius:50%;background:#c3ced4}
+  .dot.live{background:var(--green);box-shadow:0 0 0 5px rgba(157,182,55,.22)}
+  .dot.paused{background:#e3b505;box-shadow:0 0 0 5px rgba(227,181,5,.2)}
+  .dot.stopped{background:var(--red)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:var(--field);border-radius:16px;padding:12px 14px;min-width:0}
+  .stat .k{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{font-size:16.5px;font-weight:800;color:var(--navy);overflow-wrap:anywhere}
+  .stage-list{display:grid;gap:10px;margin-top:14px}
+  .stage-btn{background:#fff;border-color:var(--line);color:var(--navy);text-align:left;
+    display:flex;align-items:center;gap:12px;font-size:16.5px}
+  .stage-btn .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--field);
+    color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:14px}
+  .stage-btn.done{border-color:var(--green);background:#f4f8e8}
+  .stage-btn.done .n{background:var(--green);color:#fff}
+  .stage-btn.current{border-color:var(--navy);background:#eef6fb}
+  .stage-btn.current .n{background:var(--navy);color:#fff}
+  .controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+  .controls button{background:var(--field);color:var(--navy);padding:12px 8px;min-height:52px}
+  .controls .btn-stop{background:#fff5f4;color:var(--red);border-color:#f0c6c1}
+  @media (max-width:380px){ .controls{grid-template-columns:1fr} .stats{grid-template-columns:1fr} }
+  .timeline{list-style:none;margin:18px 0 0;padding:0}
+  .timeline li{display:flex;gap:14px;position:relative;padding:0 0 22px}
+  .timeline li:last-child{padding-bottom:2px}
+  .timeline li::before{content:"";position:absolute;left:14px;top:32px;bottom:0;width:2px;background:var(--line)}
+  .timeline li:last-child::before{display:none}
+  .timeline .mark{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--field);
+    color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;z-index:1}
+  .timeline .t-name{font-weight:800;color:var(--muted);padding-top:4px}
+  .timeline li.done .mark{background:var(--green);color:#fff}
+  .timeline li.done .t-name{color:var(--navy)}
+  .timeline li.current .mark{background:var(--navy);color:#fff;box-shadow:0 0 0 5px rgba(93,175,212,.3)}
+  .timeline li.current .t-name{color:var(--navy);font-size:17.5px}
+  .timeline .t-now{display:none;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--blue);
+    text-transform:uppercase;margin-left:8px}
+  .timeline li.current .t-now{display:inline}
+  .hidden{display:none !important}
+  footer{color:var(--muted);font-size:13.5px;text-align:center;padding:6px 10px 0}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo-plate">
+      <img src="https://raphaid.github.io/buddyrideinc/operations/email-assets/buddyride-logo-original.jpg" alt="BuddyRide">
+    </div>
+    <div class="badge" id="mode-badge">DRIVER TRACKING</div>
+  </header>
+
+  <div class="test-banner" id="test-banner">TEST link. This is a test, no real ride is being tracked.</div>
+  <div class="alert" id="alert" role="alert"></div>
+
+  <!-- Driver mode -->
+  <section id="driver-view">
+    <div class="card">
+      <h1 id="greeting">Driver tracking</h1>
+      <p class="sub" id="ride-sub">Share your pickup progress with the BuddyRide team.</p>
+      <div class="chips" id="ride-chips"></div>
+
+      <div class="notice" id="privacy">
+        <p><strong>Your privacy.</strong> Nothing is shared until you tap Activate tracking below.
+        Your phone will then ask for location permission.</p>
+        <p>While tracking is on, your location is shared only with the BuddyRide team, your rider
+        and the welfare contact for this pickup. It is shared only while tracking is on. You can
+        pause or stop at any time, and this link expires at the end of the travel day.</p>
+        <p>Each update opens your mail app with a ready made email to BuddyRide. Tap send in your
+        mail app to share it. Nothing is sent silently.</p>
+      </div>
+
+      <button class="btn-activate" id="btn-activate" type="button">Activate tracking</button>
+      <button class="btn-send" id="btn-send" type="button">Send update by email</button>
+      <button class="btn-copy" id="btn-copy" type="button">Copy update</button>
+      <p class="hint" id="copy-note" aria-live="polite"></p>
+    </div>
+
+    <div class="card hidden" id="status-card">
+      <div class="status"><span class="dot" id="status-dot"></span><span id="status-text">Not tracking</span></div>
+      <div class="stats">
+        <div class="stat"><div class="k">Accuracy</div><div class="v" id="stat-accuracy">Waiting for GPS</div></div>
+        <div class="stat"><div class="k">Last update</div><div class="v" id="stat-updated">Not yet</div></div>
+        <div class="stat"><div class="k">Location</div><div class="v" id="stat-coords">Not yet</div></div>
+        <div class="stat"><div class="k">Points queued</div><div class="v" id="stat-queued">0</div></div>
+      </div>
+      <p class="hint">Keep this page open while you drive. Your screen will try to stay awake.
+      Location points are queued as you move. Tap Send location update when it appears, and use
+      the stage buttons below at each step. Every tap opens a ready made email, one tap on send shares it.</p>
+      <div class="controls">
+        <button id="btn-pause" type="button">Pause</button>
+        <button id="btn-resume" type="button" disabled>Resume</button>
+        <button id="btn-stop" class="btn-stop" type="button">Stop tracking</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="stage-card">
+      <h2>Pickup stages</h2>
+      <p class="sub">Tap each stage as you reach it. The tap opens a ready made email to BuddyRide with your stage and location.</p>
+      <div class="stage-list" id="stage-list"></div>
+    </div>
+  </section>
+
+  <!-- View mode -->
+  <section id="view-view" class="hidden">
+    <div class="card">
+      <h1 id="view-title">Your BuddyRide pickup</h1>
+      <p class="sub" id="view-sub">Follow your driver here.</p>
+      <div class="chips" id="view-chips"></div>
+      <ol class="timeline" id="timeline"></ol>
+      <div class="notice">
+        <p>This page shows the latest stage your driver has sent. It updates as your driver sends
+        each stage, so check back here for the newest status. Your driver shares location only
+        with the BuddyRide team, you and the welfare contact, and only while tracking is on.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>BuddyRide: free airport rides and settlement guidance for international students.</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var EMAIL = "buddyrideinc@gmail.com";
+  var SUBJECT = "BUDDYRIDE_TRACKING_UPDATE";
+  var STAGES = [
+    {id:"booked", label:"Booked"},
+    {id:"en_route", label:"Driver en route"},
+    {id:"at_airport", label:"At airport"},
+    {id:"rider_met", label:"Rider met"},
+    {id:"heading_to_destination", label:"Heading to destination"},
+    {id:"arrived", label:"Arrived"}
+  ];
+  var DRIVER_STAGES = STAGES.slice(1);
+
+  function params(){
+    var out = {}, hash = window.location.hash.replace(/^#/, "");
+    hash.split("&").forEach(function(pair){
+      if(!pair) return;
+      var i = pair.indexOf("=");
+      var k = i < 0 ? pair : pair.slice(0, i);
+      var v = i < 0 ? "" : pair.slice(i + 1);
+      try{ out[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, " ")); }
+      catch(e){ out[k] = v; }
+    });
+    return out;
+  }
+  var p = params();
+  var token = p.track || "";
+  var mode = (p.mode || "driver").toLowerCase();
+  var driverName = p.name || p.driver || "";
+  var $ = function(id){ return document.getElementById(id); };
+
+  function showAlert(msg){ var a = $("alert"); a.textContent = msg; a.classList.add("show"); }
+  function firstName(name){ return (name || "").trim().split(/\s+/)[0] || ""; }
+  function fmtDate(iso){
+    if(!iso) return "";
+    var d = new Date(iso.length === 10 ? iso + "T12:00:00" : iso);
+    if(isNaN(d)) return iso;
+    return d.toLocaleDateString(undefined, {weekday:"short", month:"short", day:"numeric", year:"numeric"});
+  }
+  function fmtTime(d){
+    return d.toLocaleTimeString(undefined, {hour:"numeric", minute:"2-digit", second:"2-digit"});
+  }
+  function chips(el, items){
+    items.forEach(function(it){
+      if(!it[1]) return;
+      var s = document.createElement("span");
+      s.className = "chip";
+      var b = document.createElement("b"); b.textContent = it[0] + ": ";
+      s.appendChild(b); s.appendChild(document.createTextNode(it[1]));
+      el.appendChild(s);
+    });
+  }
+  function normalizeStage(s){
+    if(!s) return "booked";
+    var v = String(s).toLowerCase().replace(/[\s-]+/g, "_");
+    var aliases = {driver_en_route:"en_route", on_the_way:"en_route", airport:"at_airport",
+      met:"rider_met", heading:"heading_to_destination", destination:"heading_to_destination",
+      complete:"arrived", completed:"arrived", done:"arrived"};
+    if(aliases[v]) v = aliases[v];
+    for(var i = 0; i < STAGES.length; i++) if(STAGES[i].id === v) return v;
+    return "booked";
+  }
+
+  if(token === "TEST") $("test-banner").classList.add("show");
+
+  /* ---------- View mode: read only, never asks for location ---------- */
+  if(mode === "view"){
+    $("driver-view").classList.add("hidden");
+    $("view-view").classList.remove("hidden");
+    $("mode-badge").textContent = "PICKUP STATUS";
+    var stageId = normalizeStage(p.stage);
+    var stageIdx = STAGES.map(function(s){ return s.id; }).indexOf(stageId);
+    var dFirst = firstName(driverName);
+    if(dFirst) $("view-title").textContent = "Your driver " + dFirst + " is on it";
+    if(p.rider) $("view-sub").textContent = "Hi " + firstName(p.rider) + ", follow your pickup here.";
+    var updated = p.updated ? new Date(p.updated) : null;
+    chips($("view-chips"), [
+      ["Driver", dFirst],
+      ["Pickup", p.pickup],
+      ["Drop-off", p.dropoff],
+      ["Date", fmtDate(p.date)],
+      ["Last updated", updated && !isNaN(updated) ? fmtDate(p.updated) + ", " + fmtTime(updated) : ""]
+    ]);
+    var tl = $("timeline");
+    STAGES.forEach(function(s, i){
+      var li = document.createElement("li");
+      if(i < stageIdx) li.className = "done";
+      if(i === stageIdx) li.className = "current";
+      var mark = document.createElement("span");
+      mark.className = "mark";
+      mark.textContent = i < stageIdx ? "\u2713" : String(i + 1);
+      var name = document.createElement("span");
+      name.className = "t-name";
+      name.textContent = s.label;
+      var now = document.createElement("span");
+      now.className = "t-now"; now.textContent = "Now";
+      name.appendChild(now);
+      li.appendChild(mark); li.appendChild(name);
+      tl.appendChild(li);
+    });
+    return;
+  }
+
+  /* ---------- Driver mode ---------- */
+  if(driverName) $("greeting").textContent = "Hi " + firstName(driverName) + ", driver tracking";
+  if(p.rider) $("ride-sub").textContent = "You are picking up " + p.rider + ". Share your progress with the BuddyRide team.";
+  chips($("ride-chips"), [
+    ["Rider", p.rider],
+    ["Pickup", p.pickup],
+    ["Drop-off", p.dropoff],
+    ["Date", fmtDate(p.date)]
+  ]);
+
+  var expired = false;
+  if(p.expires){
+    var exp = new Date(p.expires);
+    if(!isNaN(exp) && Date.now() > exp.getTime()) expired = true;
+  }
+  var blocked = false;
+  if(!token){
+    blocked = true;
+    showAlert("This tracking link is missing its private code, so tracking cannot start. Please ask the BuddyRide team to send you a fresh link.");
+  } else if(expired){
+    blocked = true;
+    showAlert("This tracking link has expired. Tracking links work until the end of the travel day. Please ask the BuddyRide team for a fresh link if you still need one.");
+  }
+  if(blocked) $("btn-activate").disabled = true;
+
+  var state = {
+    tracking:false, paused:false, finished:false,
+    stage:null, watchId:null, wakeLock:null,
+    lastPos:null, queue:[], lastQueuedAt:0, lastBatchAt:0,
+    lastUpdate:null
+  };
+
+  var stageList = $("stage-list");
+  var stageBtns = {};
+  DRIVER_STAGES.forEach(function(s, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "stage-btn"; b.dataset.stage = s.id;
+    var n = document.createElement("span"); n.className = "n"; n.textContent = String(i + 1);
+    var t = document.createElement("span"); t.textContent = s.label;
+    b.appendChild(n); b.appendChild(t);
+    b.addEventListener("click", function(){ onStage(s.id); });
+    stageList.appendChild(b);
+    stageBtns[s.id] = b;
+  });
+
+  function setStatus(text, cls){
+    $("status-text").textContent = text;
+    $("status-dot").className = "dot" + (cls ? " " + cls : "");
+  }
+  function refreshStageButtons(){
+    var cur = state.stage ? DRIVER_STAGES.map(function(s){ return s.id; }).indexOf(state.stage) : -1;
+    DRIVER_STAGES.forEach(function(s, i){
+      var b = stageBtns[s.id];
+      b.classList.toggle("done", i < cur || (state.finished && s.id === "arrived"));
+      b.classList.toggle("current", i === cur && !state.finished);
+      b.querySelector(".n").textContent = (i < cur || (state.finished && s.id === "arrived")) ? "\u2713" : String(i + 1);
+      b.disabled = !state.tracking || state.finished;
+    });
+    $("btn-pause").disabled = !state.tracking || state.paused || state.finished;
+    $("btn-resume").disabled = !state.tracking || !state.paused || state.finished;
+    $("btn-stop").disabled = !state.tracking || state.finished;
+  }
+  function refreshSendButton(){
+    var btn = $("btn-send");
+    if(state.lastUpdate && state.queue.length > 0 && state.tracking && !state.finished){
+      btn.textContent = "Send location update (" + state.queue.length + (state.queue.length === 1 ? " point" : " points") + ")";
+      btn.classList.add("show");
+    } else if(state.lastUpdate && !state.finished){
+      btn.textContent = "Send update by email";
+      btn.classList.add("show");
+    } else {
+      btn.classList.remove("show");
+    }
+    $("btn-copy").classList.toggle("show", !!state.lastUpdate);
+    $("stat-queued").textContent = String(state.queue.length);
+  }
+
+  function pointFrom(pos){
+    var c = pos.coords;
+    return {
+      lat: c.latitude, lon: c.longitude,
+      accuracy: (c.accuracy == null ? null : Math.round(c.accuracy)),
+      speed: (c.speed == null ? null : c.speed),
+      heading: (c.heading == null ? null : c.heading),
+      timestamp: new Date(pos.timestamp || Date.now()).toISOString()
+    };
+  }
+  function buildUpdate(event){
+    var now = new Date();
+    var last = state.lastPos;
+    var points = state.queue.slice(-50);
+    var update = {
+      token: token,
+      rideId: p.ride || "",
+      driverName: driverName,
+      event: event,
+      stage: state.stage,
+      lat: last ? last.lat : null,
+      lon: last ? last.lon : null,
+      accuracy: last ? last.accuracy : null,
+      speed: last ? last.speed : null,
+      heading: last ? last.heading : null,
+      points: points,
+      timestamp: now.toISOString(),
+      submittedAt: now.toISOString()
+    };
+    state.lastUpdate = update;
+    return update;
+  }
+  function mailtoFor(update){
+    return "mailto:" + EMAIL +
+      "?subject=" + encodeURIComponent(SUBJECT) +
+      "&body=" + encodeURIComponent(JSON.stringify(update, null, 2));
+  }
+  function openEmail(update){
+    var url = mailtoFor(update);
+    window.__lastTrackingMailto = url;
+    window.__lastTrackingUpdate = update;
+    window.location.href = url;
+  }
+  function prepareAndSend(event){
+    var update = buildUpdate(event);
+    state.queue = [];
+    state.lastBatchAt = Date.now();
+    refreshSendButton();
+    openEmail(update);
+  }
+
+  function distanceM(a, b){
+    var R = 6371000, toRad = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * toRad, dLon = (b.lon - a.lon) * toRad;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(a.lat * toRad) * Math.cos(b.lat * toRad) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function onPosition(pos){
+    var pt = pointFrom(pos);
+    state.lastPos = pt;
+    var now = Date.now();
+    var lastQ = state.queue[state.queue.length - 1];
+    if(!lastQ || now - state.lastQueuedAt >= 60000 || distanceM(lastQ, pt) >= 100){
+      state.queue.push(pt);
+      state.lastQueuedAt = now;
+    }
+    $("stat-accuracy").textContent = pt.accuracy == null ? "Unknown" : "About " + pt.accuracy + " m";
+    $("stat-updated").textContent = fmtTime(new Date(pt.timestamp));
+    $("stat-coords").textContent = pt.lat.toFixed(4) + ", " + pt.lon.toFixed(4);
+    if(!state.paused && !state.finished) setStatus("Tracking is on", "live");
+    refreshSendButton();
+  }
+  function onGeoError(err){
+    if(err && err.code === 1){
+      showAlert("Location permission was denied, so tracking cannot start. Please allow location for this site in your browser settings, then tap Activate tracking again. On iPhone: Settings, Privacy and Security, Location Services, Safari Websites, While Using the App. On Android: tap the lock icon in Chrome, Permissions, Location, Allow.");
+      setStatus("Location permission denied", "stopped");
+      stopWatch();
+      state.tracking = false;
+      $("btn-activate").classList.remove("hidden");
+      $("btn-activate").textContent = "Activate tracking";
+      refreshStageButtons();
+    } else if(err && err.code === 3){
+      setStatus("Waiting for GPS signal", "paused");
+    } else {
+      setStatus("Location unavailable, retrying", "paused");
+    }
+  }
+
+  function requestWakeLock(){
+    if(!("wakeLock" in navigator) || !navigator.wakeLock) return;
+    navigator.wakeLock.request("screen").then(function(lock){
+      state.wakeLock = lock;
+    }).catch(function(){ /* wake lock is best effort */ });
+  }
+  function releaseWakeLock(){
+    if(state.wakeLock){
+      try{ state.wakeLock.release(); }catch(e){}
+      state.wakeLock = null;
+    }
+  }
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "visible" && state.tracking && !state.paused && !state.finished){
+      requestWakeLock();
+    }
+  });
+
+  function startWatch(){
+    state.watchId = navigator.geolocation.watchPosition(onPosition, onGeoError, {
+      enableHighAccuracy:true, maximumAge:5000, timeout:30000
+    });
+  }
+  function stopWatch(){
+    if(state.watchId != null && navigator.geolocation){
+      navigator.geolocation.clearWatch(state.watchId);
+    }
+    state.watchId = null;
+  }
+
+  $("btn-activate").addEventListener("click", function(){
+    if(blocked || state.finished) return;
+    if(!("geolocation" in navigator) || !navigator.geolocation){
+      showAlert("This browser does not support location, so tracking cannot start here. Please open this link in Safari on iPhone or Chrome on Android, then tap Activate tracking.");
+      return;
+    }
+    $("alert").classList.remove("show");
+    state.tracking = true;
+    state.paused = false;
+    $("status-card").classList.remove("hidden");
+    $("stage-card").classList.remove("hidden");
+    $("btn-activate").classList.add("hidden");
+    setStatus("Starting GPS", "paused");
+    startWatch();
+    requestWakeLock();
+    buildUpdate("activated");
+    refreshStageButtons();
+    refreshSendButton();
+    $("copy-note").textContent = "Tracking is on. Use the green send button to share updates, and tap each stage below as you reach it.";
+  });
+
+  function onStage(stageId){
+    if(!state.tracking || state.finished) return;
+    state.stage = stageId;
+    if(stageId === "arrived"){
+      state.finished = true;
+      stopWatch();
+      releaseWakeLock();
+      setStatus("Arrived. Tracking stopped", "");
+      refreshStageButtons();
+      prepareAndSend("arrived");
+      $("copy-note").textContent = "Welcome home. Tracking has stopped. Please tap send in your mail app so the team knows you arrived.";
+      refreshSendButton();
+      return;
+    }
+    refreshStageButtons();
+    prepareAndSend("stage");
+    $("copy-note").textContent = "Stage saved. Please tap send in your mail app to share it with the team.";
+  }
+
+  $("btn-pause").addEventListener("click", function(){
+    if(!state.tracking || state.paused || state.finished) return;
+    state.paused = true;
+    stopWatch();
+    releaseWakeLock();
+    setStatus("Tracking paused", "paused");
+    refreshStageButtons();
+    prepareAndSend("paused");
+  });
+  $("btn-resume").addEventListener("click", function(){
+    if(!state.tracking || !state.paused || state.finished) return;
+    state.paused = false;
+    setStatus("Tracking is on", "live");
+    startWatch();
+    requestWakeLock();
+    refreshStageButtons();
+    prepareAndSend("resumed");
+  });
+  $("btn-stop").addEventListener("click", function(){
+    if(!state.tracking || state.finished) return;
+    state.tracking = false;
+    state.paused = false;
+    stopWatch();
+    releaseWakeLock();
+    setStatus("Tracking stopped", "stopped");
+    $("btn-activate").classList.remove("hidden");
+    $("btn-activate").textContent = "Restart tracking";
+    refreshStageButtons();
+    prepareAndSend("stopped");
+  });
+
+  $("btn-send").addEventListener("click", function(){
+    if(state.queue.length > 0 && state.tracking){
+      prepareAndSend("location");
+      $("copy-note").textContent = "Please tap send in your mail app to share this location update.";
+    } else if(state.lastUpdate){
+      openEmail(state.lastUpdate);
+    }
+  });
+  $("btn-copy").addEventListener("click", function(){
+    var update = state.queue.length > 0 ? buildUpdate("location") : state.lastUpdate;
+    if(!update) return;
+    var text = JSON.stringify(update, null, 2);
+    function done(){ $("copy-note").textContent = "Update copied. Paste it into an email to " + EMAIL + " with subject " + SUBJECT + "."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ $("copy-note").textContent = "Copy did not work on this browser. Please use Send update by email instead."; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  refreshStageButtons();
+})();
+</script>
+</body>
+</html>
