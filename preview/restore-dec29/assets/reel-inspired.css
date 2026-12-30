@@ -1,0 +1,36 @@
+/* Reel inspired preview layer, Dec 30 2026.
+   Adapted ideas: app filter chips, featured photo cards, floating phone dock,
+   brand accent presets. Approved UI, forms and video background unchanged. */
+:root{--br-accent:#9db637;--br-accent-2:#5dafd4}
+html[data-br-accent="harbour"]{--br-accent:#5dafd4;--br-accent-2:#0d2f45}
+html[data-br-accent="lime"]{--br-accent:#d9f08a;--br-accent-2:#9db637}
+html[data-br-accent="navy"]{--br-accent:#0d2f45;--br-accent-2:#5dafd4}
+.br-scroll-progress{background:linear-gradient(90deg,var(--br-accent),var(--br-accent-2))}
+/* Filter and topic chips: clear selected pill, smooth press */
+.chip,[data-filter],.learn-chip{transition:transform .18s ease,background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+.chip:active,[data-filter]:active,.learn-chip:active{transform:scale(.96)}
+.chip.active,.chip[aria-pressed="true"],[data-filter].active,.learn-chip.active{background:var(--br-navy)!important;color:#fff!important;border-color:var(--br-navy)!important;box-shadow:0 6px 18px rgba(13,47,69,.18)}
+/* Featured cards: photo zoom inside frame, gentle lift, no layout shift */
+.card,.safety-card{overflow:hidden}
+.card img,.safety-card img{transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+@media(hover:hover) and (pointer:fine){
+ .card:hover,.safety-card:hover{box-shadow:0 14px 34px rgba(13,47,69,.14)}
+ .card:hover img,.safety-card:hover img{transform:scale(1.035)}
+ .br-tilt{transform-style:preserve-3d;will-change:transform}
+}
+/* Phone quick actions become a floating app dock, still hidden over forms by existing JS */
+@media(max-width:760px){
+ .br-sticky-actions{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid rgba(198,220,234,.9);border-radius:999px;padding:8px;box-shadow:0 12px 32px rgba(13,47,69,.18);background:rgba(255,255,255,.94)}
+ .br-sticky-actions .br-act-book{background:var(--br-accent);border-color:var(--br-accent)}
+ body.br-has-sticky{padding-bottom:96px}
+}
+/* Accent preset picker, small and in footer flow */
+.br-accent-picker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px auto 0;max-width:720px;padding:12px 16px;background:#fff;border:1px solid #c6dcea;border-radius:999px;color:#0d2f45;font:700 14px Inter,Arial,sans-serif}
+.br-accent-picker span{margin-right:2px}
+.br-accent-dot{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #c6dcea;cursor:pointer;padding:0}
+.br-accent-dot[aria-pressed="true"]{box-shadow:0 0 0 3px #0d2f45}
+.br-accent-dot[data-accent="classic"]{background:linear-gradient(135deg,#9db637 50%,#5dafd4 50%)}
+.br-accent-dot[data-accent="harbour"]{background:linear-gradient(135deg,#5dafd4 50%,#0d2f45 50%)}
+.br-accent-dot[data-accent="lime"]{background:linear-gradient(135deg,#d9f08a 50%,#9db637 50%)}
+.br-accent-dot[data-accent="navy"]{background:linear-gradient(135deg,#0d2f45 50%,#5dafd4 50%)}
+@media(prefers-reduced-motion:reduce){.card img,.safety-card img,.chip,[data-filter]{transition:none}.card:hover img,.safety-card:hover img{transform:none}}
