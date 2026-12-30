@@ -1,31 +1,324 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuddyRide</title><style>
-*{box-sizing:border-box}body{margin:0;background:#eef7fb;font-family:'Avenir Next','Segoe UI',Inter,Helvetica,Arial,sans-serif;color:#102a43}.wrap{max-width:560px;margin:0 auto;padding:12px 8px 24px}.card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(8,41,74,.2);border:1px solid #d7e8f2}.bar{height:7px;background:linear-gradient(90deg,#7ac74f,#22c3aa,#1ca9c9,#0b4f7c)}header{background:#5da9c5;text-align:center;padding:20px 14px}header h1{color:#fff;margin:0;font-size:30px;letter-spacing:.2px}header p{color:#123a5c;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800}.translate{background:#fff;border-radius:16px;padding:10px;margin-top:12px}.translate label{font-weight:900;color:#065f46;font-size:13px}select{width:100%;margin-top:7px;padding:12px;border-radius:12px;border:2px solid #0a7a63;font-size:16px;font-weight:800;color:#08294a;background:#fff}main{padding:16px}.pill{display:inline-block;background:#e7f8ec;color:#065f46;border:1px solid #6ee7b7;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:800;letter-spacing:1px}h2{color:#08294a;font-size:25px;line-height:1.2;margin:10px 0}.hello{font-size:14px;line-height:1.55;color:#243b53}.panel{background:#a8c256;border:2px solid #5da9c5;box-shadow:0 10px 24px rgba(8,41,74,.10);border-radius:20px;padding:14px;text-align:center;margin:14px 0}.label{font-size:11px;letter-spacing:1.7px;font-weight:900;color:#065f46}.dest{font-weight:900;color:#08294a;margin:8px 0}.btn{display:inline-block;margin:4px;padding:10px 14px;border-radius:999px;border:1px solid #b8d4e8;background:#fff;color:#08294a;text-decoration:none;font-weight:900;font-size:13px;box-shadow:0 3px 9px rgba(8,41,74,.12)}.person{background:#5da9c5;box-shadow:0 8px 20px rgba(8,41,74,.08);border:1px solid #93c5fd;border-top:5px solid #075985;border-radius:20px;padding:14px;text-align:center;margin:12px 0}.person.green{background:#a8c256;border-color:#6ee7b7;border-top-color:#065f46}.role{font-size:10px;letter-spacing:1.7px;font-weight:900;color:#123a5c}.name{font-size:18px;font-weight:900;color:#08294a;margin:6px 0 10px}.actions{display:flex;flex-wrap:wrap;gap:7px}.actions a{transition:transform .15s,box-shadow .15s;flex:1 1 42%;padding:11px 6px;border-radius:14px;border:1px solid #9fc7e8;background:#ffffff;background-color:#ffffff;color:#000000 !important;-webkit-text-fill-color:#000000;border:2px solid #334155;text-decoration:none;font-weight:900;font-size:13px}h3{color:#08294a}.steps li{margin:8px 0;line-height:1.55;font-size:14px}.save{background:#ffffff;box-shadow:0 10px 24px rgba(6,95,70,.12);background:#eef7fb;border:2px solid #5da9c5;border-radius:20px;padding:15px;text-align:center}.save b{color:#08294a}.save .g{color:#065f46;font-weight:900}.delay{background:#ffffff;border:1px solid #b7d9e8;border-left:6px solid #a8c256;border-radius:16px;padding:12px 12px 5px;margin:14px 0}.delay h3{margin:0;font-size:16px}.delay p{margin:3px 0 4px;font-size:12px;color:#475569}.delay-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #e2e8f0}.delay-row:last-child{border-bottom:0}.delay-name{font-weight:900;color:#08294a;font-size:14px}.delay-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}.delay-actions a{background:#fff;color:#000000 !important;-webkit-text-fill-color:#000000;border:1.5px solid #94a3b8;border-radius:999px;padding:7px 8px;text-decoration:none;font-weight:800;font-size:11px;white-space:nowrap}.vol{background:#a8c256;text-align:center;border:1px solid #6ee7b7;border-radius:18px;padding:14px}.vol a{background:#065f46;color:#fff}footer{text-align:center;padding:16px}.foot{background:#5da9c5;padding:12px;text-align:center;font-size:12px;color:#0c3a5a}
-</style></head><body><div class="wrap"><div class="card"><div class="bar"></div><header><h1>BuddyRide</h1><p id="tagline"></p><div class="translate"><label id="tlabel" for="lang">🌐 Translate</label><select id="lang" aria-label="Translate"><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option><option value="zh">ZH</option><option value="hi">HI</option></select></div></header><main>
-<div style="text-align:center"><span class="pill" id="confirmed"></span><h2 id="welcome"></h2><p class="hello" id="hello"></p></div>
-<section class="panel"><div class="label" id="addcal"></div><div id="calbtns"></div><div class="label" style="color:#9a3412;margin-top:10px" id="destinationL"></div><p class="dest" id="dest"></p><div id="mapbtns"></div></section>
-<div id="people"></div>
-<section><h3 id="pickup"></h3><p id="details" style="line-height:1.7;font-size:14px"></p></section>
-<section><h3 id="what"></h3><ol class="steps" id="steps"></ol></section>
-<section class="save"><b id="save"></b><br><span class="g" id="save2"></span><div id="calbtns2" style="margin-top:10px"></div></section>
-<section class="delay"><h3 id="delay" style="color:#123a5c"></h3><p id="delayhelp"></p><div id="delaypeople"></div></section>
-<section class="vol"><h3 id="vol" style="color:#065f46"></h3><a class="btn" href="https://www.buddyride.org/" id="volbtn"></a></section>
-</main><footer><b id="team" style="color:#08294a"></b><br><a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a> · <a href="https://buddyride.org">buddyride.org</a></footer><div class="foot" id="footer"></div></div></div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BuddyRide email</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f6;color:#16324f;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:14px 10px 28px}
+.card{background:#fff;border:1px solid #d9e2ec;border-radius:20px;overflow:hidden}
+header{background:#08294a;color:#fff;padding:26px 28px 22px}
+.brand{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.brand .ride{color:#c6e265}
+.tagline{margin:8px 0 0;color:#bfe3f7;font-size:15px;line-height:1.5}
+.badge{display:inline-block;margin-top:14px;background:#c6e265;color:#000;font-size:11px;font-weight:900;letter-spacing:1.2px;padding:6px 12px;border-radius:999px;text-transform:uppercase}
+.langs{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+.langs button{appearance:none;border:1.5px solid #fff;background:#fff;color:#000;border-radius:999px;padding:8px 15px;font:inherit;font-size:13px;font-weight:900;cursor:pointer}
+.langs button[aria-pressed="true"]{background:#000;color:#fff;border-color:#000}
+.langs button:focus-visible,a:focus-visible{outline:3px solid #5dafd4;outline-offset:2px}
+main{padding:28px 28px 8px}
+h1{margin:0 0 18px;color:#0a2a4a;font-size:27px;line-height:1.25;letter-spacing:-.015em}
+p{font-size:16px;line-height:1.65;margin:0 0 18px}
+.slots{background:#eaf6c9;border:3px solid #0a2a4a;border-radius:20px;padding:24px 22px;margin:0 0 26px}
+.slots .kicker{font-size:12px;font-weight:900;letter-spacing:1.6px;color:#0a2a4a;margin:0}
+.slots h2{margin:8px 0 12px;color:#0a2a4a;font-size:30px;line-height:1.2}
+.slots .dates{font-size:19px;font-weight:800;color:#0a2a4a;margin-bottom:8px}
+.slots .rule{font-weight:700;margin-bottom:8px}
+.btn{display:inline-block;background:#000;color:#fff!important;padding:15px 28px;border-radius:999px;text-decoration:none;font-weight:800;font-size:16px;margin-top:6px}
+.private{font-size:13px;color:#334155;margin:12px 0 0}
+.details{border-top:1px solid #e2e8f0;margin:6px 0 20px}
+.row{display:flex;gap:16px;padding:11px 0;border-bottom:1px solid #e2e8f0;font-size:16px;line-height:1.5}
+.row b{flex:0 0 38%;color:#0a2a4a}
+.people{display:grid;gap:12px;margin:0 0 20px}
+.person{border:1px solid #d9e2ec;border-radius:16px;padding:16px;background:#fff}
+.person .role{font-size:11px;font-weight:900;letter-spacing:1.4px;color:#475569;text-transform:uppercase}
+.person .name{font-size:19px;font-weight:800;color:#0a2a4a;margin:5px 0 10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions a{border:1.5px solid #334155;color:#000;background:#fff;border-radius:999px;padding:9px 14px;text-decoration:none;font-weight:800;font-size:14px}
+h3{color:#0a2a4a;font-size:20px;margin:24px 0 10px}
+ol{margin:0 0 20px;padding-left:22px}
+li{font-size:16px;line-height:1.6;margin:0 0 10px}
+.signoff p{margin-bottom:4px}
+footer{background:#f4f4f4;padding:28px 24px 24px;text-align:center;color:#666;font-size:13px;line-height:1.65}
+.logoplate{display:inline-block;background:#fff;border-radius:12px;padding:8px 12px}
+.logoplate img{display:block;width:150px;max-width:100%;height:auto}
+.social{margin:16px 0 4px}
+.social a{display:inline-block;margin:0 7px}
+.social img{width:34px;height:34px;border:0;vertical-align:middle}
+footer p{font-size:13px;margin:10px auto 0;max-width:440px}
+footer a{color:#2563eb}
+@media(max-width:480px){.wrap{padding:0 0 18px}.card{border-radius:0;border-left:0;border-right:0}header{padding:24px 20px 20px}main{padding:24px 20px 6px}h1{font-size:25px}.slots{padding:22px 18px}.slots h2{font-size:28px}.row{flex-direction:column;gap:2px}.row b{flex:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card">
+<header>
+<div class="brand">Buddy<span class="ride">Ride</span></div>
+<p class="tagline" id="tagline"></p>
+<span class="badge" id="badge"></span>
+<nav class="langs" id="langs" aria-label="Translate"></nav>
+</header>
+<main id="content"></main>
+<footer id="footer"></footer>
+</div></div>
 <script>
-const T={"en": {"lang": "English", "tagline": "Free airport rides · Settlement guidance", "translate": "Translate", "confirmed": "✓ Pickup confirmed", "welcome": "Welcome in advance to {city}", "hello": "Hello {rider}, your free airport pickup is confirmed. We are looking forward to meeting you.", "addcal": "Add to calendar", "destination": "Destination", "driver": "Driver", "welfare": "Welfare volunteer", "pickup": "Pickup details", "when": "Date and time", "airport": "Airport", "flight": "Flight", "meeting": "Meeting point", "what": "What to do", "steps": ["Message your driver and welfare volunteer on WhatsApp before you travel. Please send any changes there.", "Follow the signs for immigration. Show the officer your passport and study permit approval letter to receive your study permit.", "Connect to the airport Wi-Fi and message your driver.", "Collect your bags, then come to the meeting point."], "save": "Please save the calendar invite as a reminder.", "save2": "Rider, driver and welfare volunteer, please all save it.", "delay": "Is your driver delayed?", "delayhelp": "Contact us and we will help right away.", "vol": "Want to volunteer?", "volbtn": "Volunteer with BuddyRide", "footer": "Free airport rides and settlement guidance for international students coming to Canada and the USA.", "wa": "WhatsApp", "call": "Call", "text": "Text", "email": "Email", "team": "BuddyRide Team"}, "zh": {"lang": "中文（普通话）", "tagline": "免费机场接送 · 安顿指导", "translate": "翻译", "confirmed": "✓ 接机已确认", "welcome": "提前欢迎来到 {city}", "hello": "{rider}，你好！你的免费机场接机已经确认，我们期待与你见面。", "addcal": "添加到日历", "destination": "目的地", "driver": "司机", "welfare": "关怀志愿者", "pickup": "接机详情", "when": "日期和时间", "airport": "机场", "flight": "航班", "meeting": "集合地点", "what": "你需要做什么", "steps": ["出发前请通过 WhatsApp 联系你的司机和关怀志愿者。如有任何变更，请在那里告知他们。", "请跟随移民检查的指示牌。向官员出示你的护照和学习许可批准信，以便领取学习许可。", "连接机场 Wi-Fi，并给司机发消息。", "领取行李后，前往集合地点。"], "save": "请将日历邀请保存为提醒。", "save2": "乘客、司机和关怀志愿者，请大家都保存。", "delay": "你的司机迟到了吗？", "delayhelp": "请联系我们，我们会立即提供帮助。", "vol": "想成为志愿者吗？", "volbtn": "加入 BuddyRide 志愿者团队", "footer": "为前往加拿大和美国的国际学生提供免费机场接送和安顿指导。", "wa": "WhatsApp", "call": "打电话", "text": "发短信", "email": "发邮件", "team": "BuddyRide 团队"}, "hi": {"lang": "हिन्दी", "tagline": "मुफ़्त एयरपोर्ट पिकअप · बसने में मार्गदर्शन", "translate": "अनुवाद करें", "confirmed": "✓ पिकअप की पुष्टि हो गई है", "welcome": "{city} में आपका अग्रिम स्वागत है", "hello": "नमस्ते {rider}, आपके मुफ़्त एयरपोर्ट पिकअप की पुष्टि हो गई है। हम आपसे मिलने के लिए उत्सुक हैं।", "addcal": "कैलेंडर में जोड़ें", "destination": "गंतव्य", "driver": "ड्राइवर", "welfare": "सहायता स्वयंसेवक", "pickup": "पिकअप का विवरण", "when": "तारीख़ और समय", "airport": "एयरपोर्ट", "flight": "फ़्लाइट", "meeting": "मिलने की जगह", "what": "आपको क्या करना है", "steps": ["यात्रा से पहले अपने ड्राइवर और सहायता स्वयंसेवक को WhatsApp पर संदेश भेजें। कोई भी बदलाव हो तो वहीं बताएँ।", "इमिग्रेशन के संकेतों का पालन करें। अपना स्टडी परमिट प्राप्त करने के लिए अधिकारी को अपना पासपोर्ट और स्टडी परमिट स्वीकृति पत्र दिखाएँ।", "एयरपोर्ट Wi-Fi से जुड़ें और अपने ड्राइवर को संदेश भेजें।", "अपना सामान लें और फिर मिलने की जगह पर आएँ।"], "save": "कृपया कैलेंडर निमंत्रण को रिमाइंडर के रूप में सेव करें।", "save2": "यात्री, ड्राइवर और सहायता स्वयंसेवक, कृपया सभी इसे सेव करें।", "delay": "क्या आपके ड्राइवर को देर हो रही है?", "delayhelp": "हमसे संपर्क करें, हम तुरंत मदद करेंगे।", "vol": "क्या आप स्वयंसेवक बनना चाहते हैं?", "volbtn": "BuddyRide के साथ स्वयंसेवा करें", "footer": "कनाडा और अमेरिका आने वाले अंतरराष्ट्रीय छात्रों के लिए मुफ़्त एयरपोर्ट पिकअप और बसने में मार्गदर्शन।", "wa": "WhatsApp", "call": "कॉल करें", "text": "टेक्स्ट भेजें", "email": "ईमेल करें", "team": "BuddyRide टीम"}, "es": {"lang": "Español", "tagline": "Recogida gratuita en el aeropuerto · Orientación para instalarte", "translate": "Traducir", "confirmed": "✓ Recogida confirmada", "welcome": "Te damos la bienvenida anticipada a {city}", "hello": "Hola, {rider}: tu recogida gratuita en el aeropuerto está confirmada. Esperamos verte pronto.", "addcal": "Añadir al calendario", "destination": "Destino", "driver": "Conductor", "welfare": "Voluntario de apoyo", "pickup": "Detalles de la recogida", "when": "Fecha y hora", "airport": "Aeropuerto", "flight": "Vuelo", "meeting": "Punto de encuentro", "what": "Qué debes hacer", "steps": ["Escribe por WhatsApp a tu conductor y a tu voluntario de apoyo antes de viajar. Comunícales allí cualquier cambio.", "Sigue las señales de inmigración. Muestra al oficial tu pasaporte y tu carta de aprobación del permiso de estudio para recibir tu permiso de estudio.", "Conéctate al Wi-Fi del aeropuerto y escribe a tu conductor.", "Recoge tu equipaje y dirígete al punto de encuentro."], "save": "Guarda la invitación de calendario como recordatorio.", "save2": "Pasajero, conductor y voluntario de apoyo: guárdenla todos, por favor.", "delay": "¿Tu conductor se está retrasando?", "delayhelp": "Contáctanos y te ayudaremos de inmediato.", "vol": "¿Quieres ser voluntario?", "volbtn": "Haz voluntariado con BuddyRide", "footer": "Recogida gratuita en el aeropuerto y orientación para instalarse, para estudiantes internacionales que vienen a Canadá y Estados Unidos.", "wa": "WhatsApp", "call": "Llamar", "text": "Enviar texto", "email": "Correo electrónico", "team": "Equipo de BuddyRide"}, "fr": {"lang": "Français", "tagline": "Prise en charge gratuite à l’aéroport · Aide à l’installation", "translate": "Traduire", "confirmed": "✓ Prise en charge confirmée", "welcome": "Bienvenue à l’avance à {city}", "hello": "Bonjour {rider}, ta prise en charge gratuite à l’aéroport est confirmée. Nous avons hâte de te rencontrer.", "addcal": "Ajouter au calendrier", "destination": "Destination", "driver": "Conducteur", "welfare": "Bénévole de soutien", "pickup": "Détails de la prise en charge", "when": "Date et heure", "airport": "Aéroport", "flight": "Vol", "meeting": "Point de rencontre", "what": "Ce que tu dois faire", "steps": ["Écris sur WhatsApp à ton conducteur et à ton bénévole de soutien avant ton voyage. Communique-leur tout changement à cet endroit.", "Suis les panneaux de l’immigration. Présente ton passeport et ta lettre d’approbation du permis d’études à l’agent pour recevoir ton permis d’études.", "Connecte-toi au Wi-Fi de l’aéroport et écris à ton conducteur.", "Récupère tes bagages, puis rends-toi au point de rencontre."], "save": "Enregistre l’invitation de calendrier comme rappel.", "save2": "Passager, conducteur et bénévole de soutien, enregistrez-la tous, s’il vous plaît.", "delay": "Ton conducteur est-il en retard ?", "delayhelp": "Contacte-nous et nous t’aiderons tout de suite.", "vol": "Tu veux devenir bénévole ?", "volbtn": "Faire du bénévolat avec BuddyRide", "footer": "Prise en charge gratuite à l’aéroport et aide à l’installation pour les étudiants internationaux qui viennent au Canada et aux États-Unis.", "wa": "WhatsApp", "call": "Appeler", "text": "Envoyer un texto", "email": "Courriel", "team": "Équipe BuddyRide"}};
-const q=new URLSearchParams(location.hash.slice(1));
-const D={rider:q.get('rider')||'[Rider]',city:q.get('city')||'[City]',driver:q.get('driver')||'[Driver]',welfare:q.get('welfare')||'[Welfare]',when:q.get('when')||'[Date, time]',airport:q.get('airport')||'[Airport]',flight:q.get('flight')||'[Flight]',meeting:q.get('meeting')||'[Meeting point]',dest:q.get('dest')||'[Destination]',dd:q.get('dd')||'',wd:q.get('wd')||'',cd:q.get('cd')||'',gcal:q.get('gcal')||'#',ocal:q.get('ocal')||'#'};
-function person(name,role,digits,email,t,green){let a='';if(digits)a+=`<a href="https://wa.me/${digits}">💬 ${t.wa}</a><a href="tel:+${digits}">📞 ${t.call}</a><a href="sms:+${digits}">✉️ ${t.text}</a>`;if(email)a+=`<a href="mailto:${email}">📧 ${t.email}</a>`;return `<div class="person ${green?'green':''}"><div class="role">${role}</div><div class="name">${name}</div><div class="actions">${a}</div></div>`}
-function render(code){const t=T[code]||T.en;document.documentElement.lang=code;document.getElementById('lang').value=code;
-const set=(id,v)=>document.getElementById(id).textContent=v;
-set('tagline',t.tagline);set('tlabel','🌐 '+t.translate);set('confirmed',t.confirmed);set('welcome',t.welcome.replace('{city}',D.city));set('hello',t.hello.replace('{rider}',D.rider));set('addcal',t.addcal.toUpperCase());set('destinationL',t.destination.toUpperCase());set('dest',D.dest);set('pickup',t.pickup);set('what',t.what);set('save',t.save);set('save2',t.save2);set('delay',t.delay);set('delayhelp',t.delayhelp);set('vol',t.vol);set('volbtn',t.volbtn);set('team',t.team);set('footer',t.footer);
-const cal=`<a class="btn" href="${D.gcal}">📅 Google</a><a class="btn" href="${D.ocal}">📅 Outlook</a>`;document.getElementById('calbtns').innerHTML=cal;document.getElementById('calbtns2').innerHTML=cal;
-const mq=encodeURIComponent(D.dest);document.getElementById('mapbtns').innerHTML=`<a class="btn" href="https://maps.apple.com/?q=${mq}">🗺️ Apple Maps</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${mq}">🗺️ Google Maps</a>`;
-document.getElementById('people').innerHTML=person(D.driver,t.driver.toUpperCase(),D.dd,'',t,false)+person(D.welfare,t.welfare.toUpperCase(),D.wd,'',t,true);
-document.getElementById('details').innerHTML=`<b>${t.when}:</b> <b>${D.when}</b><br><b>${t.airport}:</b> ${D.airport} &nbsp; <b>${t.flight}:</b> ${D.flight}<br><b>${t.meeting}:</b> ${D.meeting}<br><b>${t.destination}:</b> ${D.dest}`;
-document.getElementById('steps').innerHTML=t.steps.map(s=>`<li>${s}</li>`).join('');
-function delayRow(name,digits){let a='';if(digits)a+=`<a href="https://wa.me/${digits}">💬 ${t.wa}</a>`;return `<div class="delay-row"><div class="delay-name">${name}</div><div class="delay-actions">${a}</div></div>`}
-document.getElementById('delaypeople').innerHTML=delayRow('Donald',D.dond||'')+delayRow('Raphael','15146380643')+delayRow('Cephas',D.cd);
-q.set('lang',code);history.replaceState(null,'','#'+q.toString());}
-document.getElementById('lang').addEventListener('change',e=>render(e.target.value));
-render(q.get('lang')||'en');
-</script></body></html>
+"use strict";
+/* BuddyRide email Translate page.
+   Personal details arrive only in the URL fragment after #.
+   Nothing personal is stored in this published page. */
+const q = new URLSearchParams(location.hash.slice(1));
+const pick = (...keys) => { for (const k of keys) { const v = q.get(k); if (v) return v; } return ""; };
+const D = {
+  kind: (pick("kind") || "confirmation").toLowerCase(),
+  name: pick("name","rider","volunteer"),
+  city: pick("city"),
+  driver: pick("driver"),
+  welfare: pick("welfare"),
+  when: pick("when","date","datetime"),
+  airport: pick("airport"),
+  flight: pick("flight"),
+  meeting: pick("meeting","meetingPoint"),
+  dest: pick("dest","destination","address"),
+  choose: pick("choose","link","url"),
+  dd: pick("dd","driverPhone","driverDigits"),
+  wd: pick("wd","welfarePhone","welfareDigits"),
+  gcal: pick("gcal"), ocal: pick("ocal")
+};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => { try { const x = new URL(u); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
+const digits = s => String(s || "").replace(/\D/g, "");
+const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] || "");
+
+const T = {
+en:{tagline:"Free airport rides and settlement guidance",hello:"Hello {name},",
+ availBadge:"Winter 2027 availability",availTitle:"Thank you for standing with BuddyRide, please choose your Winter 2027 dates",
+ slotsKicker:"WINTER 2027 PROJECT",slotsTitle:"Choose your volunteer slots",slotsDates:"Dec 10, 2026 to Jan 31, 2027",
+ slotsRule:"Main portfolio required. Second portfolio optional.",
+ slotsAuto:"New rides will be automatically assigned based on the slots you select.",
+ slotsBtn:"Choose your volunteer slots",slotsPrivate:"This button opens your private link, just for you.",
+ availBody:["Thank you. Thank you for every ride you have given, every student you have welcomed, and every hour of your time and heart you have poured into BuddyRide. Because you stood with us, students landing in a new country felt at home from day one. We appreciate you deeply, and we do not take you for granted.",
+ "Now the Winter 2027 Project is up and running: 100+ free airport pickups plus settlement guidance for international students coming to Canada. We want to streamline the assignment of tasks and rides by knowing our volunteers' availabilities, so the right task reaches the right volunteer at the right time, no student is left waiting, and no volunteer is overloaded.",
+ "We need your hands again this winter. Please stand with us again, and please choose your Winter 2027 dates so we can plan around you with confidence.",
+ "The portfolios are Driver; Welfare, Welcome and Settlement Guidance; Communications and Social Media; Creative Design and Media; Operations and Logistics; Finance and Fundraising; Outreach and People; and Web and Tech Development. Student welcome and community events sit with Welfare, partnership and recruitment events sit with Outreach.",
+ "New rides will be automatically assigned to you based on the slots you select, your city, and your portfolio, so please choose dates you can truly stand by. Matching tasks, including one major weekly task for your role, will also come to you from your slots, rotating fairly each week so nobody is overloaded. You will still accept or reject each offer first. Nothing is final without you.",
+ "This is your private link, just for you. Please fill today if you can, so no student is left waiting and no volunteer is stretched thin, and update anytime from this same private link whenever your dates change.",
+ "Thank you for standing with BuddyRide, and with every student who will land this winter. We appreciate you, we are grateful for you, and we are counting on you."],
+ gratitude:"With gratitude,",cephas:"Cephas Amoah",cephasRole:"Volunteer Coordinator, BuddyRide",
+ confBadge:"Pickup confirmed",confTitle:"Your BuddyRide pickup is confirmed",
+ confIntro:"Your free airport pickup is confirmed. We are looking forward to meeting you.",
+ remBadge:"Pickup reminder",remTitle:"Reminder: your BuddyRide pickup",
+ remIntro:"This is a friendly reminder about your free airport pickup. Your driver and welfare volunteer are ready for you.",
+ landedBadge:"Flight landed",landedTitle:"Have you landed?",
+ landedIntro:"Welcome. Please call your driver first, then message on WhatsApp if needed, so you can meet without delay.",
+ welcomeBadge:"Settlement guidance",welcomeTitle:"Welcome to {city}, {name}. Your first week checklist",
+ welcomeTitleNoCity:"Welcome, {name}. Your first week checklist",
+ welcomeIntro:"We are glad you arrived safely. Here is your first week checklist to help you settle in step by step.",
+ details:"Pickup details",when:"Date and time",airport:"Airport",flight:"Flight",meeting:"Meeting point",destination:"Destination",
+ driver:"Driver",welfare:"Welfare volunteer",call:"Call",whatsapp:"WhatsApp",text:"Text",
+ what:"What to do",steps:["Message your driver and welfare volunteer on WhatsApp before you travel. Please send any changes there.","Follow the signs for immigration. Show the officer your passport and study permit approval letter to receive your study permit.","Connect to the airport Wi-Fi and message your driver.","Collect your bags, then come to the meeting point."],
+ landedSteps:["Call your driver first.","If you cannot reach your driver, message on WhatsApp.","Stay at the agreed meeting point and keep your phone on."],
+ checklist:["Housing and documents: keep your passport, study permit and housing details safe.","University: check in with your school and confirm your enrolment and student card.","Phone: compare student plans and choose coverage that works at home and school.","Bank: compare student bank accounts before you open one.","SIN and Service Canada: apply for your Social Insurance Number and keep it private.","Transit and winter: learn your bus or train route and dress warmly for winter.","Health: learn where to get care and when to call 911 in a true emergency.","Groceries and community: find nearby groceries and connect with your community."],
+ whyTeam:"You are receiving this email because you are part of the BuddyRide team.",
+ whyRider:"You are receiving this email because you requested a BuddyRide pickup or settlement guidance.",
+ questions:'Questions? Reply to <a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a> or visit <a href="https://www.buddyride.org/">buddyride.org</a>.',
+ copyright:'Copyright 2026 BuddyRide | <a href="https://www.buddyride.org/">buddyride.org</a>',
+ unsubscribe:'<a href="mailto:buddyrideinc@gmail.com?subject=Unsubscribe%20or%20manage%20preferences">Unsubscribe or manage preferences</a>'},
+fr:{tagline:"Prise en charge gratuite à l'aéroport et aide à l'installation",hello:"Bonjour {name},",
+ availBadge:"Disponibilités hiver 2027",availTitle:"Merci de soutenir BuddyRide, choisis tes dates pour l'hiver 2027",
+ slotsKicker:"PROJET HIVER 2027",slotsTitle:"Choisis tes créneaux de bénévolat",slotsDates:"10 déc. 2026 au 31 janv. 2027",
+ slotsRule:"Portefeuille principal requis. Deuxième portefeuille facultatif.",
+ slotsAuto:"Les nouvelles courses seront attribuées automatiquement selon les créneaux que tu choisis.",
+ slotsBtn:"Choisis tes créneaux de bénévolat",slotsPrivate:"Ce bouton ouvre ton lien privé, rien que pour toi.",
+ availBody:["Merci. Merci pour chaque course, chaque étudiant accueilli et chaque heure de ton temps et de ton cœur offerts à BuddyRide. Grâce à toi, les étudiants qui arrivent dans un nouveau pays se sont sentis chez eux dès le premier jour. Nous t'apprécions profondément et nous ne te tenons jamais pour acquis.",
+ "Le projet Hiver 2027 est maintenant en cours : plus de 100 prises en charge gratuites à l'aéroport et une aide à l'installation pour les étudiants internationaux qui viennent au Canada. Nous voulons simplifier l'attribution des tâches et des courses en connaissant les disponibilités de nos bénévoles, pour que la bonne tâche arrive au bon bénévole au bon moment, qu'aucun étudiant n'attende et qu'aucun bénévole ne soit surchargé.",
+ "Nous avons encore besoin de toi cet hiver. Soutiens-nous encore et choisis tes dates pour l'hiver 2027 afin que nous puissions planifier avec confiance.",
+ "Les portefeuilles sont : Conducteur; Bien-être, accueil et aide à l'installation; Communications et médias sociaux; Design créatif et médias; Opérations et logistique; Finances et collecte de fonds; Rayonnement et personnes; et Développement web et techno.",
+ "Les nouvelles courses te seront attribuées automatiquement selon tes créneaux, ta ville et ton portefeuille, alors choisis des dates que tu peux vraiment respecter. Tu pourras toujours accepter ou refuser chaque offre d'abord. Rien n'est final sans toi.",
+ "Ceci est ton lien privé, rien que pour toi. Remplis-le aujourd'hui si tu peux, et mets-le à jour en tout temps avec ce même lien quand tes dates changent.",
+ "Merci de soutenir BuddyRide et chaque étudiant qui arrivera cet hiver. Nous t'apprécions, nous te sommes reconnaissants et nous comptons sur toi."],
+ gratitude:"Avec gratitude,",cephas:"Cephas Amoah",cephasRole:"Coordonnateur des bénévoles, BuddyRide",
+ confBadge:"Prise en charge confirmée",confTitle:"Ta prise en charge BuddyRide est confirmée",
+ confIntro:"Ta prise en charge gratuite à l'aéroport est confirmée. Nous avons hâte de te rencontrer.",
+ remBadge:"Rappel de prise en charge",remTitle:"Rappel : ta prise en charge BuddyRide",
+ remIntro:"Petit rappel amical au sujet de ta prise en charge gratuite à l'aéroport. Ton conducteur et ton bénévole de soutien sont prêts.",
+ landedBadge:"Vol atterri",landedTitle:"Es-tu arrivé ?",
+ landedIntro:"Bienvenue. Appelle d'abord ton conducteur, puis écris sur WhatsApp au besoin, pour vous retrouver sans délai.",
+ welcomeBadge:"Aide à l'installation",welcomeTitle:"Bienvenue à {city}, {name}. Ta liste de la première semaine",
+ welcomeTitleNoCity:"Bienvenue, {name}. Ta liste de la première semaine",
+ welcomeIntro:"Nous sommes heureux que tu sois arrivé en sécurité. Voici ta liste de la première semaine, étape par étape.",
+ details:"Détails de la prise en charge",when:"Date et heure",airport:"Aéroport",flight:"Vol",meeting:"Point de rencontre",destination:"Destination",
+ driver:"Conducteur",welfare:"Bénévole de soutien",call:"Appeler",whatsapp:"WhatsApp",text:"Texto",
+ what:"Ce que tu dois faire",steps:["Écris sur WhatsApp à ton conducteur et à ton bénévole de soutien avant ton voyage. Communique-leur tout changement là.","Suis les panneaux de l'immigration. Présente ton passeport et ta lettre d'approbation du permis d'études à l'agent pour recevoir ton permis d'études.","Connecte-toi au Wi-Fi de l'aéroport et écris à ton conducteur.","Récupère tes bagages, puis rends-toi au point de rencontre."],
+ landedSteps:["Appelle d'abord ton conducteur.","Si tu ne peux pas le joindre, écris sur WhatsApp.","Reste au point de rencontre convenu et garde ton téléphone allumé."],
+ checklist:["Logement et documents : garde ton passeport, ton permis d'études et tes détails de logement en sécurité.","Université : présente-toi à ton école et confirme ton inscription et ta carte d'étudiant.","Téléphone : compare les forfaits étudiants et choisis une couverture qui fonctionne à la maison et à l'école.","Banque : compare les comptes étudiants avant d'en ouvrir un.","NAS et Service Canada : demande ton numéro d'assurance sociale et garde-le privé.","Transport et hiver : apprends ton trajet et habille-toi chaudement.","Santé : apprends où recevoir des soins et quand appeler le 911 en vraie urgence.","Épicerie et communauté : trouve les épiceries près de chez toi et connecte-toi à ta communauté."],
+ whyTeam:"Tu reçois ce courriel parce que tu fais partie de l'équipe BuddyRide.",
+ whyRider:"Tu reçois ce courriel parce que tu as demandé une prise en charge ou une aide à l'installation BuddyRide.",
+ questions:'Des questions ? Réponds à <a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a> ou visite <a href="https://www.buddyride.org/">buddyride.org</a>.',
+ copyright:'Copyright 2026 BuddyRide | <a href="https://www.buddyride.org/">buddyride.org</a>',
+ unsubscribe:'<a href="mailto:buddyrideinc@gmail.com?subject=Unsubscribe%20or%20manage%20preferences">Se désabonner ou gérer les préférences</a>'},
+es:{tagline:"Recogida gratuita en el aeropuerto y orientación para instalarte",hello:"Hola, {name}:",
+ availBadge:"Disponibilidad invierno 2027",availTitle:"Gracias por apoyar a BuddyRide, elige tus fechas de invierno 2027",
+ slotsKicker:"PROYECTO INVIERNO 2027",slotsTitle:"Elige tus horarios de voluntariado",slotsDates:"10 dic. 2026 al 31 ene. 2027",
+ slotsRule:"Cartera principal obligatoria. Segunda cartera opcional.",
+ slotsAuto:"Los nuevos viajes se asignarán automáticamente según los horarios que elijas.",
+ slotsBtn:"Elige tus horarios de voluntariado",slotsPrivate:"Este botón abre tu enlace privado, solo para ti.",
+ availBody:["Gracias. Gracias por cada viaje, cada estudiante recibido y cada hora de tu tiempo y tu corazón entregados a BuddyRide. Gracias a ti, los estudiantes que llegan a un país nuevo se sintieron en casa desde el primer día. Te apreciamos profundamente y nunca te damos por sentado.",
+ "El Proyecto Invierno 2027 ya está en marcha: más de 100 recogidas gratuitas en el aeropuerto y orientación para instalarse para estudiantes internacionales que vienen a Canadá. Queremos agilizar la asignación de tareas y viajes conociendo la disponibilidad de nuestros voluntarios, para que la tarea correcta llegue al voluntario correcto en el momento correcto, ningún estudiante espere y ningún voluntario se sobrecargue.",
+ "Necesitamos tus manos otra vez este invierno. Apóyanos de nuevo y elige tus fechas de invierno 2027 para que podamos planificar con confianza.",
+ "Las carteras son: Conductor; Bienestar, bienvenida y orientación; Comunicaciones y redes sociales; Diseño creativo y medios; Operaciones y logística; Finanzas y recaudación; Alcance y personas; y Desarrollo web y tecnología.",
+ "Los nuevos viajes se te asignarán automáticamente según tus horarios, tu ciudad y tu cartera, así que elige fechas que realmente puedas cumplir. Siempre podrás aceptar o rechazar cada oferta primero. Nada es final sin ti.",
+ "Este es tu enlace privado, solo para ti. Complétalo hoy si puedes y actualízalo en cualquier momento con este mismo enlace cuando cambien tus fechas.",
+ "Gracias por apoyar a BuddyRide y a cada estudiante que llegará este invierno. Te apreciamos, estamos agradecidos y contamos contigo."],
+ gratitude:"Con gratitud,",cephas:"Cephas Amoah",cephasRole:"Coordinador de voluntarios, BuddyRide",
+ confBadge:"Recogida confirmada",confTitle:"Tu recogida BuddyRide está confirmada",
+ confIntro:"Tu recogida gratuita en el aeropuerto está confirmada. Esperamos verte pronto.",
+ remBadge:"Recordatorio de recogida",remTitle:"Recordatorio: tu recogida BuddyRide",
+ remIntro:"Un recordatorio amable sobre tu recogida gratuita en el aeropuerto. Tu conductor y tu voluntario de apoyo están listos.",
+ landedBadge:"Vuelo aterrizado",landedTitle:"¿Ya aterrizaste?",
+ landedIntro:"Bienvenido. Llama primero a tu conductor y luego escribe por WhatsApp si hace falta, para encontrarse sin demora.",
+ welcomeBadge:"Orientación para instalarte",welcomeTitle:"Bienvenido a {city}, {name}. Tu lista de la primera semana",
+ welcomeTitleNoCity:"Bienvenido, {name}. Tu lista de la primera semana",
+ welcomeIntro:"Nos alegra que hayas llegado bien. Aquí está tu lista de la primera semana, paso a paso.",
+ details:"Detalles de la recogida",when:"Fecha y hora",airport:"Aeropuerto",flight:"Vuelo",meeting:"Punto de encuentro",destination:"Destino",
+ driver:"Conductor",welfare:"Voluntario de apoyo",call:"Llamar",whatsapp:"WhatsApp",text:"Mensaje",
+ what:"Qué debes hacer",steps:["Escribe por WhatsApp a tu conductor y a tu voluntario de apoyo antes de viajar. Comunícales allí cualquier cambio.","Sigue las señales de inmigración. Muestra al oficial tu pasaporte y tu carta de aprobación del permiso de estudio para recibir tu permiso.","Conéctate al Wi-Fi del aeropuerto y escribe a tu conductor.","Recoge tu equipaje y dirígete al punto de encuentro."],
+ landedSteps:["Llama primero a tu conductor.","Si no puedes comunicarte, escribe por WhatsApp.","Quédate en el punto de encuentro acordado y mantén tu teléfono encendido."],
+ checklist:["Vivienda y documentos: guarda tu pasaporte, permiso de estudio y datos de vivienda en un lugar seguro.","Universidad: regístrate en tu escuela y confirma tu inscripción y tarjeta de estudiante.","Teléfono: compara planes para estudiantes y elige cobertura que funcione en casa y en la escuela.","Banco: compara cuentas para estudiantes antes de abrir una.","SIN y Service Canada: solicita tu número de seguro social y mantenlo privado.","Transporte e invierno: aprende tu ruta y vístete abrigado.","Salud: aprende dónde recibir atención y cuándo llamar al 911 en una emergencia real.","Compras y comunidad: encuentra tiendas cercanas y conéctate con tu comunidad."],
+ whyTeam:"Recibes este correo porque formas parte del equipo BuddyRide.",
+ whyRider:"Recibes este correo porque solicitaste una recogida u orientación de BuddyRide.",
+ questions:'¿Preguntas? Responde a <a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a> o visita <a href="https://www.buddyride.org/">buddyride.org</a>.',
+ copyright:'Copyright 2026 BuddyRide | <a href="https://www.buddyride.org/">buddyride.org</a>',
+ unsubscribe:'<a href="mailto:buddyrideinc@gmail.com?subject=Unsubscribe%20or%20manage%20preferences">Cancelar suscripción o gestionar preferencias</a>'},
+zh:{tagline:"免费机场接送和安顿指导",hello:"{name}，你好：",
+ availBadge:"2027 冬季可用时间",availTitle:"感谢你支持 BuddyRide，请选择你的 2027 冬季日期",
+ slotsKicker:"2027 冬季项目",slotsTitle:"选择你的志愿者时段",slotsDates:"2026年12月10日至2027年1月31日",
+ slotsRule:"必须选择主要职责。可以选择第二职责（可选）。",
+ slotsAuto:"新的接送任务将根据你选择的时段自动分配。",
+ slotsBtn:"选择你的志愿者时段",slotsPrivate:"此按钮打开你的私人链接，仅供你使用。",
+ availBody:["谢谢你。感谢你每一次接送、每一次欢迎学生，以及你为 BuddyRide 付出的每一小时时间和心意。因为有你，刚到新国家的学生从第一天就感到像在家一样。我们非常珍惜你，绝不会把你视为理所当然。",
+ "2027 冬季项目现已启动：为来加拿大的国际学生提供 100 多次免费机场接送和安顿指导。我们希望通过了解志愿者的可用时间来简化任务和接送的分配，让合适的任务在合适的时间交给合适的志愿者，不让学生等待，也不让志愿者过载。",
+ "这个冬天我们再次需要你的帮助。请再次与我们站在一起，选择你的 2027 冬季日期，让我们能有信心地计划。",
+ "职责包括：司机；关怀、欢迎和安顿指导；传播和社交媒体；创意设计和媒体；运营和后勤；财务和筹款；外展和人员；以及网站和技术开发。",
+ "新的接送任务将根据你的时段、城市和职责自动分配给你，所以请选择你真正能遵守的日期。你仍然可以先接受或拒绝每个邀请。没有你的确认，任何事情都不会最终确定。",
+ "这是你的私人链接，仅供你使用。如果可以，请今天填写；日期变化时，随时用同一链接更新。",
+ "感谢你支持 BuddyRide 和这个冬天将抵达的每一位学生。我们珍惜你，感谢你，并依靠你。"],
+ gratitude:"满怀感激，",cephas:"Cephas Amoah",cephasRole:"BuddyRide 志愿者协调员",
+ confBadge:"接机已确认",confTitle:"你的 BuddyRide 接机已确认",
+ confIntro:"你的免费机场接机已确认。我们期待与你见面。",
+ remBadge:"接机提醒",remTitle:"提醒：你的 BuddyRide 接机",
+ remIntro:"这是关于你免费机场接机的友好提醒。你的司机和关怀志愿者已准备好。",
+ landedBadge:"航班已降落",landedTitle:"你已经降落了吗？",
+ landedIntro:"欢迎你。请先打电话给司机，如有需要再发 WhatsApp，以便及时见面。",
+ welcomeBadge:"安顿指导",welcomeTitle:"欢迎来到 {city}，{name}。你的第一周清单",
+ welcomeTitleNoCity:"欢迎你，{name}。你的第一周清单",
+ welcomeIntro:"很高兴你平安抵达。这是你的第一周清单，帮助你一步步安顿下来。",
+ details:"接机详情",when:"日期和时间",airport:"机场",flight:"航班",meeting:"集合地点",destination:"目的地",
+ driver:"司机",welfare:"关怀志愿者",call:"打电话",whatsapp:"WhatsApp",text:"发短信",
+ what:"你需要做什么",steps:["出发前请通过 WhatsApp 联系司机和关怀志愿者。如有变更，请在那里告知。","跟随移民检查指示牌。向官员出示护照和学习许可批准信，以领取学习许可。","连接机场 Wi-Fi，并给司机发消息。","领取行李后，前往集合地点。"],
+ landedSteps:["先打电话给司机。","如果联系不上，请发 WhatsApp。","留在约定的集合地点，并保持手机开机。"],
+ checklist:["住房和文件：妥善保管护照、学习许可和住房信息。","大学：到学校报到，确认注册和学生卡。","电话：比较学生套餐，选择在家和学校都好用的覆盖。","银行：开户前比较学生银行账户。","SIN 和 Service Canada：申请社会保险号并保密。","交通和冬季：熟悉路线，冬天穿暖和。","健康：了解就医地点，以及真正紧急时拨打 911。","购物和社区：找到附近的杂货店，并与社区联系。"],
+ whyTeam:"你收到此邮件是因为你是 BuddyRide 团队的一员。",
+ whyRider:"你收到此邮件是因为你申请了 BuddyRide 接送或安顿指导。",
+ questions:'有问题？回复 <a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a> 或访问 <a href="https://www.buddyride.org/">buddyride.org</a>。',
+ copyright:'Copyright 2026 BuddyRide | <a href="https://www.buddyride.org/">buddyride.org</a>',
+ unsubscribe:'<a href="mailto:buddyrideinc@gmail.com?subject=Unsubscribe%20or%20manage%20preferences">退订或管理偏好</a>'},
+hi:{tagline:"मुफ़्त एयरपोर्ट पिकअप और बसने में मार्गदर्शन",hello:"नमस्ते {name},",
+ availBadge:"सर्दी 2027 उपलब्धता",availTitle:"BuddyRide के साथ खड़े होने के लिए धन्यवाद, अपनी सर्दी 2027 तारीख़ें चुनें",
+ slotsKicker:"सर्दी 2027 परियोजना",slotsTitle:"अपने स्वयंसेवक स्लॉट चुनें",slotsDates:"10 दिसंबर 2026 से 31 जनवरी 2027",
+ slotsRule:"मुख्य पोर्टफ़ोलियो आवश्यक है। दूसरा पोर्टफ़ोलियो वैकल्पिक है।",
+ slotsAuto:"नई राइड आपके चुने हुए स्लॉट के आधार पर अपने आप सौंपी जाएँगी।",
+ slotsBtn:"अपने स्वयंसेवक स्लॉट चुनें",slotsPrivate:"यह बटन आपका निजी लिंक खोलता है, केवल आपके लिए।",
+ availBody:["धन्यवाद। हर राइड, हर छात्र के स्वागत और BuddyRide को दिए गए आपके समय और दिल के हर घंटे के लिए धन्यवाद। आपके कारण नए देश में उतरने वाले छात्रों को पहले दिन से घर जैसा महसूस हुआ। हम आपकी गहराई से सराहना करते हैं और आपको कभी हल्के में नहीं लेते।",
+ "सर्दी 2027 परियोजना अब चल रही है: कनाडा आने वाले अंतरराष्ट्रीय छात्रों के लिए 100 से अधिक मुफ़्त एयरपोर्ट पिकअप और बसने में मार्गदर्शन। हम अपने स्वयंसेवकों की उपलब्धता जानकर कार्यों और राइड के आवंटन को सुव्यवस्थित करना चाहते हैं, ताकि सही कार्य सही समय पर सही स्वयंसेवक तक पहुँचे, कोई छात्र प्रतीक्षा न करे और कोई स्वयंसेवक अतिभारित न हो।",
+ "इस सर्दी हमें फिर आपके हाथों की ज़रूरत है। कृपया फिर हमारे साथ खड़े हों और अपनी सर्दी 2027 तारीख़ें चुनें ताकि हम आत्मविश्वास से योजना बना सकें।",
+ "पोर्टफ़ोलियो हैं: ड्राइवर; कल्याण, स्वागत और बसने में मार्गदर्शन; संचार और सोशल मीडिया; क्रिएटिव डिज़ाइन और मीडिया; संचालन और लॉजिस्टिक्स; वित्त और धन जुटाना; आउटरीच और लोग; और वेब और तकनीक विकास।",
+ "नई राइड आपके स्लॉट, शहर और पोर्टफ़ोलियो के आधार पर अपने आप आपको सौंपी जाएँगी, इसलिए ऐसी तारीख़ें चुनें जिन पर आप सच में खड़े रह सकें। आप हर प्रस्ताव को पहले स्वीकार या अस्वीकार कर सकेंगे। आपके बिना कुछ भी अंतिम नहीं है।",
+ "यह आपका निजी लिंक है, केवल आपके लिए। हो सके तो आज भरें, और तारीख़ें बदलने पर इसी लिंक से कभी भी अपडेट करें।",
+ "BuddyRide और इस सर्दी आने वाले हर छात्र के साथ खड़े होने के लिए धन्यवाद। हम आपकी सराहना करते हैं, आभारी हैं और आप पर भरोसा करते हैं।"],
+ gratitude:"कृतज्ञता सहित,",cephas:"Cephas Amoah",cephasRole:"स्वयंसेवक समन्वयक, BuddyRide",
+ confBadge:"पिकअप की पुष्टि",confTitle:"आपके BuddyRide पिकअप की पुष्टि हो गई है",
+ confIntro:"आपके मुफ़्त एयरपोर्ट पिकअप की पुष्टि हो गई है। हम आपसे मिलने के लिए उत्सुक हैं।",
+ remBadge:"पिकअप अनुस्मारक",remTitle:"अनुस्मारक: आपका BuddyRide पिकअप",
+ remIntro:"यह आपके मुफ़्त एयरपोर्ट पिकअप के बारे में एक दोस्ताना अनुस्मारक है। आपका ड्राइवर और सहायता स्वयंसेवक तैयार हैं।",
+ landedBadge:"फ़्लाइट उतर गई",landedTitle:"क्या आप उतर गए हैं?",
+ landedIntro:"स्वागत है। कृपया पहले अपने ड्राइवर को कॉल करें, फिर ज़रूरत हो तो WhatsApp करें, ताकि बिना देर मिल सकें।",
+ welcomeBadge:"बसने में मार्गदर्शन",welcomeTitle:"{city} में स्वागत है, {name}। आपकी पहली सप्ताह सूची",
+ welcomeTitleNoCity:"स्वागत है, {name}। आपकी पहली सप्ताह सूची",
+ welcomeIntro:"हमें खुशी है कि आप सुरक्षित पहुँच गए। यह आपकी पहली सप्ताह सूची है, कदम दर कदम।",
+ details:"पिकअप विवरण",when:"तारीख़ और समय",airport:"एयरपोर्ट",flight:"फ़्लाइट",meeting:"मिलने की जगह",destination:"गंतव्य",
+ driver:"ड्राइवर",welfare:"सहायता स्वयंसेवक",call:"कॉल करें",whatsapp:"WhatsApp",text:"टेक्स्ट",
+ what:"आपको क्या करना है",steps:["यात्रा से पहले ड्राइवर और सहायता स्वयंसेवक को WhatsApp करें। कोई बदलाव हो तो वहीं बताएँ।","इमिग्रेशन के संकेतों का पालन करें। स्टडी परमिट पाने के लिए अधिकारी को पासपोर्ट और स्वीकृति पत्र दिखाएँ।","एयरपोर्ट Wi-Fi से जुड़ें और ड्राइवर को संदेश भेजें।","सामान लें और मिलने की जगह पर आएँ।"],
+ landedSteps:["पहले ड्राइवर को कॉल करें।","संपर्क न हो तो WhatsApp करें।","तय मिलने की जगह पर रहें और फ़ोन चालू रखें।"],
+ checklist:["आवास और दस्तावेज़: पासपोर्ट, स्टडी परमिट और आवास विवरण सुरक्षित रखें।","विश्वविद्यालय: स्कूल में रिपोर्ट करें और नामांकन व छात्र कार्ड की पुष्टि करें।","फ़ोन: छात्र योजनाओं की तुलना करें और घर व स्कूल में काम करने वाला कवरेज चुनें।","बैंक: खाता खोलने से पहले छात्र खातों की तुलना करें।","SIN और Service Canada: सामाजिक बीमा नंबर के लिए आवेदन करें और उसे निजी रखें।","परिवहन और सर्दी: अपना मार्ग सीखें और गर्म कपड़े पहनें।","स्वास्थ्य: जानें कि देखभाल कहाँ मिलेगी और असली आपात स्थिति में 911 कब कॉल करें।","किराना और समुदाय: पास की दुकानें खोजें और अपने समुदाय से जुड़ें।"],
+ whyTeam:"आपको यह ईमेल इसलिए मिला क्योंकि आप BuddyRide टीम का हिस्सा हैं।",
+ whyRider:"आपको यह ईमेल इसलिए मिला क्योंकि आपने BuddyRide पिकअप या मार्गदर्शन का अनुरोध किया था।",
+ questions:'प्रश्न? <a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a> पर उत्तर दें या <a href="https://www.buddyride.org/">buddyride.org</a> देखें।',
+ copyright:'Copyright 2026 BuddyRide | <a href="https://www.buddyride.org/">buddyride.org</a>',
+ unsubscribe:'<a href="mailto:buddyrideinc@gmail.com?subject=Unsubscribe%20or%20manage%20preferences">सदस्यता रद्द करें या प्राथमिकताएँ प्रबंधित करें</a>'}
+};
+
+const LANGS = [["en","EN"],["fr","FR"],["es","ES"],["zh","ZH"],["hi","HI"]];
+function person(name, role, phone, t){
+  if(!name) return "";
+  const d = digits(phone);
+  const actions = d ? `<div class="actions"><a href="tel:+${d}">${esc(t.call)}</a><a href="https://wa.me/${d}">${esc(t.whatsapp)}</a><a href="sms:+${d}">${esc(t.text)}</a></div>` : "";
+  return `<section class="person"><div class="role">${esc(role)}</div><div class="name">${esc(name)}</div>${actions}</section>`;
+}
+function detailRows(t){
+  const rows = [[t.when,D.when],[t.airport,D.airport],[t.flight,D.flight],[t.meeting,D.meeting],[t.destination,D.dest]]
+    .filter(([,v]) => v).map(([k,v]) => `<div class="row"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("");
+  return rows ? `<h3>${esc(t.details)}</h3><div class="details">${rows}</div>` : "";
+}
+function footer(t, why){
+  const social = [["Instagram","instagram","https://www.instagram.com/buddyrideinc/"],["TikTok","tiktok","https://www.tiktok.com/@buddyrideinc"],["Facebook","facebook","https://www.facebook.com/buddyrideinc"],["LinkedIn","linkedin","https://www.linkedin.com/company/buddyrideinc"],["YouTube","youtube","https://www.youtube.com/@BuddyRideInc"]]
+    .map(([n,f,u]) => `<a href="${u}" title="${n}" aria-label="${n}"><img src="https://raphaid.github.io/buddyrideinc/operations/email-assets/icon-${f}.png" alt="${n}"></a>`).join("");
+  return `<div class="logoplate"><img src="https://raphaid.github.io/buddyrideinc/operations/email-assets/buddyride-logo-original.jpg" alt="BuddyRide"></div>
+  <div class="social">${social}</div><p>${esc(why)}</p><p>${t.questions}</p><p>${t.copyright}</p><p>${t.unsubscribe}</p>`;
+}
+function render(code){
+  const t = T[code] || T.en;
+  document.documentElement.lang = code;
+  document.getElementById("tagline").textContent = t.tagline;
+  document.getElementById("langs").innerHTML = LANGS.map(([c,label]) =>
+    `<button type="button" data-lang="${c}" aria-pressed="${c===code}">${label}</button>`).join("");
+  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+    q.set("lang", b.dataset.lang); history.replaceState(null,"","#"+q.toString()); render(b.dataset.lang);
+  }));
+  const name = D.name || "friend";
+  let badge, title, body, why = t.whyRider;
+  if(D.kind === "availability"){
+    badge = t.availBadge; title = t.availTitle; why = t.whyTeam;
+    const choose = safeUrl(D.choose);
+    body = `<p>${esc(fill(t.hello,{name}))}</p>
+    <section class="slots"><p class="kicker">${esc(t.slotsKicker)}</p><h2>${esc(t.slotsTitle)}</h2>
+    <p class="dates">${esc(t.slotsDates)}</p><p class="rule">${esc(t.slotsRule)}</p><p>${esc(t.slotsAuto)}</p>
+    ${choose ? `<a class="btn" href="${esc(choose)}">${esc(t.slotsBtn)}</a><p class="private">${esc(t.slotsPrivate)}</p>` : ""}</section>
+    ${t.availBody.map(p => `<p>${esc(p)}</p>`).join("")}
+    <div class="signoff"><p>${esc(t.gratitude)}</p><p><b>${esc(t.cephas)}</b></p><p>${esc(t.cephasRole)}</p></div>`;
+  } else if(D.kind === "welcome"){
+    badge = t.welcomeBadge;
+    title = fill(D.city ? t.welcomeTitle : t.welcomeTitleNoCity, {city:D.city, name});
+    body = `<p>${esc(t.welcomeIntro)}</p><ol>${t.checklist.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`;
+  } else {
+    const landed = D.kind === "landed", reminder = D.kind === "reminder";
+    badge = landed ? t.landedBadge : reminder ? t.remBadge : t.confBadge;
+    title = landed ? t.landedTitle : reminder ? t.remTitle : t.confTitle;
+    const intro = landed ? t.landedIntro : reminder ? t.remIntro : t.confIntro;
+    const steps = landed ? t.landedSteps : t.steps;
+    body = `<p>${esc(fill(t.hello,{name}))}</p><p>${esc(intro)}</p>
+    <div class="people">${person(D.driver,t.driver,D.dd,t)}${person(D.welfare,t.welfare,D.wd,t)}</div>
+    ${detailRows(t)}<h3>${esc(t.what)}</h3><ol>${steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`;
+  }
+  document.title = title + " | BuddyRide";
+  document.getElementById("badge").textContent = badge;
+  document.getElementById("content").innerHTML = `<h1>${esc(title)}</h1>` + body;
+  document.getElementById("footer").innerHTML = footer(t, why);
+}
+render(T[q.get("lang")] ? q.get("lang") : "en");
+</script>
+</body>
+</html>
