@@ -17,6 +17,7 @@
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
+  html,body{overflow-x:hidden}
   body{margin:0;background:#f6f9fa;color:var(--ink);
     font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     letter-spacing:-.01em;line-height:1.5}
@@ -98,6 +99,20 @@
   .timeline li.current .t-now{display:inline}
   .hidden{display:none !important}
   footer{color:var(--muted);font-size:13.5px;text-align:center;padding:6px 10px 0}
+  .route-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .route-btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;
+    border-radius:999px;padding:14px 16px;font-weight:800;text-decoration:none;border:2px solid var(--navy)}
+  .route-google{background:var(--navy);color:#fff}
+  .route-apple{background:#fff;color:var(--navy)}
+  .route-map{display:block;width:100%;max-width:100%;height:340px;border:1px solid var(--line);border-radius:18px;margin-top:14px;background:var(--field)}
+  .consent{display:flex;gap:12px;align-items:flex-start;background:var(--field);border-radius:16px;padding:14px 16px;margin-top:14px}
+  .consent input{width:24px;height:24px;flex:0 0 auto;margin-top:2px;accent-color:var(--green)}
+  .consent label{font-weight:700;color:var(--navy)}
+  .consent .hint{margin:4px 0 0}
+  details.manual{margin-top:14px}
+  details.manual summary{cursor:pointer;font-weight:800;color:var(--navy);padding:10px 2px}
+  .auto-stage{font-size:20px;font-weight:800;color:var(--navy);margin-top:8px}
+  @media (max-width:520px){.route-grid{grid-template-columns:1fr}.route-map{height:300px}}
 </style>
 </head>
 <body>
@@ -125,16 +140,39 @@
         <p>While tracking is on, your location is shared only with the BuddyRide team, your rider
         and the welfare contact for this pickup. It is shared only while tracking is on. You can
         pause or stop at any time, and this link expires at the end of the travel day.</p>
-        <p>Stage taps and GPS points save directly to BuddyRide. No email app opens. The page
-        confirms Saved only after BuddyRide receives the update. If GPS does not work, tap the
-        stage anyway and it still saves without location.</p>
+        <p>One tap on Activate tracking starts GPS and saves directly to BuddyRide. Stages then
+        update automatically by distance: en route, at airport, rider met, heading to destination
+        and arrived. No stage clicks are needed and no email app opens. Manual stage buttons are
+        only an optional override if GPS does not work.</p>
       </div>
 
+      <div class="consent">
+        <input type="checkbox" id="share-pin" checked>
+        <div><label for="share-pin">Share my live map pin with the rider and welfare contact</label>
+        <p class="hint">On: rider and welfare see your stage, last update and a live map pin while tracking is on.
+        Off: they see stage and last update only, no pin. You can change this anytime.</p></div>
+      </div>
       <button class="btn-activate" id="btn-activate" type="button">Activate tracking</button>
       <div class="activation-banner" id="activation-banner" role="status" aria-live="polite"></div>
       <button class="btn-send" id="btn-send" type="button">Save update now</button>
       <button class="btn-copy" id="btn-copy" type="button">Retry saved updates</button>
       <p class="hint" id="copy-note" aria-live="polite"></p>
+    </div>
+
+    <div class="card" id="route-card">
+      <h2>Directions: current location, airport, destination</h2>
+      <p class="sub">Step 1: tap Activate tracking above. Step 2: open directions.
+      The route goes from your current location to the pickup airport, then to the final destination.</p>
+      <div class="route-grid">
+        <a class="route-btn route-google" id="route-google" href="#" target="_blank" rel="noopener">Google Maps route</a>
+        <a class="route-btn route-apple" id="route-apple" href="#" target="_blank" rel="noopener">Apple Maps route</a>
+      </div>
+      <iframe class="route-map" id="route-map" title="Route map: current location to airport to destination"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <p class="hint">Google Maps cannot send your location back to BuddyRide, so this page does the tracking.
+      On iPhone, browser GPS may pause while the Maps app is in front. Return to this page to refresh
+      and save, or use the route map above and keep this page open. Stages still update automatically
+      whenever this page gets a GPS fix.</p>
     </div>
 
     <div class="card" id="status-card">
@@ -144,10 +182,12 @@
         <div class="stat"><div class="k">Last update</div><div class="v" id="stat-updated">Not yet</div></div>
         <div class="stat"><div class="k">Location</div><div class="v" id="stat-coords">Not yet</div></div>
         <div class="stat"><div class="k">Points queued</div><div class="v" id="stat-queued">0</div></div>
+        <div class="stat"><div class="k">Automatic stage</div><div class="v" id="stat-stage">Booked</div></div>
+        <div class="stat"><div class="k">Distance</div><div class="v" id="stat-distance">Waiting for GPS</div></div>
       </div>
       <p class="hint">Keep this page open while you drive. Your screen will try to stay awake.
-      GPS points save automatically about every minute or 100 metres. Stage taps save immediately,
-      even when GPS is denied or unavailable.</p>
+      GPS points and automatic stage changes save directly, about every minute or 100 metres.
+      No stage clicks are needed.</p>
       <div class="notice" id="gps-diagnostics" aria-live="polite">GPS check will appear here after you tap Activate tracking or a stage.</div>
       <div class="controls">
         <button id="btn-pause" type="button">Pause</button>
@@ -157,9 +197,15 @@
     </div>
 
     <div class="card" id="stage-card">
-      <h2>Pickup stages</h2>
-      <p class="sub">Tap each stage as you reach it. The stage saves automatically, with GPS if available and without GPS if not.</p>
-      <div class="stage-list" id="stage-list"></div>
+      <h2>Automatic pickup stages</h2>
+      <p class="sub">Stages update by GPS distance to the airport and destination. You do not need to tap them.</p>
+      <div class="auto-stage" id="auto-stage">Booked</div>
+      <p class="hint" id="auto-note">Activate tracking and drive. This page will move the stage for you.</p>
+      <details class="manual">
+        <summary>Manual stage override, optional</summary>
+        <p class="hint">Use only if GPS does not work or a stage is wrong. A manual tap saves immediately.</p>
+        <div class="stage-list" id="stage-list"></div>
+      </details>
     </div>
   </section>
 
@@ -170,10 +216,14 @@
       <p class="sub" id="view-sub">Follow your driver here.</p>
       <div class="chips" id="view-chips"></div>
       <ol class="timeline" id="timeline"></ol>
-      <div class="notice">
-        <p>This page shows the latest stage your driver has sent. It updates as your driver sends
-        each stage, so check back here for the newest status. Your driver shares location only
-        with the BuddyRide team, you and the welfare contact, and only while tracking is on.</p>
+      <div class="notice" id="view-live-note">
+        <p>Live status refreshes automatically every 15 seconds while this page is open.
+        The map pin appears only if your driver consented to share it and tracking is on.</p>
+      </div>
+      <div id="view-map-wrap" class="hidden">
+        <iframe class="route-map" id="view-map" title="Driver live map pin" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <p class="hint"><a id="view-pin-link" href="#" target="_blank" rel="noopener">Open driver pin in Google Maps</a></p>
       </div>
     </div>
   </section>
@@ -245,6 +295,48 @@
     return "booked";
   }
 
+  function numParam(name){
+    var v = parseFloat(p[name]);
+    return isFinite(v) ? v : null;
+  }
+  var pickupLat = numParam("pickupLat"), pickupLon = numParam("pickupLon");
+  var dropoffLat = numParam("dropoffLat"), dropoffLon = numParam("dropoffLon");
+  var viewHash = /^[a-f0-9]{64}$/.test(p.viewHash || "") ? p.viewHash : "";
+  function place(text, lat, lon){
+    if(lat != null && lon != null) return lat + "," + lon;
+    return text || "";
+  }
+  function googleRouteUrl(){
+    var pickup = place(p.pickup, pickupLat, pickupLon);
+    var dropoff = place(p.dropoff, dropoffLat, dropoffLon);
+    if(!pickup && !dropoff) return "https://www.google.com/maps/dir/?api=1&travelmode=driving";
+    var q = "https://www.google.com/maps/dir/?api=1&travelmode=driving";
+    if(dropoff) q += "&destination=" + encodeURIComponent(dropoff);
+    if(pickup) q += "&waypoints=" + encodeURIComponent(pickup);
+    return q;
+  }
+  function applePlace(text, lat, lon){
+    return encodeURIComponent(place(text, lat, lon)).replace(/%20/g, "+");
+  }
+  function appleRouteUrl(){
+    var pickup = applePlace(p.pickup, pickupLat, pickupLon);
+    var dropoff = applePlace(p.dropoff, dropoffLat, dropoffLon);
+    var daddr = pickup && dropoff ? pickup + "+to:" + dropoff : (dropoff || pickup);
+    return "https://maps.apple.com/?saddr=Current+Location&daddr=" + daddr + "&dirflg=d";
+  }
+  function routeEmbedUrl(){
+    var pickup = place(p.pickup, pickupLat, pickupLon);
+    var dropoff = place(p.dropoff, dropoffLat, dropoffLon);
+    if(!pickup && !dropoff) return "";
+    var daddr = pickup && dropoff ? pickup + " to " + dropoff : (dropoff || pickup);
+    return "https://www.google.com/maps?saddr=" + encodeURIComponent("Current Location") +
+      "&daddr=" + encodeURIComponent(daddr) + "&output=embed";
+  }
+  function stageLabel(id){
+    for(var i = 0; i < STAGES.length; i++) if(STAGES[i].id === id) return STAGES[i].label;
+    return "Booked";
+  }
+
   if(token === "TEST") $("test-banner").classList.add("show");
 
   /* ---------- View mode: read only, never asks for location ---------- */
@@ -252,36 +344,68 @@
     $("driver-view").classList.add("hidden");
     $("view-view").classList.remove("hidden");
     $("mode-badge").textContent = "PICKUP STATUS";
-    var stageId = normalizeStage(p.stage);
-    var stageIdx = STAGES.map(function(s){ return s.id; }).indexOf(stageId);
     var dFirst = firstName(driverName);
     if(dFirst) $("view-title").textContent = "Your driver " + dFirst + " is on it";
     if(p.rider) $("view-sub").textContent = "Hi " + firstName(p.rider) + ", follow your pickup here.";
-    var updated = p.updated ? new Date(p.updated) : null;
-    chips($("view-chips"), [
-      ["Driver", dFirst],
-      ["Pickup", p.pickup],
-      ["Drop-off", p.dropoff],
-      ["Date", fmtDate(p.date)],
-      ["Last updated", updated && !isNaN(updated) ? fmtDate(p.updated) + ", " + fmtTime(updated) : ""]
-    ]);
-    var tl = $("timeline");
-    STAGES.forEach(function(s, i){
-      var li = document.createElement("li");
-      if(i < stageIdx) li.className = "done";
-      if(i === stageIdx) li.className = "current";
-      var mark = document.createElement("span");
-      mark.className = "mark";
-      mark.textContent = i < stageIdx ? "\u2713" : String(i + 1);
-      var name = document.createElement("span");
-      name.className = "t-name";
-      name.textContent = s.label;
-      var now = document.createElement("span");
-      now.className = "t-now"; now.textContent = "Now";
-      name.appendChild(now);
-      li.appendChild(mark); li.appendChild(name);
-      tl.appendChild(li);
-    });
+    function renderView(stageId, updatedIso, data){
+      var idx = STAGES.map(function(x){ return x.id; }).indexOf(stageId);
+      var updated = updatedIso ? new Date(updatedIso) : null;
+      $("view-chips").innerHTML = "";
+      chips($("view-chips"), [
+        ["Driver", dFirst],
+        ["Stage", stageLabel(stageId)],
+        ["Pickup", p.pickup],
+        ["Drop-off", p.dropoff],
+        ["Date", fmtDate(p.date)],
+        ["Last updated", updated && !isNaN(updated) ? fmtDate(updatedIso) + ", " + fmtTime(updated) : ""]
+      ]);
+      var tl = $("timeline");
+      tl.innerHTML = "";
+      STAGES.forEach(function(st, i){
+        var li = document.createElement("li");
+        if(i < idx) li.className = "done";
+        if(i === idx) li.className = "current";
+        var mark = document.createElement("span");
+        mark.className = "mark";
+        mark.textContent = i < idx ? "\u2713" : String(i + 1);
+        var name = document.createElement("span");
+        name.className = "t-name";
+        name.textContent = st.label;
+        var now = document.createElement("span");
+        now.className = "t-now"; now.textContent = "Now";
+        name.appendChild(now);
+        li.appendChild(mark); li.appendChild(name);
+        tl.appendChild(li);
+      });
+      var wrap = $("view-map-wrap");
+      if(data && data.sharePin && data.lat != null && data.lon != null){
+        var pin = data.lat + "," + data.lon;
+        $("view-map").src = "https://www.google.com/maps?q=" + encodeURIComponent(pin) + "&z=15&output=embed";
+        $("view-pin-link").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(pin);
+        wrap.classList.remove("hidden");
+      } else {
+        wrap.classList.add("hidden");
+      }
+    }
+    renderView(normalizeStage(p.stage), p.updated, null);
+    if(viewHash){
+      var pollView = function(){
+        fetch(API + "&status=" + encodeURIComponent(viewHash), {cache:"no-store"})
+          .then(function(r){ return r.json(); })
+          .then(function(j){
+            if(j && j.found && j.status){
+              renderView(normalizeStage(j.status.stage), j.status.updatedAt, j.status);
+              $("view-live-note").innerHTML = "<p>Live status updated " +
+                fmtTime(new Date()) + ". Refreshing automatically every 15 seconds. " +
+                (j.status.sharePin ? "Map pin shared by your driver." :
+                  "Your driver is sharing stage only, no map pin.") + "</p>";
+            }
+          })
+          .catch(function(){ /* keep last shown stage */ });
+      };
+      pollView();
+      setInterval(pollView, 15000);
+    }
     return;
   }
 
@@ -294,6 +418,11 @@
     ["Drop-off", p.dropoff],
     ["Date", fmtDate(p.date)]
   ]);
+  $("route-google").href = googleRouteUrl();
+  $("route-apple").href = appleRouteUrl();
+  var embed = routeEmbedUrl();
+  if(embed) $("route-map").src = embed; else $("route-map").classList.add("hidden");
+  if(p.sharePin === "0") $("share-pin").checked = false;
 
   var expired = false;
   if(p.expires){
@@ -314,7 +443,8 @@
     tracking:false, paused:false, finished:false,
     stage:null, watchId:null, wakeLock:null,
     lastPos:null, queue:[], lastQueuedAt:0, lastBatchAt:0,
-    lastUpdate:null, pending:[], saving:false, gpsState:"not_started", permission:"unknown", lastError:""
+    lastUpdate:null, pending:[], saving:false, gpsState:"not_started", permission:"unknown", lastError:"",
+    distPickup:null, distDropoff:null, arrivedFixes:0, lastAuto:false
   };
   try{state.pending=JSON.parse(localStorage.getItem("buddyride-tracking-pending")||"[]");}catch(e){state.pending=[];}
 
@@ -389,6 +519,11 @@
       speed: last ? last.speed : null,
       heading: last ? last.heading : null,
       points: points,
+      viewHash: viewHash,
+      sharePin: !!($("share-pin") && $("share-pin").checked),
+      autoStage: !!state.lastAuto,
+      distancePickupM: state.distPickup == null ? null : Math.round(state.distPickup),
+      distanceDropoffM: state.distDropoff == null ? null : Math.round(state.distDropoff),
       timestamp: now.toISOString(),
       submittedAt: now.toISOString()
     };
@@ -425,7 +560,8 @@
     state.saving=false;refreshSendButton();
     if(!state.pending.length&&state.lastUpdate)$("copy-note").textContent="Saved to BuddyRide at "+fmtTime(new Date())+". No email needed.";
   }
-  function prepareAndSend(event){
+  function prepareAndSend(event, auto){
+    state.lastAuto = !!auto;
     var update=buildUpdate(event);update.clientId=update.submittedAt+"-"+event+"-"+(update.stage||"none");update.gps=state.gpsState;
     state.queue=[];state.lastBatchAt=Date.now();state.pending.push(update);persistPending();
     $("copy-note").textContent="Saving "+(update.stage?update.stage.replace(/_/g," "):event)+" to BuddyRide...";
@@ -440,6 +576,71 @@
       Math.sin(dLon / 2) * Math.sin(dLon / 2);
     return 2 * R * Math.asin(Math.sqrt(h));
   }
+  function fmtDist(m){
+    if(m == null) return "unknown";
+    return m < 1000 ? Math.round(m) + " m" : (m / 1000).toFixed(1) + " km";
+  }
+  function setStage(stageId, auto){
+    var order = DRIVER_STAGES.map(function(x){ return x.id; });
+    if(state.stage && order.indexOf(stageId) < order.indexOf(state.stage)) return false;
+    if(state.stage === stageId) return false;
+    state.stage = stageId;
+    $("stat-stage").textContent = stageLabel(stageId);
+    $("auto-stage").textContent = stageLabel(stageId);
+    if(stageId === "arrived"){
+      state.finished = true;
+      stopWatch();
+      releaseWakeLock();
+      setStatus("Arrived. Tracking stopped", "");
+      refreshStageButtons();
+      prepareAndSend("arrived", auto);
+      $("copy-note").textContent = "Welcome home. Arrived saved automatically. Tracking has stopped.";
+      refreshSendButton();
+      return true;
+    }
+    refreshStageButtons();
+    prepareAndSend("stage", auto);
+    $("copy-note").textContent = (auto ? "Automatic stage: " : "Manual stage: ") +
+      stageLabel(stageId) + ". Saving to BuddyRide.";
+    return true;
+  }
+  function autoStage(pt){
+    if(!state.tracking || state.paused || state.finished) return;
+    if(pickupLat == null || dropoffLat == null){
+      $("auto-note").textContent = "Automatic stage needs pickup and destination coordinates in the link. " +
+        "GPS still saves. Use manual override only if a stage must change now.";
+      return;
+    }
+    state.distPickup = distanceM(pt, {lat:pickupLat, lon:pickupLon});
+    state.distDropoff = distanceM(pt, {lat:dropoffLat, lon:dropoffLon});
+    $("stat-distance").textContent = "Airport " + fmtDist(state.distPickup) +
+      ", destination " + fmtDist(state.distDropoff);
+    if(pt.accuracy != null && pt.accuracy > 750) return;
+    var order = DRIVER_STAGES.map(function(x){ return x.id; });
+    var idx = state.stage ? order.indexOf(state.stage) : -1;
+    if(state.distPickup <= 900 && idx < 1){
+      setStage("at_airport", true);
+      return;
+    }
+    if(idx === 1 && state.distPickup >= 1600 &&
+       (state.distDropoff < state.distPickup || (pt.speed != null && pt.speed > 3))){
+      setStage("rider_met", true);
+      setStage("heading_to_destination", true);
+      return;
+    }
+    if(idx === 2 && state.distPickup >= 1200){
+      setStage("heading_to_destination", true);
+      return;
+    }
+    if(idx >= 3 && state.distDropoff <= 300){
+      state.arrivedFixes++;
+      if(state.distDropoff <= 150 || state.arrivedFixes >= 2){
+        setStage("arrived", true);
+      }
+    } else {
+      state.arrivedFixes = 0;
+    }
+  }
   function onPosition(pos){
     var pt = pointFrom(pos);
     state.lastPos = pt;
@@ -452,7 +653,7 @@
     $("stat-accuracy").textContent = pt.accuracy == null ? "Unknown" : "About " + pt.accuracy + " m";
     $("stat-updated").textContent = fmtTime(new Date(pt.timestamp));
     $("stat-coords").textContent = pt.lat.toFixed(4) + ", " + pt.lon.toFixed(4);
-    state.gpsState="live";state.lastError="";if(!state.paused && !state.finished){ setStatus("Tracking is on, GPS live", "live"); $("activation-banner").textContent="Tracking is ON and GPS is live. Stage: "+(state.stage?state.stage.replace(/_/g," "):"Driver en route")+". Updates save automatically."; } diagnostics(); if(state.tracking&&!state.paused&&state.queue.length&&(now-state.lastBatchAt>=60000||state.queue.length>=2))prepareAndSend("location");
+    state.gpsState="live";state.lastError="";if(!state.paused && !state.finished){ setStatus("Tracking is on, GPS live", "live"); $("activation-banner").textContent="Tracking is ON and GPS is live. Stage: "+(state.stage?state.stage.replace(/_/g," "):"Driver en route")+". Updates save automatically."; } diagnostics(); autoStage(pt); if(state.tracking&&!state.paused&&!state.finished&&state.queue.length&&(now-state.lastBatchAt>=60000||state.queue.length>=2))prepareAndSend("location");
     refreshSendButton();
   }
   function onGeoError(err){
@@ -508,6 +709,8 @@
     state.tracking = true;
     state.paused = false;
     if(!state.stage) state.stage = "en_route";
+    $("stat-stage").textContent = stageLabel(state.stage);
+    $("auto-stage").textContent = stageLabel(state.stage);
     $("btn-activate").textContent = "Tracking is ON";
     $("btn-activate").classList.add("on");
     $("btn-activate").disabled = true;
@@ -584,6 +787,12 @@
     prepareAndSend("stopped");
   });
 
+  $("share-pin").addEventListener("change", function(){
+    if(state.tracking && !state.finished) prepareAndSend("location", false);
+    $("copy-note").textContent = $("share-pin").checked ?
+      "Live map pin sharing is on for rider and welfare." :
+      "Live map pin sharing is off. Rider and welfare see stage only.";
+  });
   $("btn-send").addEventListener("click", function(){
     if(state.pending.length){flushPending();return;}
     if(state.tracking)prepareAndSend(state.queue.length>0?"location":"activated");
