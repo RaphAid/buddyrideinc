@@ -136,6 +136,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background
 .addr-map{margin-top:12px;border-radius:18px;overflow:hidden;border:1px solid #e2e2e2;display:none}
 .addr-map iframe{display:block;width:100%;height:220px;border:0}
 .addr-map a{display:block;padding:10px 14px;background:#f2f2f2;color:#111;font-weight:700;font-size:14px;text-decoration:none}
+.other-skills{margin-top:12px}.other-skills .field-label{margin-bottom:4px}.other-skill-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:stretch;margin-top:10px}.other-skill-remove{border:0;border-radius:18px;background:#f2f2f2;color:#111;font:inherit;font-weight:700;padding:0 16px;cursor:pointer}.other-skill-remove:hover{background:#e7e7e7}.other-skill-add{margin-top:10px}.other-skill-note{margin:8px 2px 0}
 @media(max-width:640px){.addr-grid{grid-template-columns:1fr}}
 @media(max-width:640px){
  main{padding:10px 12px 190px}
@@ -265,7 +266,7 @@ const ROLES=[
 {id:'finance_fundraising',name:'Finance and Fundraising',icon:'calc',tag:'Online',desc:'Track fuel and settlement costs, thank donors, and help grow support for free rides.',task:'Weekly example: reconcile expenses or prepare donor thank-yous.',includes:['Finance','Fundraising'],legacy:['finance','fundraising']},
 {id:'outreach_people',name:'Outreach and People',icon:'people',tag:'Online or in person',desc:'Support volunteers and connect with student groups, churches, universities and partners.',task:'Weekly example: check in with volunteers or contact partner groups.',includes:['Outreach','Partnerships','Human resources','Volunteer support','Outreach and recruitment events'],legacy:['outreach','partnerships','hr','human_resources','outreach_partnerships','people']},
 {id:'web_tech_development',name:'Web and Tech Development',icon:'code',tag:'Online',desc:'Build and improve our website, dashboard and tools so students and volunteers are served well.',task:'Weekly example: ship one page or dashboard improvement.',includes:['Web development','Tech development'],legacy:['tech_web','web','tech']},
-{id:'other',name:'Other',icon:'star',tag:'Tell us more',desc:'Another skill that can help new students settle. The team will review it with you.',task:'Weekly example: agreed with the team.',includes:['Other skill'],legacy:['other']}];
+{id:'other',name:'Other',icon:'star',tag:'Tell us more',desc:'Another skill that can help new students settle. The team will review it with you.',task:'Weekly example: agreed with the team.',includes:['Type your exact skill'],legacy:['other']}];
 const LEGACY_TO_PORTFOLIO={driver:'driver',settlement:'welfare_welcome_settlement',settlement_guidance:'welfare_welcome_settlement',welfare:'welfare_welcome_settlement',welcome:'welfare_welcome_settlement',welfare_welcome:'welfare_welcome_settlement',communications:'communications_social',social_media:'communications_social',translation:'communications_social',graphic_design:'creative_media',photo_video:'creative_media',photography_videography:'creative_media',operations_logistics:'operations_logistics',finance:'finance_fundraising',fundraising:'finance_fundraising',hr:'outreach_people',human_resources:'outreach_people',people:'outreach_people',outreach:'outreach_people',partnerships:'outreach_people',outreach_partnerships:'outreach_people',people_partnerships:'outreach_people',tech_web:'web_tech_development',web:'web_tech_development',tech:'web_tech_development',tech_translation_events:'web_tech_development',other:'other'};
 const LEGACY_NAMES={'driver':'driver','settlement guidance':'welfare_welcome_settlement','settlement':'welfare_welcome_settlement','welfare':'welfare_welcome_settlement','welcome':'welfare_welcome_settlement','welfare and welcome':'welfare_welcome_settlement','communications':'communications_social','social media':'communications_social','translation':'communications_social','graphic design':'creative_media','photography / videography':'creative_media','photography/videography':'creative_media','photography':'creative_media','videography':'creative_media','operations / logistics':'operations_logistics','operations/logistics':'operations_logistics','finance':'finance_fundraising','fundraising':'finance_fundraising','hr':'outreach_people','human resources':'outreach_people','people':'outreach_people','outreach':'outreach_people','partnerships':'outreach_people','outreach / partnerships':'outreach_people','outreach/partnerships':'outreach_people','people and partnerships':'outreach_people','tech / web':'web_tech_development','tech/web':'web_tech_development','web and tech':'web_tech_development','other':'other'};
 const EXPAND_PORTFOLIO={'driver and settlement guidance':['driver','welfare_welcome_settlement'],'driver_settlement':['driver','welfare_welcome_settlement']};
@@ -309,19 +310,20 @@ function toggleRole(id){
  hideError();renderRoles();renderPanels();review();
 }
 
-document.getElementById('otherLink').onclick=()=>toggleRole('other');
+document.getElementById('otherLink').onclick=()=>{const was=selected.includes('other');toggleRole('other');if(!was&&selected.includes('other')){const input=document.querySelector('.role-panel[data-role="other"] .other-skill');if(input){input.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>input.focus(),350)}}};
 const panelState={};
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function dstr(d){return d.toISOString().slice(0,10)}
 function parseD(s){const[a,b,c]=s.split('-').map(Number);return new Date(Date.UTC(a,b-1,c))}
 function fmtDate(s){const d=parseD(s);return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()]+' '+MONTHS[d.getUTCMonth()].slice(0,3)+' '+d.getUTCDate()}
 function allDates(){const out=[];let d=parseD(start);const e=parseD(end);while(d<=e){out.push(dstr(d));d=new Date(d.getTime()+864e5)}return out}
-function ensureState(id){if(!panelState[id])panelState[id]={city:'',online:false,max:2,skills:'',dates:{},defStart:'10:00',defEnd:'12:00',pattern:[6]};return panelState[id]}
+function ensureState(id){if(!panelState[id])panelState[id]={city:'',online:false,max:2,skills:'',otherSkills:[],dates:{},defStart:'10:00',defEnd:'12:00',pattern:[6]};if(!Array.isArray(panelState[id].otherSkills))panelState[id].otherSkills=panelState[id].otherSkills?[panelState[id].otherSkills]:[];return panelState[id]}
+function exactOtherSkills(st){const seen=new Set(),out=[];(st.otherSkills||[]).forEach(v=>String(v||'').split(',').forEach(x=>{const t=x.trim(),k=t.toLowerCase();if(t&&!seen.has(k)){seen.add(k);out.push(t)}}));return out}
 function savePanels(){
  document.querySelectorAll('.role-panel').forEach(sec=>{
   const st=ensureState(sec.dataset.role);
   st.city=sec.querySelector('.city').value;st.online=sec.querySelector('.online').checked;
-  st.max=sec.querySelector('.max').value;st.skills=sec.querySelector('.skills').value;
+  st.max=sec.querySelector('.max').value;st.skills=sec.querySelector('.skills').value;st.otherSkills=[...sec.querySelectorAll('.other-skill')].map(x=>x.value);
   st.defStart=sec.querySelector('.def-start').value||'10:00';st.defEnd=sec.querySelector('.def-end').value||'12:00';
   st.pattern=[...sec.querySelectorAll('.pat:checked')].map(x=>Number(x.value));
   sec.querySelectorAll('.sel-row').forEach(row=>{st.dates[row.dataset.date]={start:row.querySelector('.d-start').value,end:row.querySelector('.d-end').value}});
@@ -345,9 +347,9 @@ function restore(){
  if(data.name)document.getElementById('name').value=data.name;
  if(data.timezone)document.getElementById('timezone').value=data.timezone;
  (data.activities||[]).forEach(a=>{const x=[...actBox.querySelectorAll('input')].find(i=>i.value===a);if(x)x.checked=true});
- Object.entries(data.panelState||{}).forEach(([k,v])=>{expandPortfolio(k).forEach(id=>{if(!panelState[id])panelState[id]=JSON.parse(JSON.stringify(v));else{panelState[id].dates={...(v.dates||{}),...(panelState[id].dates||{})};panelState[id].skills=[panelState[id].skills,v.skills].filter(Boolean).join(' | ')}})});
+ Object.entries(data.panelState||{}).forEach(([k,v])=>{expandPortfolio(k).forEach(id=>{if(!panelState[id])panelState[id]=JSON.parse(JSON.stringify(v));else{panelState[id].dates={...(v.dates||{}),...(panelState[id].dates||{})};panelState[id].skills=[panelState[id].skills,v.skills].filter(Boolean).join(' | ');panelState[id].otherSkills=[...new Set([...(panelState[id].otherSkills||[]),...(Array.isArray(v.otherSkills)?v.otherSkills:[])])]}})});
  // support dashboard roleProfiles prefill
- (data.roleProfiles||[]).forEach(r=>{expandPortfolio(r.portfolio||r.role).forEach(pid=>{if(!selected.includes(pid)&&selected.length<2)selected.push(pid);const st=ensureState(pid);st.city=r.city||'';st.online=!!r.online;st.max=r.maxPerWeek||2;st.skills=r.skills||'';
+ (data.roleProfiles||[]).forEach(r=>{expandPortfolio(r.portfolio||r.role).forEach(pid=>{if(!selected.includes(pid)&&selected.length<2)selected.push(pid);const st=ensureState(pid);st.city=r.city||'';st.online=!!r.online;st.max=r.maxPerWeek||2;st.skills=r.skills||'';st.otherSkills=Array.isArray(r.otherSkills)?r.otherSkills.slice():(r.otherSkill?[r.otherSkill]:st.otherSkills||[]);
   (r.windows||[]).forEach(w=>st.dates[w.date]={start:w.start,end:w.end})})});
  addrRestore(data.address);lastUpdated=data.lastUpdated||data.updatedAt||'';
  return true;
@@ -389,7 +391,10 @@ function renderPanels(){
   '<div class="grid"><div class="field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg></span><div class="field-body"><label>City</label><div class="value-row"><span class="flag-slot"><svg viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" fill="#fff"/><rect width="6" height="17" fill="#d80621"/><rect x="18" width="6" height="17" fill="#d80621"/><path d="M12 3l1 2.2 1.8-1-.7 2.1 2 .4-1.6 1.4 1.2 1.6-2.2-.5-.5 2.3h-2l-.5-2.3-2.2.5 1.2-1.6L7.9 6.7l2-.4-.7-2.1 1.8 1z" fill="#d80621"/></svg></span><input class="city" placeholder="Montreal"></div></div></div>'+
   '<div class="field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L7 20M17 4l-2 16M4 9h17M3 15h17"/></svg></span><div class="field-body"><label>Max tasks per week</label><input class="max" type="number" min="1" max="14" value="2"></div></div></div>'+
   '<label class="check" style="margin-top:12px"><input type="checkbox" class="online"> I can help online</label>'+
-  '<div class="field" style="margin-top:12px"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><div class="field-body"><label>Skills or notes for this role</label><textarea class="skills" rows="2" placeholder="Example: Canva, driving, French, campus tours"></textarea></div></div>'+
+  (id==='other'?'<div class="other-skills"><p class="field-label">Your exact skill, required</p><p class="small other-skill-note">Type the exact skill you are offering. Add another skill, or separate skills with commas.</p>'+
+   (st.otherSkills&&st.otherSkills.length?st.otherSkills:['']).map((skill,n)=>'<div class="other-skill-row"><div class="field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></span><div class="field-body"><label>Type your exact skill'+(n?' '+(n+1):'')+'</label><input class="other-skill" type="text" autocomplete="off" placeholder="Example: Arabic translation, first aid, video editing" value="'+escHtml(skill)+'"></div></div>'+((st.otherSkills||[]).length>1?'<button type="button" class="other-skill-remove" data-skill-index="'+n+'" aria-label="Remove this skill">Remove</button>':'')+'</div>').join('')+
+   '<button type="button" class="secondary-btn other-skill-add">Add another skill</button></div>':'')+
+  '<div class="field" style="margin-top:12px"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><div class="field-body"><label>'+(id==='other'?'Anything else about your skill, Optional':'Skills or notes for this role')+'</label><textarea class="skills" rows="2" placeholder="'+(id==='other'?'Example: experience, tools you use, languages':'Example: Canva, driving, French, campus tours')+'"></textarea></div></div>'+
   '<h3>Choose every date you can help as '+r.name+'</h3>'+
   '<p class="small">Tap dates on the calendar. Add all dates across '+project+' that fit your life. You can update anytime with this same link.</p>'+
   '<div class="count">'+dates.length+' date'+(dates.length===1?'':'s')+' chosen for '+r.name+'</div>'+
@@ -430,6 +435,9 @@ function renderPanels(){
    rerender()});
   sec.querySelectorAll('.remove-date').forEach(b=>b.onclick=()=>{savePanels();delete ensureState(id).dates[b.closest('.sel-row').dataset.date];rerender()});
   sec.querySelector('.remove-role').onclick=()=>toggleRole(id);
+  const addSkill=sec.querySelector('.other-skill-add');
+  if(addSkill)addSkill.onclick=()=>{savePanels();ensureState(id).otherSkills.push('');renderPanels();review();const inputs=document.querySelectorAll('.role-panel[data-role="other"] .other-skill');const last=inputs[inputs.length-1];if(last){last.scrollIntoView({behavior:'smooth',block:'center'});last.focus()}};
+  sec.querySelectorAll('.other-skill-remove').forEach(b=>b.onclick=()=>{savePanels();ensureState(id).otherSkills.splice(Number(b.dataset.skillIndex),1);if(!ensureState(id).otherSkills.length)ensureState(id).otherSkills=[''];renderPanels();review()});
   const mp=sec.querySelector('.make-primary');
   if(mp)mp.onclick=()=>{savePanels();selected=[selected[1],selected[0]];renderRoles();renderPanels();review()};
   sec.addEventListener('input',()=>{paintCityFlags(sec.parentNode||document);savePanels();review()});sec.addEventListener('change',()=>{savePanels();review()});
@@ -441,7 +449,8 @@ function collect(){
  const roleProfiles=selected.map(id=>{
   const st=ensureState(id);
   const windows=Object.keys(st.dates).sort().map(date=>({date,start:st.dates[date].start,end:st.dates[date].end}));
-  return {role:id,portfolio:id,portfolioName:byId[id].name,legacyRoles:byId[id].legacy,city:(st.city||'').trim(),online:!!st.online,skills:(st.skills||'').trim(),
+  const otherSkills=id==='other'?exactOtherSkills(st):[];
+  return {role:id,portfolio:id,portfolioName:byId[id].name,legacyRoles:byId[id].legacy,city:(st.city||'').trim(),online:!!st.online,otherSkills,otherSkill:otherSkills.join(', '),skills:[otherSkills.join(', '),(st.skills||'').trim()].filter(Boolean).join(' | '),
    maxPerWeek:Number(st.max||2),dates:windows.map(w=>w.date),windows};
  });
  const activities=[...actBox.querySelectorAll('input:checked')].map(x=>x.value);
@@ -449,7 +458,7 @@ function collect(){
   name:document.getElementById('name').value.trim(),nameMatched:!!matchedVolunteer,matchedVolunteer:matchedVolunteer||null,
   timezone:document.getElementById('timezone').value,
   primaryRole:selected[0]||'',secondaryRole:selected[1]||'',primaryPortfolio:selected[0]||'',secondaryPortfolio:selected[1]||'',portfolios:selected.slice(),
-  roles:selected.slice(),roleProfiles,activities,
+  roles:selected.slice(),roleProfiles,otherSkills:roleProfiles.flatMap(r=>r.otherSkills||[]),activities,
   windows:roleProfiles.flatMap(r=>r.windows),
   maxPerWeek:roleProfiles.length?Math.max(...roleProfiles.map(r=>r.maxPerWeek),1):0,
   address:addrValue(),city:roleProfiles[0]?.city||addrValue().city||'',online:roleProfiles.some(r=>r.online),
@@ -462,6 +471,7 @@ function validate(d){
  if(!d.name)return 'Please add your name.';
  for(let i=0;i<d.roleProfiles.length;i++){
   const r=d.roleProfiles[i];
+  if(r.role==='other'&&!(r.otherSkills||[]).length)return 'Type your exact skill for Other. This is required when Other is selected.';
   if(!r.windows.length)return i===0?'Choose at least one date for your primary portfolio. Choose every date you can help during '+project+'.':'Choose at least one date for your second portfolio, or remove it.';
   for(const w of r.windows){
    if(w.date<start||w.date>end)return 'Dates must be inside '+project+' ('+start+' to '+end+').';
@@ -482,6 +492,7 @@ function review(){
   '<b>Primary portfolio required.</b><br><span class="small">Choose your main portfolio first.</span>';
  document.getElementById('review').innerHTML='<pre>'+(d.address&&d.address.formatted?'Address: '+d.address.formatted+'\n\n':'')+(d.roleProfiles.length?d.roleProfiles.map((r,i)=>
   (i===0?'Primary portfolio (required): ':'Second portfolio (optional): ')+byId[r.role].name+' · '+(r.city||'City not set')+(r.online?' · Online':'')+
+  (r.otherSkills&&r.otherSkills.length?'\nExact skill: '+escHtml(r.otherSkills.join(', ')):'')+
   '\n'+(r.windows.length+' dates chosen: '+r.windows.map(w=>w.date+' '+w.start+'-'+w.end).join(', ')||'No dates yet')).join('\n\n'):'No portfolio chosen yet. Choose your main portfolio first.')+'</pre>';
  return d;
 }
@@ -677,7 +688,7 @@ function submissionText(d){
 }
 function confirmSubmit(){
  const d=review(),err=validate(d);
- if(err){showError(err);if(!d.primaryRole)document.getElementById('rolesSection').scrollIntoView({behavior:'smooth'});return}
+ if(err){showError(err);const exact=document.querySelector('.role-panel[data-role="other"] .other-skill');if(err.includes('exact skill')&&exact){exact.scrollIntoView({behavior:'smooth',block:'center'});exact.focus()}else if(!d.primaryRole)document.getElementById('rolesSection').scrollIntoView({behavior:'smooth'});return}
  hideError();lastUpdated=new Date().toISOString();savePanels();persist();
  const subject='BUDDYRIDE_AVAILABILITY_SUBMISSION '+project+' '+d.name;
  location.href='mailto:buddyrideinc@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(submissionText(d));
@@ -686,7 +697,7 @@ function confirmSubmit(){
 document.getElementById('confirm').onclick=confirmSubmit;
 document.getElementById('stickyConfirm').onclick=()=>{
  const d=review(),err=validate(d);
- if(err){showError(err);return}
+ if(err){showError(err);const exact=document.querySelector('.role-panel[data-role="other"] .other-skill');if(err.includes('exact skill')&&exact){exact.scrollIntoView({behavior:'smooth',block:'center'});exact.focus()}return}
  document.getElementById('reviewSection').scrollIntoView({behavior:'smooth'});
 };
 document.getElementById('copy').onclick=async()=>{
