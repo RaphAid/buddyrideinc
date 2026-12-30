@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>BuddyRide trip cost form</title>
+<title>BuddyRide trip details form</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -112,15 +112,15 @@
 <main>
   <header>
     <div class="logo">Buddy<span>Ride</span></div>
-    <div class="badge">TRIP COST</div>
+    <div class="badge" id="badge">TRIP DETAILS</div>
   </header>
 
-  <div class="test-banner" id="testBanner" role="status">TEST link. This is a practice form, please do not send it as a real trip cost.</div>
+  <div class="test-banner" id="testBanner" role="status">TEST link. This is a practice form, please do not send it as a real submission.</div>
 
   <form id="costForm" novalidate>
     <section class="card">
-      <h1 id="greeting">Trip cost form</h1>
-      <p class="sub" id="intro">Tell us what this trip cost you, so BuddyRide can record it and pay you back where that applies. It takes about two minutes.</p>
+      <h1 id="greeting">Trip details</h1>
+      <p class="sub" id="intro">One quick step, then BuddyRide does the rest.</p>
       <div class="chips" id="tripChips"></div>
       <div class="grid">
         <div>
@@ -130,7 +130,7 @@
         </div>
         <div>
           <label for="role">Your role on this trip</label>
-          <select id="role">
+          <select id="role" disabled aria-readonly="true">
             <option value="driver">Driver</option>
             <option value="welfare">Welfare volunteer</option>
           </select>
@@ -139,9 +139,9 @@
       <div class="notice" id="linkNotice" hidden>This link is missing its private trip details. Please open the exact link BuddyRide sent you, then fill the form from there.</div>
     </section>
 
-    <section class="card">
-      <h2><svg width="21" height="21"><use href="#i-home"/></svg>Where did you start?</h2>
-      <p class="sub">Your start address for this trip, usually home. Type a few letters and pick your address from the map suggestions, or type it in yourself below.</p>
+    <section class="card" id="startSection">
+      <h2><svg width="21" height="21"><use href="#i-home"/></svg>Enter your starting address</h2>
+      <p class="sub">That is all we need from you. Type a few letters and pick your address from the map suggestions, or type it in yourself below. BuddyRide calculates the kilometres and fuel cost ourselves.</p>
       <label for="startSearch">Search your start address</label>
       <div class="search-wrap">
         <div class="field"><svg width="19" height="19"><use href="#i-pin"/></svg>
@@ -188,80 +188,31 @@
       </div>
     </section>
 
-    <section class="card">
-      <h2><svg width="21" height="21"><use href="#i-route"/></svg>Pickup, drop-off and distance</h2>
-      <p class="sub">Check the pickup and drop-off, and change them if the trip went somewhere else. Use the map search so we can estimate the distance for you.</p>
-
-      <label for="pickup">Pickup</label>
-      <div class="search-wrap">
-        <div class="field"><svg width="19" height="19"><use href="#i-pin"/></svg>
-          <input id="pickup" type="text" autocomplete="off" role="combobox" aria-expanded="false"
-                 aria-controls="pickupSuggest" aria-autocomplete="list" placeholder="Airport or pickup address"></div>
-        <div class="suggest" id="pickupSuggest" role="listbox" aria-label="Pickup suggestions"></div>
-      </div>
-      <button type="button" class="find-btn" id="pickupFind">Find pickup on the map</button>
-      <p class="hint" id="pickupStatus"></p>
-
+    <section class="card" id="tripSection">
+      <h2><svg width="21" height="21"><use href="#i-route"/></svg>Your trip</h2>
+      <p class="sub">BuddyRide already has the pickup and drop-off, so these are shown for reference only.</p>
+      <label for="pickup">Pickup airport</label>
+      <div class="field"><svg width="19" height="19"><use href="#i-pin"/></svg>
+        <input id="pickup" type="text" readonly aria-readonly="true"></div>
       <label for="dropoff">Drop-off</label>
-      <div class="search-wrap">
-        <div class="field"><svg width="19" height="19"><use href="#i-flag"/></svg>
-          <input id="dropoff" type="text" autocomplete="off" role="combobox" aria-expanded="false"
-                 aria-controls="dropoffSuggest" aria-autocomplete="list" placeholder="Student address or drop-off place"></div>
-        <div class="suggest" id="dropoffSuggest" role="listbox" aria-label="Drop-off suggestions"></div>
-      </div>
-      <button type="button" class="find-btn" id="dropoffFind">Find drop-off on the map</button>
-      <p class="hint" id="dropoffStatus"></p>
-
-      <div class="grid">
-        <div>
-          <label for="km">Trip distance (km)</label>
-          <div class="field"><svg width="19" height="19"><use href="#i-gauge"/></svg>
-            <input id="km" type="number" min="0" step="0.1" inputmode="decimal" placeholder="0.0"></div>
-        </div>
-        <div>
-          <label for="kmSource">Distance source</label>
-          <input id="kmSource" type="text" readonly value="Map estimate or typed in">
-        </div>
-      </div>
-      <p class="hint" id="estimateHint"></p>
-      <button type="button" class="find-btn" id="useEstimate" hidden>Use the map estimate</button>
-
-      <div class="grid">
-        <div>
-          <label for="odometerStart">Odometer at start (km) <span class="opt">(optional)</span></label>
-          <input id="odometerStart" type="number" min="0" step="0.1" inputmode="decimal" placeholder="For example 84520">
-        </div>
-        <div>
-          <label for="odometerEnd">Odometer at end (km) <span class="opt">(optional)</span></label>
-          <input id="odometerEnd" type="number" min="0" step="0.1" inputmode="decimal" placeholder="For example 84568">
-        </div>
-      </div>
-      <p class="hint" id="odometerHint">If you noted both odometer readings, we work out the distance from them for you.</p>
+      <div class="field"><svg width="19" height="19"><use href="#i-flag"/></svg>
+        <input id="dropoff" type="text" readonly aria-readonly="true"></div>
+      <p class="hint" id="tripNote">No kilometres or costs to enter. BuddyRide works those out from your starting address, the pickup and the drop-off.</p>
     </section>
 
-    <section class="card">
-      <h2><svg width="21" height="21"><use href="#i-receipt"/></svg>What did it cost? (CAD)</h2>
-      <p class="sub">Put 0 or leave blank for anything you did not pay for. Only claim what you actually spent on this trip.</p>
-      <div class="grid costs">
-        <div><label for="costFuel">Fuel</label>
-          <div class="money"><span>$</span><input id="costFuel" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
-        <div><label for="costToll">Tolls</label>
-          <div class="money"><span>$</span><input id="costToll" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
-        <div><label for="costParking">Parking</label>
-          <div class="money"><span>$</span><input id="costParking" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
-        <div><label for="costFood">Food</label>
-          <div class="money"><span>$</span><input id="costFood" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
-        <div><label for="costSettlement">Settlement items</label>
-          <div class="money"><span>$</span><input id="costSettlement" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
-        <div><label for="costOther">Other</label>
-          <div class="money"><span>$</span><input id="costOther" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
+    <section class="card" id="settlementSection">
+      <h2><svg width="21" height="21"><use href="#i-receipt"/></svg>Enter settlement costs (CAD)</h2>
+      <p class="sub">Only settlement items you paid for on this trip. No kilometres to enter, BuddyRide calculates distance and fuel from the driver starting address.</p>
+      <div>
+        <label for="costSettlement">Settlement items total</label>
+        <div class="money"><span>$</span><input id="costSettlement" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
       </div>
-      <label for="notes">Notes <span class="opt">(optional, needed if you claimed Other)</span></label>
-      <textarea id="notes" placeholder="Anything BuddyRide should know, for example what the Other amount was for, or a detour you had to take"></textarea>
+      <label for="notes">Notes <span class="opt">(optional)</span></label>
+      <textarea id="notes" placeholder="What the settlement items were, for example groceries, phone SIM, transit pass"></textarea>
       <label for="receiptNote">Receipt note <span class="opt">(optional)</span></label>
-      <input id="receiptNote" type="text" placeholder="For example: fuel receipt in the email, or no receipt">
+      <input id="receiptNote" type="text" placeholder="For example: receipt in the email, or no receipt">
       <p class="hint">There is no upload on this form. Keep your receipts, and attach a photo of them to the email this form opens, if you have them.</p>
-      <div class="total-bar"><span class="label">Total claimed</span><span class="amount" id="totalAmount">$0.00 CAD</span></div>
+      <div class="total-bar"><span class="label">Settlement total</span><span class="amount" id="totalAmount">$0.00 CAD</span></div>
     </section>
 
     <section class="card">
@@ -270,7 +221,7 @@
       <dl class="review" id="review"></dl>
       <div class="errors" id="errors" role="alert"></div>
       <div class="success" id="success" role="status"></div>
-      <a class="submit" id="submitLink" href="mailto:buddyrideinc@gmail.com">Send trip cost to BuddyRide</a>
+      <a class="submit" id="submitLink" href="mailto:buddyrideinc@gmail.com">Send to BuddyRide</a>
       <button type="button" class="copy" id="copyBtn">Copy the submission instead</button>
       <p class="hint">If your email app does not open, tap Copy, then paste it into an email to buddyrideinc@gmail.com with the subject BUDDYRIDE_TRIP_COST_SUBMISSION.</p>
     </section>
@@ -281,542 +232,235 @@
 
 <script>
 "use strict";
-
-/* ---------- Private link details ----------
-   The trip details ride in the link fragment, after the # sign, so they
-   are never sent to the web server that hosts this page:
-   #cost=TOKEN&ride=RIDEID&role=driver&name=NAME&pickup=TEXT&dropoff=TEXT&date=DATE */
 const params = new URLSearchParams(location.hash.replace(/^#/, ""));
 const trip = {
   token: (params.get("cost") || "").trim(),
   rideId: (params.get("ride") || "").trim(),
-  role: (params.get("role") || "").trim().toLowerCase(),
+  role: (params.get("role") || "").trim().toLowerCase() === "welfare" ? "welfare" : "driver",
   name: (params.get("name") || "").trim(),
   pickup: (params.get("pickup") || "").trim(),
   dropoff: (params.get("dropoff") || "").trim(),
-  date: (params.get("date") || "").trim()
+  date: (params.get("date") || "").trim(),
+  pickupLat: params.get("pickupLat"), pickupLon: params.get("pickupLon"),
+  dropoffLat: params.get("dropoffLat"), dropoffLon: params.get("dropoffLon")
 };
-
 const $ = (id) => document.getElementById(id);
 const els = {};
-["greeting","tripChips","name","role","linkNotice","testBanner","startSearch","startSuggest",
- "startSearchStatus","line1","line2","city","province","postal","country","lat","lon",
- "pickup","pickupSuggest","pickupFind","pickupStatus","dropoff","dropoffSuggest",
- "dropoffFind","dropoffStatus","km","kmSource","estimateHint","useEstimate",
- "odometerStart","odometerEnd","odometerHint","costFuel","costToll","costParking",
- "costFood","costSettlement","costOther","notes","receiptNote","totalAmount","review",
- "errors","success","submitLink","copyBtn","costForm"].forEach((id) => { els[id] = $(id); });
-
-const COST_FIELDS = [
-  ["fuel", "costFuel", "Fuel"], ["toll", "costToll", "Tolls"],
-  ["parking", "costParking", "Parking"], ["food", "costFood", "Food"],
-  ["settlement", "costSettlement", "Settlement items"], ["other", "costOther", "Other"]
-];
-
-/* Map points for the distance estimate. Start comes from the latitude and
-   longitude fields; pickup and drop-off points come from picking a map
-   suggestion for those fields. */
-const points = { start: null, pickup: null, dropoff: null };
-let estimateKm = null;      // straight line legs x 1.25, when points allow
-let estimateLabel = "";
-let kmEditedByHand = false; // once true, estimates stop overwriting the km field
-
-/* ---------- Small helpers ---------- */
+["badge","greeting","intro","tripChips","name","role","linkNotice","testBanner","startSection",
+ "startSearch","startSuggest","startSearchStatus","line1","line2","city","province","postal",
+ "country","lat","lon","pickup","dropoff","tripNote","settlementSection","costSettlement",
+ "notes","receiptNote","totalAmount","review","errors","success","submitLink","copyBtn","costForm"]
+ .forEach((id) => { els[id] = $(id); });
 const money = (n) => "$" + n.toFixed(2) + " CAD";
-const num = (el) => {
-  const v = parseFloat(el.value);
-  return Number.isFinite(v) ? v : null;
-};
+const num = (el) => { const v = parseFloat(el.value); return Number.isFinite(v) ? v : null; };
 const round2 = (n) => Math.round(n * 100) / 100;
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
-  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-function prettyDate(raw) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(raw);
-  if (!m) return raw;
-  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-  return d.toLocaleDateString("en-CA", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
-}
-function roleLabel(role) { return role === "welfare" ? "Welfare volunteer" : "Driver"; }
-
-/* ---------- Fill the page from the private link ---------- */
-function initFromLink() {
-  if (trip.token === "TEST") els.testBanner.classList.add("show");
-  if (!trip.token || !trip.rideId) els.linkNotice.hidden = false;
-  els.name.value = trip.name;
-  els.role.value = trip.role === "welfare" ? "welfare" : "driver";
-  els.pickup.value = trip.pickup;
-  els.dropoff.value = trip.dropoff;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function prettyDate(raw){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(raw);if(!m)return raw;const d=new Date(+m[1],+m[2]-1,+m[3]);return d.toLocaleDateString("en-CA",{weekday:"short",month:"short",day:"numeric",year:"numeric"});}
+function roleLabel(){return trip.role==="welfare"?"Welfare volunteer":"Driver";}
+function init(){
+  if(trip.token==="TEST") els.testBanner.classList.add("show");
+  if(!trip.token||!trip.rideId) els.linkNotice.hidden=false;
+  els.name.value=trip.name; els.role.value=trip.role;
+  els.pickup.value=trip.pickup; els.dropoff.value=trip.dropoff;
+  const driver=trip.role==="driver";
+  els.badge.textContent=driver?"STARTING ADDRESS":"SETTLEMENT COSTS";
+  els.intro.textContent=driver
+    ? "Just your starting address. BuddyRide already has the pickup and drop-off, and we calculate the kilometres and fuel cost ourselves."
+    : "Just the settlement items you paid for. No kilometres to enter, BuddyRide calculates distance and fuel from the driver starting address.";
+  els.startSection.hidden=!driver;
+  els.settlementSection.hidden=driver;
+  els.tripNote.textContent=driver
+    ? "No kilometres or costs to enter. BuddyRide works those out from your starting address, the pickup and the drop-off."
+    : "Pickup and drop-off are already known. Only enter settlement costs below.";
+  els.submitLink.textContent=driver?"Send starting address to BuddyRide":"Send settlement costs to BuddyRide";
   updateGreeting();
 }
-function updateGreeting() {
-  const first = els.name.value.trim().split(/\s+/)[0];
-  els.greeting.textContent = first ? "Hi " + first + ", thanks for the trip" : "Trip cost form";
-  const chips = [];
-  chips.push('<span class="chip">Role: <b>' + esc(roleLabel(els.role.value)) + "</b></span>");
-  if (trip.rideId) chips.push('<span class="chip">Ride: <b>' + esc(trip.rideId) + "</b></span>");
-  if (trip.date) chips.push('<span class="chip">Date: <b>' + esc(prettyDate(trip.date)) + "</b></span>");
-  els.tripChips.innerHTML = chips.join("");
+function updateGreeting(){
+  const first=els.name.value.trim().split(/\s+/)[0];
+  els.greeting.textContent=first?"Hi "+first+", thanks for the trip":"Trip details";
+  const chips=['<span class="chip">Role: <b>'+esc(roleLabel())+"</b></span>"];
+  if(trip.rideId)chips.push('<span class="chip">Ride: <b>'+esc(trip.rideId)+"</b></span>");
+  if(trip.date)chips.push('<span class="chip">Date: <b>'+esc(prettyDate(trip.date))+"</b></span>");
+  els.tripChips.innerHTML=chips.join("");
 }
-
-/* ---------- Map suggestions: Photon first, Nominatim as fallback ---------- */
-function normalizeCountry(code, name) {
-  if (code === "CA") return "Canada";
-  if (code === "US") return "United States";
-  return name || "";
+/* Map suggestions for starting address: Photon first, Nominatim fallback */
+function normalizeCountry(code,name){if(code==="CA")return"Canada";if(code==="US")return"United States";return name||"";}
+function toSuggestion(p){
+  const line1=p.streetLine||p.name||"";
+  const line2=p.streetLine&&p.name&&p.name!==p.streetLine?p.name:"";
+  const detail=[p.city,[p.province,p.postal].filter(Boolean).join(" "),p.country].filter(Boolean).join(", ");
+  const formatted=[p.name,p.streetLine,p.city,[p.province,p.postal].filter(Boolean).join(" "),p.country]
+    .filter((x,i,a)=>x&&a.indexOf(x)===i).join(", ");
+  return{main:p.name&&p.streetLine?p.name+", "+p.streetLine:line1,detail,formatted,line1,line2,
+    city:p.city||"",province:p.province||"",postal:p.postal||"",country:p.country||"",lat:p.lat,lon:p.lon};
 }
-function composeAddress(p) {
-  const provincePostal = [p.province, p.postal].filter(Boolean).join(" ");
-  return [p.name, p.streetLine, p.city, provincePostal, p.country]
-    .filter((part, i, all) => part && all.indexOf(part) === i).join(", ");
-}
-function toSuggestion(p) {
-  const line1 = p.streetLine || p.name || "";
-  const line2 = p.streetLine && p.name && p.name !== p.streetLine ? p.name : "";
-  const detail = [p.city, [p.province, p.postal].filter(Boolean).join(" "), p.country]
-    .filter(Boolean).join(", ");
-  return {
-    main: p.name && p.streetLine ? p.name + ", " + p.streetLine : line1,
-    detail, formatted: composeAddress(p),
-    line1, line2, city: p.city || "", province: p.province || "",
-    postal: p.postal || "", country: p.country || "",
-    lat: p.lat, lon: p.lon
-  };
-}
-async function fetchPhoton(query, signal) {
-  const url = "https://photon.komoot.io/api/?q=" + encodeURIComponent(query) +
-    "&limit=8&lang=en&bbox=-168,18,-52,72";
-  const res = await fetch(url, { signal });
-  if (!res.ok) throw new Error("Photon " + res.status);
-  const data = await res.json();
-  return (data.features || [])
-    .filter((f) => ["CA", "US"].includes((f.properties || {}).countrycode))
-    .map((f) => {
-      const p = f.properties || {};
-      const coords = (f.geometry || {}).coordinates || [];
-      return toSuggestion({
-        name: p.name || "",
-        streetLine: [p.housenumber, p.street].filter(Boolean).join(" "),
-        city: p.city || p.district || p.county || "",
-        province: p.state || "", postal: p.postcode || "",
-        country: normalizeCountry(p.countrycode, p.country),
-        lat: typeof coords[1] === "number" ? coords[1] : null,
-        lon: typeof coords[0] === "number" ? coords[0] : null
-      });
-    });
-}
-async function fetchNominatim(query, signal) {
-  const url = "https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1" +
-    "&limit=6&countrycodes=ca,us&q=" + encodeURIComponent(query);
-  const res = await fetch(url, { signal });
-  if (!res.ok) throw new Error("Nominatim " + res.status);
-  const data = await res.json();
-  return (data || []).map((item) => {
-    const a = item.address || {};
-    return toSuggestion({
-      name: item.name || "",
-      streetLine: [a.house_number, a.road].filter(Boolean).join(" "),
-      city: a.city || a.town || a.village || a.municipality || a.county || "",
-      province: a.state || "", postal: a.postcode || "",
-      country: normalizeCountry((a.country_code || "").toUpperCase(), a.country),
-      lat: parseFloat(item.lat), lon: parseFloat(item.lon)
-    });
+async function fetchPhoton(q,signal){
+  const res=await fetch("https://photon.komoot.io/api/?q="+encodeURIComponent(q)+"&limit=8&lang=en&bbox=-168,18,-52,72",{signal});
+  if(!res.ok)throw new Error("Photon "+res.status);
+  const data=await res.json();
+  return(data.features||[]).filter(f=>["CA","US"].includes((f.properties||{}).countrycode)).map(f=>{
+    const p=f.properties||{},c=(f.geometry||{}).coordinates||[];
+    return toSuggestion({name:p.name||"",streetLine:[p.housenumber,p.street].filter(Boolean).join(" "),
+      city:p.city||p.district||p.county||"",province:p.state||"",postal:p.postcode||"",
+      country:normalizeCountry(p.countrycode,p.country),
+      lat:typeof c[1]==="number"?c[1]:null,lon:typeof c[0]==="number"?c[0]:null});
   });
 }
-async function fetchSuggestions(query, signal) {
-  let results = [];
-  try { results = await fetchPhoton(query, signal); } catch (e) {
-    if (e.name === "AbortError") throw e;
-  }
-  if (!results.length) {
-    try { results = await fetchNominatim(query, signal); } catch (e) {
-      if (e.name === "AbortError") throw e;
-    }
-  }
-  const seen = new Set();
-  return results.filter((r) => {
-    const key = r.formatted.toLowerCase();
-    if (!r.main || seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  }).slice(0, 6);
+async function fetchNominatim(q,signal){
+  const res=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&countrycodes=ca,us&q="+encodeURIComponent(q),{signal});
+  if(!res.ok)throw new Error("Nominatim "+res.status);
+  const data=await res.json();
+  return(data||[]).map(item=>{const a=item.address||{};
+    return toSuggestion({name:item.name||"",streetLine:[a.house_number,a.road].filter(Boolean).join(" "),
+      city:a.city||a.town||a.village||a.municipality||a.county||"",province:a.state||"",postal:a.postcode||"",
+      country:normalizeCountry((a.country_code||"").toUpperCase(),a.country),
+      lat:parseFloat(item.lat),lon:parseFloat(item.lon)});});
 }
-
-/* One autocomplete for each search field. Typing a few letters searches;
-   arrow keys move, Enter picks, Escape closes. Manual typing always works. */
-function attachAutocomplete(input, list, status, onPick, manualHint) {
-  let timer = null, controller = null, sequence = 0, items = [], active = -1;
-
-  function close() {
-    list.classList.remove("open");
-    list.innerHTML = "";
-    input.setAttribute("aria-expanded", "false");
-    active = -1;
+async function fetchSuggestions(q,signal){
+  let r=[];try{r=await fetchPhoton(q,signal);}catch(e){if(e.name==="AbortError")throw e;}
+  if(!r.length){try{r=await fetchNominatim(q,signal);}catch(e){if(e.name==="AbortError")throw e;}}
+  const seen=new Set();
+  return r.filter(x=>{const k=x.formatted.toLowerCase();if(!x.main||seen.has(k))return false;seen.add(k);return true;}).slice(0,6);
+}
+function attachAutocomplete(){
+  const input=els.startSearch,list=els.startSuggest,status=els.startSearchStatus;
+  let timer=null,controller=null,seq=0,items=[],active=-1;
+  const manual="You can type your address in the fields below instead.";
+  function close(){list.classList.remove("open");list.innerHTML="";input.setAttribute("aria-expanded","false");active=-1;}
+  function render(){
+    list.innerHTML=items.map((item,i)=>'<button type="button" role="option" data-index="'+i+'"'+(i===active?' class="active" aria-selected="true"':"")+"><svg width=\"17\" height=\"17\"><use href=\"#i-pin\"/></svg><span><span class=\"main\">"+esc(item.main)+"</span>"+(item.detail?'<span class="detail">'+esc(item.detail)+"</span>":"")+"</span></button>").join("");
+    list.classList.toggle("open",items.length>0);
+    input.setAttribute("aria-expanded",items.length?"true":"false");
+    list.querySelectorAll("button").forEach(btn=>btn.addEventListener("mousedown",e=>{e.preventDefault();pick(items[+btn.dataset.index]);}));
   }
-  function render() {
-    list.innerHTML = items.map((item, i) =>
-      '<button type="button" role="option" data-index="' + i + '"' +
-      (i === active ? ' class="active" aria-selected="true"' : "") + ">" +
-      '<svg width="17" height="17"><use href="#i-pin"/></svg><span>' +
-      '<span class="main">' + esc(item.main) + "</span>" +
-      (item.detail ? '<span class="detail">' + esc(item.detail) + "</span>" : "") +
-      "</span></button>").join("");
-    list.classList.toggle("open", items.length > 0);
-    input.setAttribute("aria-expanded", items.length ? "true" : "false");
-    list.querySelectorAll("button").forEach((btn) => {
-      btn.addEventListener("mousedown", (event) => {
-        event.preventDefault();
-        pick(items[Number(btn.dataset.index)]);
-      });
-    });
-  }
-  function pick(item) {
-    if (!item) return;
-    close();
-    status.textContent = "Map location added. You can still edit the text.";
-    onPick(item);
+  function pick(item){
+    if(!item)return;close();
+    input.value=item.formatted;els.line1.value=item.line1;els.line2.value=item.line2;
+    els.city.value=item.city;els.province.value=item.province;els.postal.value=item.postal;
+    els.country.value=["Canada","United States"].includes(item.country)?item.country:"";
+    els.lat.value=item.lat===null?"":item.lat;els.lon.value=item.lon===null?"":item.lon;
+    status.textContent="Map location added. You can still edit every field below.";
     refresh();
   }
-  async function search(query) {
-    const mine = ++sequence;
-    if (controller) controller.abort();
-    controller = new AbortController();
-    status.textContent = "Searching the map...";
-    try {
-      const found = await fetchSuggestions(query, controller.signal);
-      if (mine !== sequence) return;
-      items = found;
-      active = items.length ? 0 : -1;
-      render();
-      status.textContent = items.length
-        ? "Pick the closest match, or keep typing to narrow it down."
-        : "No map match in Canada or the USA. " + manualHint;
-    } catch (e) {
-      if (e.name === "AbortError" || mine !== sequence) return;
-      items = [];
-      render();
-      status.textContent = "Map search is not answering right now. " + manualHint;
+  async function search(q){
+    const mine=++seq;if(controller)controller.abort();controller=new AbortController();
+    status.textContent="Searching the map...";
+    try{
+      const found=await fetchSuggestions(q,controller.signal);
+      if(mine!==seq)return;items=found;active=items.length?0:-1;render();
+      status.textContent=items.length?"Pick the closest match, or keep typing to narrow it down.":"No map match in Canada or the USA. "+manual;
+    }catch(e){
+      if(e.name==="AbortError"||mine!==seq)return;items=[];render();
+      status.textContent="Map search is not answering right now. "+manual;
     }
   }
-  input.addEventListener("input", () => {
-    clearTimeout(timer);
-    const query = input.value.trim();
-    if (query.length < 3) { close(); status.textContent = manualHint; return; }
-    timer = setTimeout(() => search(query), 300);
+  input.addEventListener("input",()=>{clearTimeout(timer);const q=input.value.trim();
+    if(q.length<3){close();status.textContent=manual;return;}
+    timer=setTimeout(()=>search(q),300);});
+  input.addEventListener("keydown",e=>{
+    if(!list.classList.contains("open"))return;
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();active=(active+(e.key==="ArrowDown"?1:-1)+items.length)%items.length;render();}
+    else if(e.key==="Enter"){e.preventDefault();pick(items[active>=0?active:0]);}
+    else if(e.key==="Escape")close();
   });
-  input.addEventListener("keydown", (event) => {
-    if (!list.classList.contains("open")) return;
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      event.preventDefault();
-      active = (active + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
-      render();
-    } else if (event.key === "Enter") {
-      event.preventDefault();
-      pick(items[active >= 0 ? active : 0]);
-    } else if (event.key === "Escape") {
-      close();
-    }
-  });
-  input.addEventListener("blur", () => setTimeout(close, 160));
-  return { searchNow: () => { if (input.value.trim().length >= 2) search(input.value.trim()); } };
+  input.addEventListener("blur",()=>setTimeout(close,160));
 }
-
-/* ---------- Distance: map estimate, odometer, or typed by hand ---------- */
-function haversineKm(a, b) {
-  const rad = (deg) => deg * Math.PI / 180;
-  const dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
-  const h = Math.sin(dLat / 2) ** 2 +
-    Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
-  return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+function startAddressText(){
+  return[els.line1.value.trim(),els.line2.value.trim(),els.city.value.trim(),
+    [els.province.value.trim(),els.postal.value.trim()].filter(Boolean).join(" "),els.country.value]
+    .filter(Boolean).join(", ");
 }
-function computeEstimate() {
-  const legs = [];
-  if (points.start && points.pickup) legs.push(["start to pickup", points.start, points.pickup]);
-  if (points.pickup && points.dropoff) legs.push(["pickup to drop-off", points.pickup, points.dropoff]);
-  if (!legs.length) { estimateKm = null; estimateLabel = ""; return; }
-  const straight = legs.reduce((sum, leg) => sum + haversineKm(leg[1], leg[2]), 0);
-  estimateKm = Math.round(straight * 1.25 * 10) / 10;
-  estimateLabel = legs.map((leg) => leg[0]).join(" plus ");
-}
-function odometerKm() {
-  const start = num(els.odometerStart), end = num(els.odometerEnd);
-  if (start === null || end === null || end < start) return null;
-  return Math.round((end - start) * 10) / 10;
-}
-function applyDistance(source) {
-  computeEstimate();
-  const odo = odometerKm();
-  if (source === "odometer" && odo !== null) {
-    els.km.value = odo;
-    kmEditedByHand = false;
-    els.kmSource.value = "Odometer readings";
-  } else if (source === "estimate" && estimateKm !== null && odo === null && !kmEditedByHand) {
-    els.km.value = estimateKm;
-    els.kmSource.value = "Map estimate";
+function settlementTotal(){const v=num(els.costSettlement);return v===null?0:round2(v);}
+function coord(v){const n=parseFloat(v);return Number.isFinite(n)?n:null;}
+function buildPayload(){
+  const base={token:trip.token,rideId:trip.rideId,role:trip.role,name:els.name.value.trim(),
+    pickup:trip.pickup,dropoff:trip.dropoff,
+    pickupLat:coord(trip.pickupLat),pickupLon:coord(trip.pickupLon),
+    dropoffLat:coord(trip.dropoffLat),dropoffLon:coord(trip.dropoffLon),
+    submittedAt:new Date().toISOString()};
+  if(trip.role==="driver"){
+    return Object.assign(base,{startAddress:{
+      line1:els.line1.value.trim(),line2:els.line2.value.trim(),city:els.city.value.trim(),
+      province:els.province.value.trim(),postal:els.postal.value.trim().toUpperCase(),
+      country:els.country.value,lat:num(els.lat),lon:num(els.lon)}});
   }
-  els.estimateHint.textContent = estimateKm !== null
-    ? "Map estimate: about " + estimateKm + " km (" + estimateLabel +
-      ", straight line distance x 1.25 for roads). It is only an estimate, so edit the km if you drove more or less."
-    : "Pick map locations for pickup and drop-off above and we will estimate the distance here. Otherwise type the km yourself.";
-  const kmValue = num(els.km);
-  els.useEstimate.hidden = !(estimateKm !== null && odo === null && kmValue !== estimateKm);
-  if (!els.useEstimate.hidden) els.useEstimate.textContent = "Use the map estimate (" + estimateKm + " km)";
-  const oStart = num(els.odometerStart), oEnd = num(els.odometerEnd);
-  els.odometerHint.textContent =
-    oStart !== null && oEnd !== null && oEnd < oStart
-      ? "The end reading is lower than the start reading. Please check both numbers."
-      : odo !== null
-        ? "Odometer distance: " + odo + " km. That is what we put in the distance field."
-        : "If you noted both odometer readings, we work out the distance from them for you.";
+  return Object.assign(base,{costs:{settlement:settlementTotal()},
+    notes:els.notes.value.trim(),receiptNote:els.receiptNote.value.trim(),total:settlementTotal()});
 }
-function syncStartPoint() {
-  const lat = num(els.lat), lon = num(els.lon);
-  points.start = lat !== null && lon !== null ? { lat, lon } : null;
-}
-
-/* ---------- Totals, review and the email submission ---------- */
-function costValues() {
-  const costs = {};
-  COST_FIELDS.forEach(([key, id]) => {
-    const v = num(els[id]);
-    costs[key] = v === null ? 0 : round2(v);
-  });
-  return costs;
-}
-function totalOf(costs) {
-  return round2(Object.values(costs).reduce((sum, v) => sum + v, 0));
-}
-function startAddressText() {
-  const provincePostal = [els.province.value.trim(), els.postal.value.trim()].filter(Boolean).join(" ");
-  return [els.line1.value.trim(), els.line2.value.trim(), els.city.value.trim(),
-    provincePostal, els.country.value].filter(Boolean).join(", ");
-}
-function buildPayload() {
-  const costs = costValues();
-  const lat = num(els.lat), lon = num(els.lon);
-  return {
-    token: trip.token,
-    rideId: trip.rideId,
-    role: els.role.value,
-    name: els.name.value.trim(),
-    startAddress: {
-      line1: els.line1.value.trim(),
-      line2: els.line2.value.trim(),
-      city: els.city.value.trim(),
-      province: els.province.value.trim(),
-      postal: els.postal.value.trim().toUpperCase(),
-      country: els.country.value,
-      lat: lat === null ? null : lat,
-      lon: lon === null ? null : lon
-    },
-    pickup: els.pickup.value.trim(),
-    dropoff: els.dropoff.value.trim(),
-    km: num(els.km),
-    odometerStart: num(els.odometerStart),
-    odometerEnd: num(els.odometerEnd),
-    costs,
-    notes: els.notes.value.trim(),
-    receiptNote: els.receiptNote.value.trim(),
-    total: totalOf(costs),
-    submittedAt: new Date().toISOString()
-  };
-}
-function mailtoHref(payload) {
-  return "mailto:buddyrideinc@gmail.com" +
-    "?subject=" + encodeURIComponent("BUDDYRIDE_TRIP_COST_SUBMISSION") +
-    "&body=" + encodeURIComponent(JSON.stringify(payload, null, 2));
-}
-function renderReview() {
-  const costs = costValues();
-  const total = totalOf(costs);
-  els.totalAmount.textContent = money(total);
-  const km = num(els.km);
-  const rows = [
-    ["Name and role", els.name.value.trim() + " (" + roleLabel(els.role.value) + ")"],
-    ["Ride", trip.rideId || "Missing from the link"],
-    ["Date", trip.date ? prettyDate(trip.date) : "Not in the link"],
-    ["Start address", startAddressText() || "Not filled in yet"],
-    ["Pickup", els.pickup.value.trim() || "Not filled in yet"],
-    ["Drop-off", els.dropoff.value.trim() || "Not filled in yet"],
-    ["Distance", km === null ? "Not filled in yet" : km + " km"]
-  ];
-  COST_FIELDS.forEach(([key, , label]) => {
-    if (costs[key] > 0) rows.push([label, money(costs[key])]);
-  });
-  if (els.notes.value.trim()) rows.push(["Notes", els.notes.value.trim()]);
-  if (els.receiptNote.value.trim()) rows.push(["Receipt note", els.receiptNote.value.trim()]);
-  rows.push(["Total claimed", money(total)]);
-  els.review.innerHTML = rows.map(([label, value], i) =>
-    '<div class="row' + (i === rows.length - 1 ? " total" : "") + '"><dt>' + esc(label) +
-    "</dt><dd>" + esc(value) + "</dd></div>").join("");
-  els.submitLink.href = mailtoHref(buildPayload());
-}
-function refresh() { renderReview(); }
-
-/* ---------- Validation ---------- */
-function validate() {
-  const problems = [];
-  const mark = (el, bad) => el.setAttribute("aria-invalid", bad ? "true" : "false");
-  const need = (el, label) => {
-    const bad = !el.value.trim();
-    mark(el, bad);
-    if (bad) problems.push({ el, text: label + " is needed." });
-    return !bad;
-  };
-
-  if (!trip.token || !trip.rideId) {
-    problems.push({ el: els.name, text: "This link is missing its private trip details. Please open the exact link BuddyRide sent you." });
+function mailtoHref(p){return"mailto:buddyrideinc@gmail.com?subject="+encodeURIComponent("BUDDYRIDE_TRIP_COST_SUBMISSION")+"&body="+encodeURIComponent(JSON.stringify(p,null,2));}
+function renderReview(){
+  els.totalAmount.textContent=money(settlementTotal());
+  const rows=[["Name and role",els.name.value.trim()+" ("+roleLabel()+")"],
+    ["Ride",trip.rideId||"Missing from the link"],
+    ["Date",trip.date?prettyDate(trip.date):"Not in the link"],
+    ["Pickup airport",trip.pickup||"Not in the link"],
+    ["Drop-off",trip.dropoff||"Not in the link"]];
+  if(trip.role==="driver"){
+    rows.push(["Starting address",startAddressText()||"Not filled in yet"]);
+    rows.push(["Kilometres and fuel","Calculated by BuddyRide"]);
+  }else{
+    rows.push(["Settlement items",money(settlementTotal())]);
+    if(els.notes.value.trim())rows.push(["Notes",els.notes.value.trim()]);
+    if(els.receiptNote.value.trim())rows.push(["Receipt note",els.receiptNote.value.trim()]);
+    rows.push(["Settlement total",money(settlementTotal())]);
   }
-  need(els.name, "Your name");
-  need(els.line1, "Address line 1");
-  need(els.city, "City");
-  need(els.province, "Province or state");
-  need(els.postal, "Postal or ZIP code");
-  need(els.country, "Country");
-  if (els.country.value === "Canada" && els.postal.value.trim() &&
-      !/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/.test(els.postal.value.trim())) {
-    mark(els.postal, true);
-    problems.push({ el: els.postal, text: "That postal code does not look Canadian. It should look like H2Z 1X4." });
+  els.review.innerHTML=rows.map(([l,v],i)=>'<div class="row'+(i===rows.length-1?" total":"")+'"><dt>'+esc(l)+"</dt><dd>"+esc(v)+"</dd></div>").join("");
+  els.submitLink.href=mailtoHref(buildPayload());
+}
+function refresh(){renderReview();}
+function validate(){
+  const problems=[];const mark=(el,bad)=>el.setAttribute("aria-invalid",bad?"true":"false");
+  const need=(el,label)=>{const bad=!el.value.trim();mark(el,bad);if(bad)problems.push({el,text:label+" is needed."});};
+  if(!trip.token||!trip.rideId)problems.push({el:els.name,text:"This link is missing its private trip details. Please open the exact link BuddyRide sent you."});
+  need(els.name,"Your name");
+  if(trip.role==="driver"){
+    need(els.line1,"Address line 1");need(els.city,"City");need(els.province,"Province or state");
+    need(els.postal,"Postal or ZIP code");need(els.country,"Country");
+    if(els.country.value==="Canada"&&els.postal.value.trim()&&!/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/.test(els.postal.value.trim())){
+      mark(els.postal,true);problems.push({el:els.postal,text:"That postal code does not look Canadian. It should look like H2Z 1X4."});}
+    if(els.country.value==="United States"&&els.postal.value.trim()&&!/^\d{5}(-\d{4})?$/.test(els.postal.value.trim())){
+      mark(els.postal,true);problems.push({el:els.postal,text:"That ZIP code does not look right. It should be 5 numbers, like 10001."});}
+    const lat=num(els.lat),lon=num(els.lon);
+    if((lat===null)!==(lon===null)||(lat!==null&&(lat<-90||lat>90))||(lon!==null&&(lon<-180||lon>180))){
+      mark(els.lat,true);mark(els.lon,true);
+      problems.push({el:els.lat,text:"Latitude and longitude should both be filled from the map, or both left blank."});
+    }else{mark(els.lat,false);mark(els.lon,false);}
+  }else{
+    const raw=els.costSettlement.value.trim(),v=num(els.costSettlement);
+    const bad=raw===""||v===null||v<0||v>100000;
+    mark(els.costSettlement,bad);
+    if(bad)problems.push({el:els.costSettlement,text:"Settlement items total is needed, 0 if you paid for nothing."});
   }
-  if (els.country.value === "United States" && els.postal.value.trim() &&
-      !/^\d{5}(-\d{4})?$/.test(els.postal.value.trim())) {
-    mark(els.postal, true);
-    problems.push({ el: els.postal, text: "That ZIP code does not look right. It should be 5 numbers, like 10001." });
-  }
-  const lat = num(els.lat), lon = num(els.lon);
-  if ((lat === null) !== (lon === null) ||
-      (lat !== null && (lat < -90 || lat > 90)) || (lon !== null && (lon < -180 || lon > 180))) {
-    mark(els.lat, true); mark(els.lon, true);
-    problems.push({ el: els.lat, text: "Latitude and longitude should both be filled from the map, or both left blank." });
-  } else { mark(els.lat, false); mark(els.lon, false); }
-
-  need(els.pickup, "Pickup");
-  need(els.dropoff, "Drop-off");
-
-  const km = num(els.km);
-  const kmBad = km === null || km <= 0 || km > 5000;
-  mark(els.km, kmBad);
-  if (kmBad) problems.push({ el: els.km, text: "Trip distance should be a number of km above 0." });
-
-  const oStart = num(els.odometerStart), oEnd = num(els.odometerEnd);
-  const odoBad = (oStart === null) !== (oEnd === null) ||
-    (oStart !== null && oEnd !== null && oEnd < oStart);
-  mark(els.odometerStart, odoBad); mark(els.odometerEnd, odoBad);
-  if (odoBad) problems.push({ el: els.odometerStart, text: "Odometer readings need both a start and an end, with the end higher than the start, or both left blank." });
-
-  COST_FIELDS.forEach(([key, id, label]) => {
-    const raw = els[id].value.trim();
-    const v = num(els[id]);
-    const bad = raw !== "" && (v === null || v < 0 || v > 100000);
-    mark(els[id], bad);
-    if (bad) problems.push({ el: els[id], text: label + " should be an amount in CAD, 0 or more." });
-  });
-  const costs = costValues();
-  if (costs.other > 0 && !els.notes.value.trim()) {
-    mark(els.notes, true);
-    problems.push({ el: els.notes, text: "Please add a short note saying what the Other amount was for." });
-  } else { mark(els.notes, false); }
-
   return problems;
 }
-function showProblems(problems) {
-  if (!problems.length) { els.errors.classList.remove("show"); els.errors.innerHTML = ""; return; }
-  els.errors.innerHTML = "<b>Almost there. Please fix these first:</b><ul>" +
-    problems.map((p) => "<li>" + esc(p.text) + "</li>").join("") + "</ul>";
+function showProblems(problems){
+  if(!problems.length){els.errors.classList.remove("show");els.errors.innerHTML="";return;}
+  els.errors.innerHTML="<b>Almost there. Please fix these first:</b><ul>"+problems.map(p=>"<li>"+esc(p.text)+"</li>").join("")+"</ul>";
   els.errors.classList.add("show");
-  problems[0].el.scrollIntoView({ behavior: "smooth", block: "center" });
-  problems[0].el.focus({ preventScroll: true });
+  problems[0].el.scrollIntoView({behavior:"smooth",block:"center"});
+  problems[0].el.focus({preventScroll:true});
 }
-
-/* ---------- Wire everything up ---------- */
-initFromLink();
-
-attachAutocomplete(els.startSearch, els.startSuggest, els.startSearchStatus, (item) => {
-  els.startSearch.value = item.formatted;
-  els.line1.value = item.line1;
-  els.line2.value = item.line2;
-  els.city.value = item.city;
-  els.province.value = item.province;
-  els.postal.value = item.postal;
-  els.country.value = ["Canada", "United States"].includes(item.country) ? item.country : "";
-  els.lat.value = item.lat === null ? "" : item.lat;
-  els.lon.value = item.lon === null ? "" : item.lon;
-  syncStartPoint();
-  applyDistance("estimate");
-}, "You can type your address in the fields below instead.");
-
-const pickupSearch = attachAutocomplete(els.pickup, els.pickupSuggest, els.pickupStatus, (item) => {
-  els.pickup.value = item.formatted;
-  points.pickup = item.lat !== null && item.lon !== null ? { lat: item.lat, lon: item.lon } : null;
-  applyDistance("estimate");
-}, "You can leave the pickup text as it is.");
-const dropoffSearch = attachAutocomplete(els.dropoff, els.dropoffSuggest, els.dropoffStatus, (item) => {
-  els.dropoff.value = item.formatted;
-  points.dropoff = item.lat !== null && item.lon !== null ? { lat: item.lat, lon: item.lon } : null;
-  applyDistance("estimate");
-}, "You can leave the drop-off text as it is.");
-els.pickupFind.addEventListener("click", () => pickupSearch.searchNow());
-els.dropoffFind.addEventListener("click", () => dropoffSearch.searchNow());
-
-els.pickup.addEventListener("input", () => { points.pickup = null; applyDistance("estimate"); });
-els.dropoff.addEventListener("input", () => { points.dropoff = null; applyDistance("estimate"); });
-[els.lat, els.lon].forEach((el) => el.addEventListener("input", () => {
-  syncStartPoint();
-  applyDistance("estimate");
-}));
-[els.odometerStart, els.odometerEnd].forEach((el) =>
-  el.addEventListener("input", () => applyDistance("odometer")));
-els.km.addEventListener("input", () => {
-  kmEditedByHand = true;
-  els.kmSource.value = "Typed in by you";
-  applyDistance("manual");
-});
-els.useEstimate.addEventListener("click", () => {
-  kmEditedByHand = false;
-  applyDistance("estimate");
-  refresh();
-});
-els.name.addEventListener("input", updateGreeting);
-els.role.addEventListener("change", updateGreeting);
-els.costForm.addEventListener("input", refresh);
-els.costForm.addEventListener("change", refresh);
-els.costForm.addEventListener("submit", (event) => event.preventDefault());
-
-els.submitLink.addEventListener("click", (event) => {
-  const problems = validate();
-  if (problems.length) {
-    event.preventDefault();
-    showProblems(problems);
-    return;
-  }
-  showProblems([]);
-  els.submitLink.href = mailtoHref(buildPayload());
-  els.success.textContent = "Your email app should open now with everything filled in. " +
-    "Press Send there to finish, and attach receipt photos if you have them. " +
-    "If nothing opened, use the Copy button below instead.";
+init();attachAutocomplete();
+els.name.addEventListener("input",updateGreeting);
+els.costForm.addEventListener("input",refresh);
+els.costForm.addEventListener("change",refresh);
+els.costForm.addEventListener("submit",e=>e.preventDefault());
+els.submitLink.addEventListener("click",e=>{
+  const problems=validate();
+  if(problems.length){e.preventDefault();showProblems(problems);return;}
+  showProblems([]);els.submitLink.href=mailtoHref(buildPayload());
+  els.success.textContent="Your email app should open now with everything filled in. Press Send there to finish."+(trip.role==="welfare"?" Attach receipt photos if you have them.":"")+" If nothing opened, use the Copy button below instead.";
   els.success.classList.add("show");
 });
-els.copyBtn.addEventListener("click", async () => {
-  const problems = validate();
-  if (problems.length) { showProblems(problems); return; }
+els.copyBtn.addEventListener("click",async()=>{
+  const problems=validate();if(problems.length){showProblems(problems);return;}
   showProblems([]);
-  const text = JSON.stringify(buildPayload(), null, 2);
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch (e) {
-    const area = document.createElement("textarea");
-    area.value = text;
-    document.body.appendChild(area);
-    area.select();
-    document.execCommand("copy");
-    area.remove();
-  }
-  els.success.textContent = "Copied. Paste it into an email to buddyrideinc@gmail.com " +
-    "with the subject BUDDYRIDE_TRIP_COST_SUBMISSION, and attach receipt photos if you have them.";
+  const text=JSON.stringify(buildPayload(),null,2);
+  try{await navigator.clipboard.writeText(text);}catch(e){
+    const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();}
+  els.success.textContent="Copied. Paste it into an email to buddyrideinc@gmail.com with the subject BUDDYRIDE_TRIP_COST_SUBMISSION.";
   els.success.classList.add("show");
 });
-
-applyDistance("estimate");
 refresh();
 </script>
 </body>
