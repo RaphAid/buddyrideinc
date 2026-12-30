@@ -1,129 +1,187 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Select your BuddyRide volunteer roles and slots</title>
+<!-- buddyride-availability-reference-design-dec30 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif;color:#102a43;background:#eef4f8}
-header{background:#08294a;color:#fff;padding:22px 18px}
-.logo{font-size:30px;font-weight:900;color:#fff}.logo span{color:#b7e26b}
-.kicker{font-size:11px;letter-spacing:2px;font-weight:900;margin-top:6px;color:#fff}
-main{width:min(980px,100%);margin:0 auto;padding:20px 14px 150px}
-h1{color:#08294a;font-size:clamp(28px,6vw,42px);line-height:1.1;margin:10px 0 8px}
-h2{color:#08294a;margin:0 0 6px;font-size:22px}h3{color:#08294a;margin:18px 0 8px}
-.muted{color:#243b53;line-height:1.6}.small{font-size:13px;color:#243b53;line-height:1.55}
-.badge{display:inline-block;background:#e7f8ec;color:#065f46;border:2px solid #48a064;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;letter-spacing:1px}
-.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:18px 0}
-.step{background:#fff;border:2px solid #cbdceb;border-radius:16px;padding:12px;text-align:center;font-weight:900;color:#243b53}
-.step b{display:block;font-size:20px;color:#08294a}.step.active{border-color:#08294a;background:#eaf3fb;color:#08294a}
-.step.done{border-color:#15803d;background:#e7f8ec;color:#14532d}
-.card{background:#fff;border:1px solid #cbdceb;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 10px 30px rgba(8,41,74,.08)}
-.required{background:#fff7e6;border:2px solid #d97706;color:#7c2d12;border-radius:16px;padding:14px 16px;font-weight:800;line-height:1.55}
-label{display:block;font-weight:900;color:#08294a;margin:14px 0 7px}
-input,select,textarea{width:100%;padding:13px 14px;border:2px solid #7d9db5;border-radius:12px;font:inherit;color:#102a43;background:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
-.search{position:relative}.search input{padding-left:44px;font-size:16px}
-.search:before{content:"⌕";position:absolute;left:16px;top:10px;font-size:24px;font-weight:900;color:#08294a}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#111;background:#e9e9e9}
+header{width:min(980px,100%);margin:0 auto;padding:22px 18px 2px;display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:800;letter-spacing:-.03em;color:#111}.logo span{color:#6b6b6b}
+.kicker{font-size:11px;letter-spacing:2px;font-weight:700;color:#6b6b6b}
+main{width:min(980px,100%);margin:0 auto;padding:14px 14px 170px}
+.hero{background:#fff;border-radius:28px;padding:32px;margin:8px 0 16px}
+h1{color:#111;font-size:40px;font-weight:800;letter-spacing:-.035em;line-height:1.08;margin:14px 0 10px;overflow-wrap:anywhere}
+.lead{color:#666;font-size:17px;line-height:1.55;margin:0;max-width:640px}
+h2{color:#111;margin:0 0 8px;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}
+h3{color:#111;margin:20px 0 8px;font-size:17px;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
+.muted{color:#555;line-height:1.6;font-size:16px}.small{font-size:14px;color:#555;line-height:1.55}
+.badge{display:inline-block;background:#f2f2f2;color:#111;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;letter-spacing:1px;overflow-wrap:anywhere}
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:22px 0 0}
+.step{background:#f2f2f2;border:2px solid transparent;border-radius:16px;padding:12px 8px;text-align:center;font-weight:700;color:#555;font-size:14px;overflow-wrap:anywhere}
+.step b{display:block;font-size:19px;color:#111;margin-bottom:2px}
+.step.active{background:#111;color:#fff}.step.active b{color:#fff}
+.step.done{background:#fff;border-color:#111;color:#111}
+.card{background:#fff;border-radius:28px;padding:28px;margin:16px 0}
+.required{background:#f2f2f2;color:#111;border-radius:18px;padding:16px 18px;line-height:1.55;font-size:16px;margin:14px 0 18px}
+.field{position:relative;display:flex;gap:12px;align-items:flex-start;background:#f2f2f2;border-radius:18px;padding:12px 16px;min-width:0;width:100%}
+.field:focus-within{box-shadow:inset 0 0 0 2px #111}
+.field .ic{flex:0 0 24px;width:24px;height:24px;margin-top:13px;color:#111}
+.field .ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+.field-body{flex:1 1 auto;min-width:0}
+.field label{display:block;font-size:13px;color:#6b6b6b;font-weight:500;margin:0 0 2px;line-height:1.35}
+.field input,.field select,.field textarea{display:block;width:100%;min-width:0;border:0;background:transparent;padding:0;margin:0;font:inherit;font-size:16px;color:#111;line-height:1.4;overflow-wrap:anywhere}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none}
+.field select{appearance:none;-webkit-appearance:none;padding-right:30px;white-space:normal}
+.field .chev{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:#111;pointer-events:none}
+.field .chev svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+.field textarea{resize:vertical}
+.field .value-row{display:flex;align-items:center;gap:8px;min-width:0}
+.field .value-row input{flex:1 1 auto}
+.flag-slot{display:none;flex:0 0 auto;line-height:0}
+.flag-slot.show{display:block}
+.flag-slot svg{width:24px;height:17px;border-radius:3px;border:1px solid #d8d8d8;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}
+.grid-times{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}
+.field.time-field input{text-align:center;font-variant-numeric:tabular-nums}
+.field-label{font-size:13px;color:#6b6b6b;font-weight:500;margin:18px 0 8px}
 .cats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.cat{width:auto;padding:10px 16px;border-radius:999px;border:2px solid #123a5c;background:#fff;color:#000;font-weight:900;cursor:pointer}
-.cat.on{background:#08294a;color:#fff}
-.roles{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.role{position:relative;text-align:left;background:#fff;border:3px solid #cbdceb;border-radius:24px;padding:24px;min-height:230px;cursor:pointer;transition:transform .15s,border-color .15s,background .15s;width:100%;font:inherit;color:#102a43}
-.role:hover{transform:translateY(-2px);border-color:#0b6e7a}
-.role .tile{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:#eaf3fb;color:#08294a;margin-bottom:12px}
-.role .tile svg{width:36px;height:36px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.role h3{margin:0 0 8px;font-size:22px;line-height:1.2}.role p{margin:0 0 10px;color:#243b53;line-height:1.55;font-size:16px}
-.includes{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.includes span{background:#eaf3fb;color:#08294a;border:1px solid #7d9db5;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900}.role.primary .includes span{background:#fff;color:#08294a}.other-link{display:inline-block;margin-top:16px;background:none;border:0;width:auto;padding:8px 2px;color:#075985;text-decoration:underline;font-weight:900;cursor:pointer}
-.task{font-size:13px;background:#f2f7fb;border-radius:12px;padding:9px 11px;color:#102a43;line-height:1.45}
-.tag{display:inline-block;margin-top:10px;background:#e7f8ec;color:#065f46;border:1px solid #48a064;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:900}
-.pick{position:absolute;top:14px;right:14px;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:900;background:#fff;color:#000;border:2px solid #123a5c}
-.role.primary{background:#08294a;border-color:#08294a;color:#fff}
-.role.primary h3,.role.primary p{color:#fff}.role.primary .task{background:#123a5c;color:#fff}
-.role.primary .tile{background:#b7e26b;color:#08294a}.role.primary .pick{background:#b7e26b;color:#08294a;border-color:#b7e26b}
-.role.primary .tag{background:#fff;color:#065f46}
-.role.secondary{border-color:#15803d;background:#f0fdf4}
-.role.secondary .pick{background:#15803d;color:#fff;border-color:#15803d}
-.role.secondary .tile{background:#dcfce7;color:#14532d}
-.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.check{display:flex;gap:10px;align-items:center;border:2px solid #cbdceb;border-radius:14px;padding:12px;font-weight:700;color:#102a43;margin:0;background:#fff}
-.check input{width:auto;transform:scale(1.25)}
-.window{border:1px solid #d7e8f2;border-radius:16px;padding:14px;margin:12px 0;background:#f8fbfd}
-button,.btn{display:block;width:100%;text-align:center;border-radius:999px;padding:15px 18px;font:inherit;font-weight:900;cursor:pointer;text-decoration:none}
-.primary-btn{background:#08294a;color:#fff;border:2px solid #08294a}
-.secondary-btn{background:#fff;color:#000;border:2px solid #123a5c;margin-top:10px}
-.small-btn{width:auto;padding:10px 16px}
-.role-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.role-actions button{width:auto;padding:10px 14px}
-.error{background:#fff1f2;border:2px solid #be123c;color:#881337;border-radius:14px;padding:14px;font-weight:900;display:none;line-height:1.55}
-.success{background:#e7f8ec;border:2px solid #15803d;color:#14532d;border-radius:14px;padding:14px;font-weight:900;display:none;line-height:1.55}
-pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;border-radius:14px;padding:16px;line-height:1.55}
-.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #cbdceb;box-shadow:0 -10px 30px rgba(8,41,74,.14);padding:12px 14px;z-index:20}
-.sticky-inner{width:min(980px,100%);margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
-.sticky b{color:#08294a}.sticky .primary-btn{width:auto;padding:14px 22px}
-.locked{opacity:.55}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tools button{width:auto;padding:10px 14px}
-.cal{margin:16px 0}.cal h4{margin:0 0 8px;color:#08294a;font-size:17px}
-.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.dow span{text-align:center;font-size:11px;font-weight:900;color:#243b53;padding:4px 0}
-.day{padding:11px 0;border-radius:12px;border:2px solid #cbdceb;background:#fff;color:#102a43;font-weight:800}
-.day.sel{background:#08294a;color:#fff;border-color:#08294a}
-.day.out{opacity:.25;pointer-events:none}.day.today{outline:3px solid #b7e26b}
-.pattern{display:flex;gap:6px;flex-wrap:wrap}.pattern label{margin:0}
-.count{background:#eaf3fb;border:2px solid #123a5c;color:#08294a;border-radius:14px;padding:12px;font-weight:900}
-.sel-list{max-height:320px;overflow:auto;border:1px solid #d7e8f2;border-radius:14px;padding:10px}
-.sel-row{display:grid;grid-template-columns:1.2fr .8fr .8fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #e3eef5}
-.sel-row input{padding:9px}.sel-row button{width:auto;padding:9px 12px}
-@media(max-width:640px){.sel-row{grid-template-columns:1fr 1fr}.day{padding:10px 0}}
-.name-search{position:relative}.name-list{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:2px solid #123a5c;border-radius:16px;box-shadow:0 18px 40px rgba(8,41,74,.22);max-height:340px;overflow:auto;z-index:30;display:none}
-.name-opt{display:block;width:100%;text-align:left;background:#fff;color:#102a43;border:0;border-bottom:1px solid #e3eef5;border-radius:0;padding:13px 15px;cursor:pointer}
-.name-opt:last-child{border-bottom:0}.name-opt:hover,.name-opt.active{background:#eaf3fb}
-.name-opt b{color:#08294a;font-size:16px}.name-meta{display:block;font-size:13px;color:#243b53;margin-top:3px;line-height:1.45}
-.status-pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900;margin-left:7px;vertical-align:2px}
-.st-Approved{background:#e7f8ec;color:#065f46;border:1px solid #48a064}.st-Completed{background:#eaf3fb;color:#08294a;border:1px solid #7d9db5}.st-Pending{background:#fff7e6;color:#7c2d12;border:1px solid #d97706}
-.name-note{font-size:13px;color:#243b53;line-height:1.55;margin-top:8px}.name-note b{color:#08294a}
-@media(max-width:640px){.grid,.grid3{grid-template-columns:1fr}.roles{grid-template-columns:1fr}.role{min-height:0;padding:22px}.card{padding:17px}.steps{grid-template-columns:1fr 1fr 1fr;gap:6px}.step{padding:9px 4px;font-size:12px}.sticky-inner{grid-template-columns:1fr}.sticky .primary-btn{width:100%}}
-
-.name-search{position:relative}.name-search input{padding-right:52px!important}
-.name-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:50%;background:#eaf3fb;color:#08294a;font-size:22px;font-weight:900;cursor:pointer;display:none;z-index:31;padding:0}
+.roles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;min-width:0}
+.role{position:relative;text-align:left;background:#f2f2f2;border:2px solid transparent;border-radius:22px;padding:22px;cursor:pointer;width:100%;min-width:0;font:inherit;color:#111;overflow-wrap:anywhere}
+.role:hover{border-color:#111}
+.role .tile{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#fff;color:#111;margin-bottom:14px}
+.role .tile svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.role h3{margin:0 0 8px;font-size:20px;line-height:1.25;padding-right:96px}
+.role p{margin:0 0 10px;color:#555;line-height:1.55;font-size:16px}
+.includes{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.includes span{background:#fff;color:#111;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.task{font-size:14px;background:#fff;border-radius:14px;padding:10px 12px;color:#111;line-height:1.5}
+.tag{display:inline-block;margin-top:12px;background:#fff;color:#111;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.pick{position:absolute;top:14px;right:14px;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;background:#fff;color:#111;max-width:46%;text-align:center}
+.role.primary{background:#111;border-color:#111;color:#fff}
+.role.primary h3{color:#fff}.role.primary p{color:#d8d8d8}
+.role.primary .task{background:#262626;color:#fff}
+.role.primary .tile{background:#fff;color:#111}
+.role.primary .pick{background:#fff;color:#111}
+.role.primary .includes span{background:#262626;color:#fff}
+.role.primary .tag{background:#262626;color:#fff}
+.role.secondary{background:#fff;border-color:#111}
+.role.secondary .pick{background:#111;color:#fff}
+.role.secondary .tile{background:#f2f2f2;color:#111}
+.other-link{display:inline-block;margin-top:16px;background:none;border:0;width:auto;padding:8px 2px;color:#111;text-decoration:underline;font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-align:left}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;min-width:0}
+.check{display:flex;gap:11px;align-items:center;background:#f2f2f2;border:2px solid transparent;border-radius:16px;padding:14px 16px;font-weight:600;font-size:16px;color:#111;margin:0;cursor:pointer;overflow-wrap:anywhere;min-width:0}
+.check:has(input:checked){border-color:#111;background:#fff}
+.check input{flex:0 0 auto;width:20px;height:20px;margin:0;accent-color:#111}
+button,.btn{font:inherit}
+.primary-btn{display:block;width:100%;text-align:center;background:#111;color:#fff;border:2px solid #111;border-radius:16px;padding:16px 20px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+.secondary-btn{display:block;width:100%;text-align:center;background:#fff;color:#111;border:2px solid #111;border-radius:16px;padding:14px 18px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
+.error{background:#fff1f2;border:2px solid #be123c;color:#881337;border-radius:18px;padding:16px;font-weight:700;display:none;line-height:1.55;margin:16px 0;font-size:16px}
+.success{background:#e7f8ec;border:2px solid #15803d;color:#14532d;border-radius:18px;padding:16px;font-weight:700;display:none;line-height:1.55;margin:16px 0;font-size:16px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:#f2f2f2;color:#111;border-radius:18px;padding:18px;line-height:1.6;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;margin:14px 0}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e2e2e2;box-shadow:0 -8px 28px rgba(0,0,0,.10);padding:12px 14px calc(12px + env(safe-area-inset-bottom));z-index:40}
+.sticky-inner{width:min(980px,100%);margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;min-width:0}
+.sticky b{color:#111;font-size:15px;overflow-wrap:anywhere}
+.sticky .small{font-size:13px}
+.sticky .primary-btn{width:auto;padding:15px 24px;white-space:normal}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tools button{width:auto;padding:11px 16px;margin:0;border-radius:999px;font-size:14px}
+.cal{margin:18px 0;min-width:0}.cal h4{margin:0 0 10px;color:#111;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;min-width:0}
+.dow span{text-align:center;font-size:11px;font-weight:700;color:#6b6b6b;padding:4px 0}
+.day{padding:11px 0;border-radius:12px;border:2px solid transparent;background:#f2f2f2;color:#111;font-weight:600;font-size:15px;cursor:pointer;min-width:0}
+.day.sel{background:#111;color:#fff;border-color:#111}
+.day.out{opacity:.28;pointer-events:none}
+.day.today{box-shadow:inset 0 0 0 2px #111}
+.day.sel.today{box-shadow:inset 0 0 0 2px #fff}
+.pattern{display:flex;gap:8px;flex-wrap:wrap}
+.pattern .check{padding:11px 14px}
+.count{background:#111;color:#fff;border-radius:16px;padding:13px 16px;font-weight:700;font-size:15px;margin:14px 0;overflow-wrap:anywhere}
+.sel-list{display:grid;gap:10px;min-width:0}
+.sel-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#f2f2f2;border-radius:18px;padding:14px 16px;min-width:0}
+.sel-row .sel-date{font-weight:800;font-size:16px;color:#111;overflow-wrap:anywhere}
+.sel-row .sel-times{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+.sel-row .time-box{background:#fff;border-radius:14px;padding:9px 10px;min-width:0}
+.sel-row .time-box label{display:block;font-size:13px;color:#6b6b6b;font-weight:500;text-align:center;margin:0 0 2px}
+.sel-row input[type=time]{display:block;width:100%;min-width:0;border:0;background:transparent;padding:0;font:inherit;font-size:16px;color:#111;text-align:center;font-variant-numeric:tabular-nums}
+.sel-row .remove-date{width:auto;margin:0;padding:10px 16px;border-radius:999px;font-size:14px}
+.role-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.role-actions button{width:auto;padding:11px 16px;margin:0;border-radius:999px;font-size:14px}
+.name-search{position:relative;min-width:0}
+.name-search .field input{padding-right:40px}
+.name-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#111;font-size:21px;font-weight:700;cursor:pointer;display:none;z-index:31;padding:0;line-height:1}
 .name-clear.show{display:grid;place-items:center}
-.name-list{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:2px solid #123a5c;border-radius:16px;box-shadow:0 18px 40px rgba(8,41,74,.25);max-height:360px;overflow:auto;z-index:60;display:none}
-.name-head{padding:10px 14px 6px;font-size:12px;font-weight:900;letter-spacing:1px;color:#075985;text-transform:uppercase}
-.name-opt{display:block;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid #e2e8f0;padding:13px 14px;cursor:pointer;font:inherit;color:#102a43}
-.name-opt:first-of-type{border-top:0}.name-opt:hover,.name-opt.active{background:#eaf3fb;outline:2px solid #0b6e7a;outline-offset:-2px}
-.name-opt b{font-size:17px}.name-opt mark{background:#fde68a;color:#08294a;border-radius:3px;padding:0 1px}
-.name-meta{display:block;margin-top:3px;font-size:13px;color:#243b53;line-height:1.4}
-.status-pill{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;background:#e7f8ec;color:#065f46;border:1px solid #48a064;vertical-align:2px}
+.name-list{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;border:1px solid #e2e2e2;border-radius:18px;box-shadow:0 20px 44px rgba(0,0,0,.18);max-height:360px;overflow:auto;z-index:60;display:none}
+.name-head{padding:12px 16px 6px;font-size:12px;font-weight:700;letter-spacing:1px;color:#6b6b6b;text-transform:uppercase}
+.name-opt{display:block;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid #eee;padding:13px 16px;cursor:pointer;font:inherit;color:#111;overflow-wrap:anywhere}
+.name-opt:hover,.name-opt.active{background:#f2f2f2}
+.name-opt b{font-size:16px;color:#111}
+.name-opt mark{background:#111;color:#fff;border-radius:3px;padding:0 2px}
+.name-meta{display:block;margin-top:3px;font-size:13px;color:#555;line-height:1.45;overflow-wrap:anywhere}
+.status-pill{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#f2f2f2;color:#111;vertical-align:2px}
+.name-note{font-size:14px;color:#555;line-height:1.55;margin:10px 2px 0}
+.name-note b{color:#111}
+@media(max-width:640px){
+ main{padding:10px 12px 190px}
+ header{padding:18px 16px 0}
+ .hero{padding:24px 20px;border-radius:24px}
+ .card{padding:22px 18px;border-radius:24px}
+ h1{font-size:29px}
+ .lead{font-size:16px}
+ .grid{grid-template-columns:1fr}
+ .roles{grid-template-columns:1fr}
+ .role{padding:20px}
+ .role h3{padding-right:0;margin-top:6px}
+ .pick{position:static;display:inline-block;margin-bottom:12px;max-width:100%}
+ .steps{gap:6px}.step{padding:10px 4px;font-size:12px}
+ .checks{grid-template-columns:1fr}
+ .day{padding:10px 0;font-size:14px}
+ .dow,.days{gap:4px}
+ .sticky-inner{grid-template-columns:1fr;gap:9px}
+ .sticky .primary-btn{width:100%}
+}
+@media(max-width:360px){
+ .grid-times,.sel-row .sel-times{grid-template-columns:1fr 1fr;gap:8px}
+ .field{padding:11px 13px;gap:10px}
+ .card{padding:20px 15px}
+ .hero{padding:22px 17px}
+}
 </style></head><body>
 <header><div class="logo">Buddy<span>Ride</span></div><div class="kicker">FREE AIRPORT RIDES · SETTLEMENT GUIDANCE</div></header>
 <main>
+<section class="hero">
 <span class="badge" id="projectBadge">WINTER 2027</span>
 <h1 id="title">Choose your volunteer portfolio</h1>
-<p class="muted" id="intro">Choose every date you can help during the whole project. This is not just one week. You can come back and update anytime with the same private link.</p>
-
+<p class="lead" id="intro">Choose every date you can help during the whole project. This is not just one week. You can come back and update anytime with the same private link.</p>
 <div class="steps" aria-label="Progress">
 <div class="step active" id="step1"><b>1</b>Portfolios</div>
 <div class="step" id="step2"><b>2</b>Availability</div>
 <div class="step" id="step3"><b>3</b>Review and confirm</div>
 </div>
+</section>
 <div class="error" id="error" role="alert"></div><div class="success" id="success"></div>
 
 <section class="card" id="rolesSection">
 <h2>Step 1: Choose your main portfolio</h2>
 <div class="required"><b>Primary portfolio is required.</b> Choose the one way you would most love to help first.<br>
-<span style="font-weight:700">Second portfolio is optional. Add one only if you want to help in two ways.</span></div>
+<span>Second portfolio is optional. Add one only if you want to help in two ways.</span></div>
 <div class="roles" id="roleGrid"></div>
 <p class="small" id="roleHint">Tap a card to make it your primary portfolio. Tap another card to add it as your optional second portfolio.</p>
 <button type="button" class="other-link" id="otherLink">My skill is not listed. Tell us about it</button>
 </section>
 
 <section class="card"><h2>Your details</h2>
-<div class="grid"><div><label for="name">Your name, search and select</label>
-<div class="name-search"><input id="name" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="nameList" aria-autocomplete="list" placeholder="Type 2 or 3 letters, example Hor" aria-haspopup="listbox"><button type="button" class="name-clear" id="nameClear" aria-label="Clear name">×</button>
+<div class="grid"><div>
+<div class="name-search"><div class="field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 14.5-4 16 0"/></svg></span><div class="field-body"><label for="name">Your name, search and select</label><input id="name" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="nameList" aria-autocomplete="list" placeholder="Type 2 or 3 letters, example Hor" aria-haspopup="listbox"></div></div><button type="button" class="name-clear" id="nameClear" aria-label="Clear name">×</button>
 <div class="name-list" id="nameList" role="listbox"></div></div>
 <p class="name-note" id="nameNote">Type 2 or 3 letters and tap your name from the suggestions. Your city and portfolios will fill in if we have them. <b>Not in the list?</b> Type your full name and continue, the team will match you.</p></div>
-<div><label for="timezone">Timezone</label><select id="timezone">
+<div><div class="field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><div class="field-body"><label for="timezone">Timezone</label><select id="timezone">
 <option>America/Toronto</option><option>America/Winnipeg</option><option>America/Edmonton</option><option>America/Vancouver</option><option>America/Halifax</option><option>UTC</option>
-</select></div></div>
-<label>Settlement activities you can help with</label><div class="checks" id="activities"></div>
+</select></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div></div></div>
+<p class="field-label">Settlement activities you can help with</p><div class="checks" id="activities"></div>
 </section>
 
 <section class="card" id="availabilitySection">
@@ -214,6 +272,7 @@ function renderRoles(){
  
 }
 function toggleRole(id){
+ savePanels();
  const idx=selected.indexOf(id);
  if(idx>=0){selected.splice(idx,1)}
  else{
@@ -280,8 +339,17 @@ function calendarHtml(id){
  }
  return html;
 }
+
+const CA_CITIES=['montreal','toronto','winnipeg','guelph','hamilton','vancouver','calgary','edmonton','ottawa','halifax','sainte-anne-de-bellevue','beaconsfield','waterloo','kingston','london','quebec','saskatoon','regina','victoria','kelowna','manitoba','ontario','quebec','alberta','british columbia','canada'];
+function paintCityFlags(scope){
+ (scope||document).querySelectorAll('.role-panel').forEach(sec=>{
+  const city=(sec.querySelector('.city')||{}).value||'';
+  const f=fold(city);
+  const slot=sec.querySelector('.flag-slot');
+  if(slot)slot.classList.toggle('show',CA_CITIES.some(c=>f.includes(c)));
+ });
+}
 function renderPanels(){
- savePanels();
  const box=document.getElementById('rolePanels');box.innerHTML='';
  document.getElementById('availabilityHelp').textContent=selected.length?
   'Choose every date you can help during '+project+', '+start+' to '+end+'. This is the whole timeline, not just one week. You can come back and update anytime.':
@@ -292,29 +360,29 @@ function renderPanels(){
   const dates=Object.keys(st.dates).sort();
   sec.innerHTML='<span class="badge">'+(i===0?'PRIMARY PORTFOLIO · REQUIRED':'SECOND PORTFOLIO · OPTIONAL')+'</span>'+
   '<h3 style="font-size:20px">'+r.name+'</h3><p class="small">'+r.task+'</p>'+
-  '<div class="grid"><div><label>City</label><input class="city" placeholder="Montreal"></div>'+
-  '<div><label>Max tasks per week</label><input class="max" type="number" min="1" max="14" value="2"></div></div>'+
-  '<label class="check" style="margin-top:14px"><input type="checkbox" class="online"> I can help online</label>'+
-  '<label>Skills or notes for this role</label><textarea class="skills" rows="3" placeholder="Example: Canva, driving, French, campus tours"></textarea>'+
+  '<div class="grid"><div class="field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg></span><div class="field-body"><label>City</label><div class="value-row"><span class="flag-slot"><svg viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" fill="#fff"/><rect width="6" height="17" fill="#d80621"/><rect x="18" width="6" height="17" fill="#d80621"/><path d="M12 3l1 2.2 1.8-1-.7 2.1 2 .4-1.6 1.4 1.2 1.6-2.2-.5-.5 2.3h-2l-.5-2.3-2.2.5 1.2-1.6L7.9 6.7l2-.4-.7-2.1 1.8 1z" fill="#d80621"/></svg></span><input class="city" placeholder="Montreal"></div></div></div>'+
+  '<div class="field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L7 20M17 4l-2 16M4 9h17M3 15h17"/></svg></span><div class="field-body"><label>Max tasks per week</label><input class="max" type="number" min="1" max="14" value="2"></div></div></div>'+
+  '<label class="check" style="margin-top:12px"><input type="checkbox" class="online"> I can help online</label>'+
+  '<div class="field" style="margin-top:12px"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><div class="field-body"><label>Skills or notes for this role</label><textarea class="skills" rows="2" placeholder="Example: Canva, driving, French, campus tours"></textarea></div></div>'+
   '<h3>Choose every date you can help as '+r.name+'</h3>'+
   '<p class="small">Tap dates on the calendar. Add all dates across '+project+' that fit your life. You can update anytime with this same link.</p>'+
   '<div class="count">'+dates.length+' date'+(dates.length===1?'':'s')+' chosen for '+r.name+'</div>'+
-  '<div class="grid"><div><label>Usual start time</label><input type="time" class="def-start"></div>'+
-  '<div><label>Usual end time</label><input type="time" class="def-end"></div></div>'+
+  '<div class="grid-times"><div class="field time-field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="field-body"><label>Usual start time</label><input type="time" class="def-start"></div></div>'+
+  '<div class="field time-field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="field-body"><label>Usual end time</label><input type="time" class="def-end"></div></div></div>'+
   '<div class="tools"><button type="button" class="secondary-btn tool" data-tool="weekends">Select all weekends</button>'+
   '<button type="button" class="secondary-btn tool" data-tool="weekdays">Select all weekdays</button>'+
   '<button type="button" class="secondary-btn tool" data-tool="all">Select every day</button>'+
   '<button type="button" class="secondary-btn tool" data-tool="apply-time">Apply usual time to chosen dates</button>'+
   '<button type="button" class="secondary-btn tool" data-tool="clear">Clear all dates</button></div>'+
-  '<label>Repeat weekly pattern</label><p class="small">Tick the weekdays you are usually free, then apply them to the whole timeline. You can tap any date after to add or remove exceptions.</p>'+
+  '<p class="field-label">Repeat weekly pattern</p><p class="small">Tick the weekdays you are usually free, then apply them to the whole timeline. You can tap any date after to add or remove exceptions.</p>'+
   '<div class="pattern">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((d,n)=>'<label class="check"><input type="checkbox" class="pat" value="'+n+'"'+(st.pattern&&st.pattern.includes(n)?' checked':'')+'> '+d+'</label>').join('')+'</div>'+
   '<div class="tools"><button type="button" class="secondary-btn tool" data-tool="pattern">Apply weekly pattern to whole timeline</button></div>'+
   calendarHtml(id)+
   '<h3>Your chosen dates and times</h3><p class="small">Change the time for any single date, or remove a date as an exception.</p>'+
-  '<div class="sel-list">'+(dates.length?dates.map(s=>'<div class="sel-row" data-date="'+s+'"><b>'+fmtDate(s)+'</b>'+
-   '<input type="time" class="d-start" value="'+st.dates[s].start+'" aria-label="Start '+s+'">'+
-   '<input type="time" class="d-end" value="'+st.dates[s].end+'" aria-label="End '+s+'">'+
-   '<button type="button" class="secondary-btn remove-date">Remove</button></div>').join(''):'<p class="muted">No dates chosen yet.</p>')+'</div>'+
+  '<div class="sel-list">'+(dates.length?dates.map(s=>'<div class="sel-row" data-date="'+s+'"><span class="sel-date">'+fmtDate(s)+', '+s.slice(0,4)+'</span>'+
+   '<button type="button" class="secondary-btn remove-date">Remove</button>'+
+   '<div class="sel-times"><div class="time-box"><label>Start time</label><input type="time" class="d-start" value="'+st.dates[s].start+'" aria-label="Start '+s+'"></div>'+
+   '<div class="time-box"><label>End time</label><input type="time" class="d-end" value="'+st.dates[s].end+'" aria-label="End '+s+'"></div></div></div>').join(''):'<p class="muted">No dates chosen yet.</p>')+'</div>'+
   '<div class="role-actions">'+(i===1?'<button type="button" class="secondary-btn make-primary">Make this my primary portfolio</button>':'')+
   '<button type="button" class="secondary-btn remove-role">Remove this portfolio</button></div>';
   box.appendChild(sec);
@@ -324,7 +392,7 @@ function renderPanels(){
   sec.querySelector('.skills').value=st.skills||'';
   sec.querySelector('.def-start').value=st.defStart||'10:00';
   sec.querySelector('.def-end').value=st.defEnd||'12:00';
-  const rerender=()=>{savePanels();renderPanels();review()};
+  const rerender=()=>{renderPanels();review()};
   sec.querySelectorAll('.day:not(.out)').forEach(b=>b.onclick=()=>{savePanels();const s=ensureState(id);
    if(s.dates[b.dataset.date])delete s.dates[b.dataset.date];
    else s.dates[b.dataset.date]={start:s.defStart,end:s.defEnd};rerender()});
@@ -338,8 +406,9 @@ function renderPanels(){
   sec.querySelector('.remove-role').onclick=()=>toggleRole(id);
   const mp=sec.querySelector('.make-primary');
   if(mp)mp.onclick=()=>{savePanels();selected=[selected[1],selected[0]];renderRoles();renderPanels();review()};
-  sec.addEventListener('input',()=>{savePanels();review()});sec.addEventListener('change',()=>{savePanels();review()});
+  sec.addEventListener('input',()=>{paintCityFlags(sec.parentNode||document);savePanels();review()});sec.addEventListener('change',()=>{savePanels();review()});
  });
+ paintCityFlags(document);
 }
 function collect(){
  savePanels();
@@ -445,6 +514,7 @@ function hideNameList(){nameList.style.display='none';nameInput.setAttribute('ar
 function selectVolunteer(v){
  if(!v)return;matchedVolunteer=v;nameInput.value=v.name;hideNameList();syncClear();
  nameNote.innerHTML='<b>'+escHtml(v.name)+'</b> selected · '+escHtml(v.status)+(v.city?' · '+escHtml(v.city):'')+'. Check your portfolios and dates below, change anything that is not right.';
+ savePanels();
  if(v.city){Object.values(panelState).forEach(st=>{if(!st.city)st.city=v.city})}
  if(!selected.length&&(v.portfolios||[]).length){selected=[...new Set(v.portfolios.filter(id=>byId[id]))].slice(0,2);renderRoles()}
  renderPanels();review();
@@ -479,7 +549,7 @@ fetch('volunteers.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then
 });
 const restored=restore();
 if(restored){const s=document.getElementById('success');s.textContent='Welcome back. Your saved choices are loaded below. Update any dates, then save again. Last updated: '+(lastUpdated?new Date(lastUpdated).toLocaleString():'saved on this device')+'.';s.style.display='block'}
-renderRoles();renderPanels();review();
+renderRoles();renderPanels();paintCityFlags(document);review();
 if(pendingEventChoice){const e=document.getElementById('error');e.innerHTML='Events now sit with Welfare or Outreach, depending on the type. Student welcome, settlement and community events: choose <b>Welfare, Welcome and Settlement Guidance</b>. Partnership, recruitment and public events: choose <b>Outreach and People</b>.';e.style.display='block'}
 function submissionText(d){
  return 'Hello Cephas Amoah,\n\nI confirm my '+project+' volunteer availability for the whole timeline below. I can update anytime with my private link.\n\n'+
