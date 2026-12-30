@@ -1,0 +1,38 @@
+/* BuddyRide gallery: dynamic zoom, hover and lightbox. Loaded last. */
+.gal-filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.gal-chip{appearance:none;border:2px solid #0d2f45;background:#fff;color:#0d2f45;border-radius:999px;padding:10px 18px;font:700 15px Inter,Arial,sans-serif;cursor:pointer;transition:background .25s,color .25s,transform .18s}
+.gal-chip:hover{transform:translateY(-2px)}
+.gal-chip:active{transform:scale(.97)}
+.gal-chip[aria-pressed="true"]{background:#0d2f45;color:#fff}
+.gal-count{margin:0 0 16px;color:#486581;font:600 14px Inter,Arial,sans-serif}
+.card.gal{cursor:zoom-in;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .3s,box-shadow .35s!important;will-change:transform}
+.card.gal .gal-frame{overflow:hidden;border-radius:0}
+.card.gal img{transition:transform .6s cubic-bezier(.2,.7,.2,1)!important}
+.card.gal:hover,.card.gal:focus-visible{transform:translateY(-6px)!important;box-shadow:0 22px 44px rgba(13,47,69,.18)!important}
+.card.gal:hover img,.card.gal:focus-visible img{transform:scale(1.09)!important}
+.card.gal .copy h3{transition:color .25s}
+.card.gal:hover .copy h3{color:#0d2f45}
+.card.gal.gal-hide{display:none}
+.card.gal.gal-in{animation:galIn .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes galIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.gal-lightbox{position:fixed;inset:0;z-index:999;background:rgba(6,26,40,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+.gal-lightbox.open{display:flex;animation:galFade .25s both}
+@keyframes galFade{from{opacity:0}to{opacity:1}}
+.gal-stage{max-width:min(1100px,96vw);max-height:76vh;overflow:hidden;border-radius:18px;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.gal-stage img{max-width:100%;max-height:76vh;object-fit:contain;border-radius:18px;transition:transform .35s cubic-bezier(.2,.7,.2,1);cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+.gal-stage img.zoomed{cursor:zoom-out}
+.gal-caption{color:#fff;text-align:center;margin:16px 8px 4px;font:700 18px Inter,Arial,sans-serif}
+.gal-counter{color:#c6dcea;text-align:center;font:600 14px Inter,Arial,sans-serif;margin:0 0 12px}
+.gal-tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.gal-btn{appearance:none;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;min-width:48px;height:48px;padding:0 16px;font:800 16px Inter,Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.gal-btn:hover{background:#fff;color:#0d2f45}
+.gal-btn:active{transform:scale(.95)}
+.gal-close{position:absolute;top:16px;right:16px}
+body.gal-lock{overflow:hidden}
+@media(max-width:640px){.gal-chip{padding:9px 14px;font-size:14px}.gal-stage{max-height:68vh}.gal-stage img{max-height:68vh}.gal-caption{font-size:16px}}
+@media(prefers-reduced-motion:reduce){
+.gal-chip,.card.gal,.card.gal img,.gal-stage img,.gal-btn{transition:none!important;animation:none!important}
+.card.gal:hover,.card.gal:focus-visible{transform:none!important}
+.card.gal:hover img,.card.gal:focus-visible img{transform:none!important}
+.card.gal.gal-in,.gal-lightbox.open{animation:none!important}
+}
