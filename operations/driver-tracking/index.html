@@ -51,6 +51,10 @@
   button:disabled{opacity:.45;cursor:not-allowed}
   .btn-activate{background:var(--navy);color:#fff;font-size:19px;min-height:68px;margin-top:18px}
   .btn-activate:active{background:#123c58}
+  .btn-activate.on{background:var(--green);color:#16240a}
+  .activation-banner{display:none;background:#f4f8e8;border:2px solid var(--green);color:var(--navy);border-radius:16px;padding:16px;margin-top:14px;font-weight:800;font-size:17px}
+  .activation-banner.show{display:block}
+  .btn-send{font-size:19px;min-height:68px;border:2px solid var(--navy)}
   .btn-send{background:var(--green);color:#16240a;font-size:17px;margin-top:14px;display:none}
   .btn-send.show{display:block}
   .btn-copy{background:#fff;color:var(--navy);border-color:var(--navy);margin-top:10px;display:none}
@@ -126,12 +130,13 @@
       </div>
 
       <button class="btn-activate" id="btn-activate" type="button">Activate tracking</button>
+      <div class="activation-banner" id="activation-banner" role="status" aria-live="polite"></div>
       <button class="btn-send" id="btn-send" type="button">Send update by email</button>
       <button class="btn-copy" id="btn-copy" type="button">Copy update</button>
       <p class="hint" id="copy-note" aria-live="polite"></p>
     </div>
 
-    <div class="card hidden" id="status-card">
+    <div class="card" id="status-card">
       <div class="status"><span class="dot" id="status-dot"></span><span id="status-text">Not tracking</span></div>
       <div class="stats">
         <div class="stat"><div class="k">Accuracy</div><div class="v" id="stat-accuracy">Waiting for GPS</div></div>
@@ -149,7 +154,7 @@
       </div>
     </div>
 
-    <div class="card hidden" id="stage-card">
+    <div class="card" id="stage-card">
       <h2>Pickup stages</h2>
       <p class="sub">Tap each stage as you reach it. The tap opens a ready made email to BuddyRide with your stage and location.</p>
       <div class="stage-list" id="stage-list"></div>
@@ -343,8 +348,8 @@
   }
   function refreshSendButton(){
     var btn = $("btn-send");
-    if(state.lastUpdate && state.queue.length > 0 && state.tracking && !state.finished){
-      btn.textContent = "Send location update (" + state.queue.length + (state.queue.length === 1 ? " point" : " points") + ")";
+    if(state.tracking && !state.finished){
+      btn.textContent = state.queue.length > 0 ? "Send update now (" + state.queue.length + (state.queue.length === 1 ? " point" : " points") + ")" : "Send update now";
       btn.classList.add("show");
     } else if(state.lastUpdate && !state.finished){
       btn.textContent = "Send update by email";
@@ -427,22 +432,23 @@
     $("stat-accuracy").textContent = pt.accuracy == null ? "Unknown" : "About " + pt.accuracy + " m";
     $("stat-updated").textContent = fmtTime(new Date(pt.timestamp));
     $("stat-coords").textContent = pt.lat.toFixed(4) + ", " + pt.lon.toFixed(4);
-    if(!state.paused && !state.finished) setStatus("Tracking is on", "live");
+    if(!state.paused && !state.finished){ setStatus("Tracking is on, GPS live", "live"); $("activation-banner").textContent="Tracking is ON and GPS is live. Stage: "+(state.stage?state.stage.replace(/_/g," "):"Driver en route")+". Tap Send update now to share it."; }
     refreshSendButton();
   }
   function onGeoError(err){
     if(err && err.code === 1){
-      showAlert("Location permission was denied, so tracking cannot start. Please allow location for this site in your browser settings, then tap Activate tracking again. On iPhone: Settings, Privacy and Security, Location Services, Safari Websites, While Using the App. On Android: tap the lock icon in Chrome, Permissions, Location, Allow.");
-      setStatus("Location permission denied", "stopped");
-      stopWatch();
-      state.tracking = false;
-      $("btn-activate").classList.remove("hidden");
-      $("btn-activate").textContent = "Activate tracking";
-      refreshStageButtons();
+      showAlert("Location permission was denied. Tracking stages are still on: tap each stage below and Send update now. To share GPS, allow location: iPhone Settings, Privacy and Security, Location Services, Safari Websites, While Using the App. Android: lock icon in Chrome, Permissions, Location, Allow. Then tap Try GPS again.");
+      setStatus("Tracking on, GPS permission denied", "paused");
+      $("activation-banner").textContent = "Tracking is ON without GPS. Stage: Driver en route. Tap Send update now, then tap each stage as you reach it.";
+      $("btn-activate").textContent = "Try GPS again";
+      $("btn-activate").disabled = false;
+      $("btn-activate").classList.remove("on");
+      refreshStageButtons(); refreshSendButton();
+      $("alert").scrollIntoView({behavior:"smooth",block:"center"});
     } else if(err && err.code === 3){
-      setStatus("Waiting for GPS signal", "paused");
+      setStatus("Tracking on, waiting for GPS", "paused"); $("activation-banner").textContent="Tracking is ON. Stage: Driver en route. Waiting for GPS, you can still tap Send update now and use stages.";
     } else {
-      setStatus("Location unavailable, retrying", "paused");
+      setStatus("Tracking on, GPS unavailable", "paused"); $("activation-banner").textContent="Tracking is ON without a GPS fix yet. Stage: Driver en route. Tap Send update now and use stages.";
     }
   }
 
@@ -478,23 +484,33 @@
 
   $("btn-activate").addEventListener("click", function(){
     if(blocked || state.finished) return;
-    if(!("geolocation" in navigator) || !navigator.geolocation){
-      showAlert("This browser does not support location, so tracking cannot start here. Please open this link in Safari on iPhone or Chrome on Android, then tap Activate tracking.");
-      return;
-    }
     $("alert").classList.remove("show");
     state.tracking = true;
     state.paused = false;
-    $("status-card").classList.remove("hidden");
-    $("stage-card").classList.remove("hidden");
-    $("btn-activate").classList.add("hidden");
-    setStatus("Starting GPS", "paused");
-    startWatch();
-    requestWakeLock();
+    if(!state.stage) state.stage = "en_route";
+    $("btn-activate").textContent = "Tracking is ON";
+    $("btn-activate").classList.add("on");
+    $("btn-activate").disabled = true;
+    var banner = $("activation-banner");
+    banner.textContent = "Tracking is ON. Stage: Driver en route. Asking your phone for GPS permission now. Tap Send update now to share activation.";
+    banner.classList.add("show");
+    setStatus("Tracking on, starting GPS", "paused");
     buildUpdate("activated");
     refreshStageButtons();
     refreshSendButton();
-    $("copy-note").textContent = "Tracking is on. Use the green send button to share updates, and tap each stage below as you reach it.";
+    $("copy-note").textContent = "Activated. The green Send update now button shares this with BuddyRide. Stage buttons below work even without GPS.";
+    banner.scrollIntoView({behavior:"smooth",block:"center"});
+    if(!("geolocation" in navigator) || !navigator.geolocation){
+      showAlert("This browser does not support GPS. Tracking stages are still on: tap Send update now and each stage. For GPS, open this link in Safari on iPhone or Chrome on Android.");
+      setStatus("Tracking on, no GPS in this browser", "paused");
+      $("btn-activate").textContent = "Tracking is ON, no GPS";
+      return;
+    }
+    try{
+      navigator.geolocation.getCurrentPosition(onPosition, onGeoError, {enableHighAccuracy:true, maximumAge:0, timeout:15000});
+      startWatch();
+    }catch(e){ onGeoError({code:2}); }
+    requestWakeLock();
   });
 
   function onStage(stageId){
@@ -541,15 +557,15 @@
     stopWatch();
     releaseWakeLock();
     setStatus("Tracking stopped", "stopped");
-    $("btn-activate").classList.remove("hidden");
-    $("btn-activate").textContent = "Restart tracking";
+    $("btn-activate").disabled=false; $("btn-activate").classList.remove("on");
+    $("btn-activate").textContent = "Restart tracking"; $("activation-banner").textContent="Tracking stopped.";
     refreshStageButtons();
     prepareAndSend("stopped");
   });
 
   $("btn-send").addEventListener("click", function(){
-    if(state.queue.length > 0 && state.tracking){
-      prepareAndSend("location");
+    if(state.tracking){
+      prepareAndSend(state.queue.length > 0 ? "location" : "activated");
       $("copy-note").textContent = "Please tap send in your mail app to share this location update.";
     } else if(state.lastUpdate){
       openEmail(state.lastUpdate);
