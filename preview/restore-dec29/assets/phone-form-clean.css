@@ -1,0 +1,143 @@
+/* Phone form font and full details, Raphael Dec 30 09:00 Toronto.
+   Phone font was big and details in forms did not show in full.
+   Loaded last, after institution-flight. Desktop unchanged.
+   Phone scale: heading 29, lead 15, label 13, value 16 (iOS zoom safe),
+   suggestion 15 and 13, button 16. Long values wrap in full through
+   the mirror in phone-form-clean.js, never ellipsis or nowrap. */
+@media(max-width:700px){
+  /* Card and headings */
+  .booking{padding:24px 16px!important;border-radius:26px!important}
+  #settlementForm,#volunteerForm,#partnerForm,.apply-card{padding:22px 16px!important;border-radius:26px!important}
+  .booking h2{font-size:29px!important;line-height:1.12!important;margin:0 0 10px!important}
+  #settlementForm h3,#volunteerForm h3,#partnerForm h3,.apply-section h2{font-size:26px!important;line-height:1.15!important}
+  .booking>p,#settlementForm .collapsible-body>p,#volunteerForm .collapsible-body>p,#partnerForm .collapsible-body>p,.apply-section .sub{
+    font-size:15px!important;line-height:1.5!important}
+  .booking .steplabel{font-size:12px!important;margin:8px 0 10px!important}
+  .booking .collapsible-head,#settlementForm .collapsible-head,#volunteerForm .collapsible-head,#partnerForm .collapsible-head{
+    font-size:16px!important;overflow-wrap:anywhere}
+
+  /* Fields: slimmer gutter gives the value more room */
+  .booking .field,#settlementForm .field,#volunteerForm .field,#partnerForm .field,#vacancyForm .field{
+    padding:13px 14px!important;border-radius:16px!important;min-height:0!important;height:auto!important;overflow:visible!important}
+  .booking .field.has-icon,#settlementForm .field.has-icon,#volunteerForm .field.has-icon,#partnerForm .field.has-icon,#vacancyForm .field.has-icon{
+    padding-left:52px!important}
+  #volunteerForm .vol-step .field{padding:13px 14px 13px 52px!important}
+  #settlementForm .field,#partnerForm .field{padding:13px 14px 13px 52px!important}
+  .field-icon,#volunteerForm .vol-step .field>.field-icon,#settlementForm .field-icon,#partnerForm .field-icon{
+    left:14px!important;top:16px!important;transform:none!important;width:24px!important;height:24px!important}
+  .booking .field>span,#settlementForm .field>span,#volunteerForm .field>span,#partnerForm .field>span,#vacancyForm .field>label{
+    font-size:13px!important;line-height:1.35!important;margin:0 0 3px!important;overflow-wrap:anywhere;white-space:normal!important}
+  .booking .field input,.booking .field select,.booking .field textarea,
+  #settlementForm .field input,#settlementForm .field select,#settlementForm .field textarea,
+  #volunteerForm .field input,#volunteerForm .field select,#volunteerForm .field textarea,
+  #partnerForm .field input,#partnerForm .field select,#partnerForm .field textarea,
+  #vacancyForm .field input,#vacancyForm .field select,#vacancyForm .field textarea{
+    font-size:16px!important;line-height:1.35!important;min-height:22px!important;
+    text-overflow:clip!important;overflow-wrap:anywhere}
+  #volunteerForm .vol-step .field input,#volunteerForm .vol-step .field select,#volunteerForm .vol-step .field textarea{font-size:16px!important;min-height:22px!important}
+  .booking input[type=date],.booking input[type=time],#settlementForm input[type=date],#settlementForm input[type=time],
+  #volunteerForm input[type=date],#partnerForm input[type=date]{font-size:16px!important}
+  .booking .hint,#settlementForm .hint,#volunteerForm .hint,#partnerForm .hint,#vacancyForm .help,
+  .booking .field-error,#settlementForm .field-error,#volunteerForm .field-error,#partnerForm .field-error,
+  .booking .field-warning{font-size:12.5px!important;line-height:1.45!important;overflow-wrap:anywhere;white-space:normal!important}
+  .email-badge,.optional-tag{font-size:10px!important}
+
+  /* Combo row: chip, wrapping value, chevron */
+  .booking .combo,#settlementForm .combo,#volunteerForm .combo,#partnerForm .combo,#vacancyForm .combo{
+    gap:8px!important;align-items:flex-start!important}
+  .booking .combo:after,#settlementForm .combo:after,#volunteerForm .combo:after,#partnerForm .combo:after{
+    font-size:18px!important;padding-top:2px}
+  .flag-chip,#volunteerForm .vol-step .flag-chip.on{width:30px!important;height:22px!important;margin-top:1px}
+  .inst-chip{width:30px!important;height:30px!important;border-radius:8px}
+  .ps-flag{width:30px!important;height:22px!important;margin-right:8px}
+
+  /* Wrapping value mirror, built by phone-form-clean.js.
+     The real input sits over it with transparent text until focus,
+     so the full detail wraps over two or three lines and the field grows. */
+  .booking .field .br-value-wrap,#settlementForm .field .br-value-wrap,#volunteerForm .field .br-value-wrap,
+  #partnerForm .field .br-value-wrap,#vacancyForm .field .br-value-wrap{
+    position:relative;flex:1 1 auto;min-width:0;display:block;
+    text-transform:none!important;color:#000!important;font-size:16px!important;font-weight:500!important;letter-spacing:-.02em!important;margin:0!important}
+  .booking .field .br-value-mirror,#settlementForm .field .br-value-mirror,#volunteerForm .field .br-value-mirror,
+  #partnerForm .field .br-value-mirror,#vacancyForm .field .br-value-mirror{
+    display:block;font-size:16px!important;line-height:1.35!important;font-weight:500!important;color:#000!important;
+    text-transform:none!important;letter-spacing:-.02em!important;overflow-wrap:anywhere;white-space:pre-wrap;min-height:22px;pointer-events:none;margin:0!important}
+  .booking .field .br-value-mirror.is-placeholder,#settlementForm .field .br-value-mirror.is-placeholder,
+  #volunteerForm .field .br-value-mirror.is-placeholder,#partnerForm .field .br-value-mirror.is-placeholder,
+  #vacancyForm .field .br-value-mirror.is-placeholder{color:#9a9a9a!important;font-weight:400!important}
+  .booking .field .br-value-wrap>input,#settlementForm .field .br-value-wrap>input,#volunteerForm .field .br-value-wrap>input,
+  #partnerForm .field .br-value-wrap>input,#vacancyForm .field .br-value-wrap>input{
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+    color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:#000;background:transparent!important}
+  .booking .field .br-value-wrap>input:focus,#settlementForm .field .br-value-wrap>input:focus,
+  #volunteerForm .field .br-value-wrap>input:focus,#partnerForm .field .br-value-wrap>input:focus,
+  #vacancyForm .field .br-value-wrap>input:focus{color:#000!important;-webkit-text-fill-color:#000!important}
+  .br-value-wrap>input:focus+.br-value-mirror{visibility:hidden}
+
+  /* Suggestions fit the phone and wrap in full */
+  .booking .suggest,#settlementForm .suggest,#volunteerForm .suggest,#partnerForm .suggest,#vacancyForm .suggest{
+    max-width:calc(100vw - 32px)!important;max-height:46vh!important;overflow-y:auto!important;overflow-x:hidden!important}
+  .booking .field.has-icon .suggest,#volunteerForm .vol-step .suggest,#vacancyForm .suggest{left:-52px!important;right:-14px!important}
+  .booking .suggest button,#settlementForm .suggest button,#volunteerForm .suggest button,#partnerForm .suggest button,#vacancyForm .suggest button{
+    font-size:15px!important;line-height:1.35!important;padding:11px 12px!important;align-items:flex-start!important;
+    white-space:normal!important;overflow-wrap:anywhere;text-transform:none!important}
+  .suggest button>span{overflow-wrap:anywhere;white-space:normal!important;line-height:1.35!important}
+  .suggest button>small,.booking .suggest button small,#settlementForm .suggest button small,
+  #volunteerForm .suggest button small,#partnerForm .suggest button small,#vacancyForm .suggest button small{
+    font-size:13px!important;white-space:normal!important;overflow-wrap:anywhere;text-align:right;line-height:1.35!important}
+  .suggest-flag{width:30px!important;height:22px!important;margin-right:9px!important;margin-top:1px}
+  .suggest .inst-chip{width:30px!important;height:30px!important;margin-right:9px!important}
+
+  /* Selection cards, consent, review */
+  .ps-heading h4{font-size:20px!important}
+  .ps-sub{font-size:14px!important}
+  .ps-count{font-size:13px!important;padding:6px 11px}
+  #settlementForm .choice,#partnerForm .choice{min-height:0!important;padding:15px 46px 15px 15px!important;gap:12px!important}
+  .ps-ico{width:44px;height:44px}
+  .ps-ico svg{width:23px;height:23px}
+  .ps-txt b{font-size:16px;line-height:1.3}
+  .ps-txt small{font-size:13.5px;line-height:1.4}
+  .ps-check{right:13px;width:27px;height:27px}
+  .booking .consent-box,#settlementForm .consent-box,#volunteerForm .consent-box,#partnerForm .consent-box,#vacancyForm .consent-box{
+    font-size:14.5px!important;line-height:1.5!important;padding:15px!important;overflow-wrap:anywhere;
+    display:flex!important;gap:12px!important;align-items:flex-start!important}
+  .booking .consent-box>input,#settlementForm .consent-box>input,#volunteerForm .consent-box>input,
+  #partnerForm .consent-box>input,#vacancyForm .consent-box>input{
+    flex:none!important;width:24px!important;height:24px!important;min-height:24px!important;margin:2px 0 0!important}
+  .booking .consent-box>span,#settlementForm .consent-box>span,#volunteerForm .consent-box>span,
+  #partnerForm .consent-box>span,#vacancyForm .consent-box>span{flex:1 1 auto;min-width:0}
+  .booking .review{font-size:14.5px!important;line-height:1.6!important;padding:14px!important;
+    overflow-wrap:anywhere;white-space:pre-wrap!important}
+  .booking .optional-box>summary{font-size:15px!important;overflow-wrap:anywhere}
+
+  /* Buttons and sticky bar safe area */
+  .booking .nextbtn,#settlementForm .form-submit,#volunteerForm .form-submit,#partnerForm .form-submit,#vacancyForm button[type=submit]{
+    font-size:16px!important;min-height:56px!important;padding:15px!important;border-radius:14px!important;
+    white-space:normal!important;overflow-wrap:anywhere}
+  .booking .backbtn,#volunteerForm .vol-back{font-size:16px!important;min-height:56px!important;padding:15px!important}
+  .booking form,.booking .step-panel{padding-bottom:env(safe-area-inset-bottom)}
+  .br-form-expanded{padding-left:10px;padding-right:10px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+  .br-form-expanded form,.br-form-expanded .booking-card{padding:20px 14px}
+  .booking.br-form-expanded{padding:calc(var(--br-header-h) + 14px) 16px calc(40px + env(safe-area-inset-bottom))!important;
+    box-sizing:border-box!important;max-width:100vw!important;width:100%!important}
+  .booking.br-form-expanded h2{font-size:27px!important;white-space:normal!important;overflow-wrap:anywhere;max-width:100%;padding-right:58px;box-sizing:border-box}
+  .booking.br-form-expanded>p{max-width:100%;overflow-wrap:anywhere;padding-right:58px;box-sizing:border-box}
+  /* Stats cards must not paint over the expanded form */
+  body.br-form-open>.wrap.grid{visibility:hidden}
+  #vacancyForm .field textarea{margin-left:0!important;padding-left:3px!important;text-indent:0!important;box-sizing:border-box!important;width:100%!important}
+  html,body{overflow-x:hidden}
+  /* Header fits the phone, nothing cut off on the right */
+  .nav{gap:7px!important;padding-left:10px!important;padding-right:10px!important}
+  .nav .brand img{width:104px!important}
+  .nav>.btn{padding:11px 13px!important;min-height:46px!important;font-size:14px!important;white-space:nowrap!important}
+  .burger{min-width:0!important;padding:10px 12px!important;gap:7px!important;font-size:14px!important}
+}
+@media(max-width:380px){
+  .booking h2{font-size:27px!important}
+  #settlementForm h3,#volunteerForm h3,#partnerForm h3,.apply-section h2{font-size:24px!important}
+  .booking,#settlementForm,#volunteerForm,#partnerForm,.apply-card{padding-left:13px!important;padding-right:13px!important}
+  .booking .field.has-icon,#settlementForm .field.has-icon,#volunteerForm .field.has-icon,#partnerForm .field.has-icon,#vacancyForm .field.has-icon,
+  #volunteerForm .vol-step .field,#settlementForm .field,#partnerForm .field{padding-left:48px!important}
+  .field-icon,#volunteerForm .vol-step .field>.field-icon,#settlementForm .field-icon,#partnerForm .field-icon{left:12px!important;width:22px!important;height:22px!important}
+  .booking .field.has-icon .suggest,#volunteerForm .vol-step .suggest,#vacancyForm .suggest{left:-48px!important;right:-13px!important}
+}
