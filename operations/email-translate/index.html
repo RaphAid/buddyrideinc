@@ -28,6 +28,7 @@ p{font-size:16px;line-height:1.65;margin:0 0 18px}
 .slots .dates{font-size:19px;font-weight:800;color:#0a2a4a;margin-bottom:8px}
 .slots .rule{font-weight:700;margin-bottom:8px}
 .btn{display:inline-block;background:#000;color:#fff!important;padding:15px 28px;border-radius:999px;text-decoration:none;font-weight:800;font-size:16px;margin-top:6px}
+.btn.disabled{background:#64748b;cursor:not-allowed}
 .private{font-size:13px;color:#334155;margin:12px 0 0}
 .details{border-top:1px solid #e2e8f0;margin:6px 0 20px}
 .row{display:flex;gap:16px;padding:11px 0;border-bottom:1px solid #e2e8f0;font-size:16px;line-height:1.5}
@@ -68,12 +69,26 @@ footer a{color:#2563eb}
 <script>
 "use strict";
 /* BuddyRide email Translate page.
-   Personal details arrive only in the URL fragment after #.
-   Nothing personal is stored in this published page. */
+   kind and lang are public: read them from the query string first
+   (?kind=availability&lang=en), then from the fragment. Email apps
+   can strip or mangle a fragment, so kind must never depend on it.
+   Personal details (name, private choose link, phones) arrive only
+   in the URL fragment after #. Nothing personal is stored here.
+   Missing or unknown kind defaults to the safe generic volunteer
+   slots email, never to welcome or confirmation. */
+const query = new URLSearchParams(location.search);
 const q = new URLSearchParams(location.hash.slice(1));
 const pick = (...keys) => { for (const k of keys) { const v = q.get(k); if (v) return v; } return ""; };
+const pickPublic = (...keys) => {
+  for (const k of keys) { const v = query.get(k); if (v) return v; }
+  return pick(...keys);
+};
+const KIND_ALIASES = {availability:"availability",volunteer:"availability",slots:"availability",
+  confirmation:"confirmation",confirmed:"confirmation",pickup:"confirmation",
+  reminder:"reminder",landed:"landed",welcome:"welcome",settlement:"welcome"};
+const rawKind = (pickPublic("kind","type") || "").trim().toLowerCase();
 const D = {
-  kind: (pick("kind") || "confirmation").toLowerCase(),
+  kind: KIND_ALIASES[rawKind] || "availability",
   name: pick("name","rider","volunteer"),
   city: pick("city"),
   driver: pick("driver"),
@@ -94,7 +109,7 @@ const digits = s => String(s || "").replace(/\D/g, "");
 const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] || "");
 
 const T = {
-en:{tagline:"Free airport rides and settlement guidance",hello:"Hello {name},",
+en:{helloNoName:"Hello,",slotsNoLink:"Open the private link in your email to choose your slots.",tagline:"Free airport rides and settlement guidance",hello:"Hello {name},",
  availBadge:"Winter 2027 availability",availTitle:"Thank you for standing with BuddyRide, please choose your Winter 2027 dates",
  slotsKicker:"WINTER 2027 PROJECT",slotsTitle:"Choose your volunteer slots",slotsDates:"Dec 10, 2026 to Jan 31, 2027",
  slotsRule:"Main portfolio required. Second portfolio optional.",
@@ -127,7 +142,7 @@ en:{tagline:"Free airport rides and settlement guidance",hello:"Hello {name},",
  questions:'Questions? Reply to <a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a> or visit <a href="https://www.buddyride.org/">buddyride.org</a>.',
  copyright:'Copyright 2026 BuddyRide | <a href="https://www.buddyride.org/">buddyride.org</a>',
  unsubscribe:'<a href="mailto:buddyrideinc@gmail.com?subject=Unsubscribe%20or%20manage%20preferences">Unsubscribe or manage preferences</a>'},
-fr:{tagline:"Prise en charge gratuite à l'aéroport et aide à l'installation",hello:"Bonjour {name},",
+fr:{helloNoName:"Bonjour,",slotsNoLink:"Ouvre le lien privé dans ton courriel pour choisir tes créneaux.",tagline:"Prise en charge gratuite à l'aéroport et aide à l'installation",hello:"Bonjour {name},",
  availBadge:"Disponibilités hiver 2027",availTitle:"Merci de soutenir BuddyRide, choisis tes dates pour l'hiver 2027",
  slotsKicker:"PROJET HIVER 2027",slotsTitle:"Choisis tes créneaux de bénévolat",slotsDates:"10 déc. 2026 au 31 janv. 2027",
  slotsRule:"Portefeuille principal requis. Deuxième portefeuille facultatif.",
@@ -160,7 +175,7 @@ fr:{tagline:"Prise en charge gratuite à l'aéroport et aide à l'installation",
  questions:'Des questions ? Réponds à <a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a> ou visite <a href="https://www.buddyride.org/">buddyride.org</a>.',
  copyright:'Copyright 2026 BuddyRide | <a href="https://www.buddyride.org/">buddyride.org</a>',
  unsubscribe:'<a href="mailto:buddyrideinc@gmail.com?subject=Unsubscribe%20or%20manage%20preferences">Se désabonner ou gérer les préférences</a>'},
-es:{tagline:"Recogida gratuita en el aeropuerto y orientación para instalarte",hello:"Hola, {name}:",
+es:{helloNoName:"Hola:",slotsNoLink:"Abre el enlace privado de tu correo para elegir tus horarios.",tagline:"Recogida gratuita en el aeropuerto y orientación para instalarte",hello:"Hola, {name}:",
  availBadge:"Disponibilidad invierno 2027",availTitle:"Gracias por apoyar a BuddyRide, elige tus fechas de invierno 2027",
  slotsKicker:"PROYECTO INVIERNO 2027",slotsTitle:"Elige tus horarios de voluntariado",slotsDates:"10 dic. 2026 al 31 ene. 2027",
  slotsRule:"Cartera principal obligatoria. Segunda cartera opcional.",
@@ -193,7 +208,7 @@ es:{tagline:"Recogida gratuita en el aeropuerto y orientación para instalarte",
  questions:'¿Preguntas? Responde a <a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a> o visita <a href="https://www.buddyride.org/">buddyride.org</a>.',
  copyright:'Copyright 2026 BuddyRide | <a href="https://www.buddyride.org/">buddyride.org</a>',
  unsubscribe:'<a href="mailto:buddyrideinc@gmail.com?subject=Unsubscribe%20or%20manage%20preferences">Cancelar suscripción o gestionar preferencias</a>'},
-zh:{tagline:"免费机场接送和安顿指导",hello:"{name}，你好：",
+zh:{helloNoName:"你好：",slotsNoLink:"请打开你邮件中的私人链接来选择时段。",tagline:"免费机场接送和安顿指导",hello:"{name}，你好：",
  availBadge:"2027 冬季可用时间",availTitle:"感谢你支持 BuddyRide，请选择你的 2027 冬季日期",
  slotsKicker:"2027 冬季项目",slotsTitle:"选择你的志愿者时段",slotsDates:"2026年12月10日至2027年1月31日",
  slotsRule:"必须选择主要职责。可以选择第二职责（可选）。",
@@ -226,7 +241,7 @@ zh:{tagline:"免费机场接送和安顿指导",hello:"{name}，你好：",
  questions:'有问题？回复 <a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a> 或访问 <a href="https://www.buddyride.org/">buddyride.org</a>。',
  copyright:'Copyright 2026 BuddyRide | <a href="https://www.buddyride.org/">buddyride.org</a>',
  unsubscribe:'<a href="mailto:buddyrideinc@gmail.com?subject=Unsubscribe%20or%20manage%20preferences">退订或管理偏好</a>'},
-hi:{tagline:"मुफ़्त एयरपोर्ट पिकअप और बसने में मार्गदर्शन",hello:"नमस्ते {name},",
+hi:{helloNoName:"नमस्ते,",slotsNoLink:"अपने स्लॉट चुनने के लिए अपने ईमेल में दिया गया निजी लिंक खोलें।",tagline:"मुफ़्त एयरपोर्ट पिकअप और बसने में मार्गदर्शन",hello:"नमस्ते {name},",
  availBadge:"सर्दी 2027 उपलब्धता",availTitle:"BuddyRide के साथ खड़े होने के लिए धन्यवाद, अपनी सर्दी 2027 तारीख़ें चुनें",
  slotsKicker:"सर्दी 2027 परियोजना",slotsTitle:"अपने स्वयंसेवक स्लॉट चुनें",slotsDates:"10 दिसंबर 2026 से 31 जनवरी 2027",
  slotsRule:"मुख्य पोर्टफ़ोलियो आवश्यक है। दूसरा पोर्टफ़ोलियो वैकल्पिक है।",
@@ -286,22 +301,26 @@ function render(code){
   document.getElementById("langs").innerHTML = LANGS.map(([c,label]) =>
     `<button type="button" data-lang="${c}" aria-pressed="${c===code}">${label}</button>`).join("");
   document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
-    q.set("lang", b.dataset.lang); history.replaceState(null,"","#"+q.toString()); render(b.dataset.lang);
+    const next = new URLSearchParams(location.search);
+    next.set("kind", D.kind); next.set("lang", b.dataset.lang);
+    history.replaceState(null,"",location.pathname+"?"+next.toString()+location.hash);
+    render(b.dataset.lang);
   }));
-  const name = D.name || "friend";
+  const name = D.name || "";
   let badge, title, body, why = t.whyRider;
   if(D.kind === "availability"){
     badge = t.availBadge; title = t.availTitle; why = t.whyTeam;
     const choose = safeUrl(D.choose);
-    body = `<p>${esc(fill(t.hello,{name}))}</p>
+    body = `<p>${esc(name ? fill(t.hello,{name}) : t.helloNoName)}</p>
     <section class="slots"><p class="kicker">${esc(t.slotsKicker)}</p><h2>${esc(t.slotsTitle)}</h2>
     <p class="dates">${esc(t.slotsDates)}</p><p class="rule">${esc(t.slotsRule)}</p><p>${esc(t.slotsAuto)}</p>
-    ${choose ? `<a class="btn" href="${esc(choose)}">${esc(t.slotsBtn)}</a><p class="private">${esc(t.slotsPrivate)}</p>` : ""}</section>
+    ${choose ? `<a class="btn" href="${esc(choose)}">${esc(t.slotsBtn)}</a><p class="private">${esc(t.slotsPrivate)}</p>`
+             : `<span class="btn disabled" aria-disabled="true">${esc(t.slotsBtn)}</span><p class="private">${esc(t.slotsNoLink)}</p>`}</section>
     ${t.availBody.map(p => `<p>${esc(p)}</p>`).join("")}
     <div class="signoff"><p>${esc(t.gratitude)}</p><p><b>${esc(t.cephas)}</b></p><p>${esc(t.cephasRole)}</p></div>`;
   } else if(D.kind === "welcome"){
     badge = t.welcomeBadge;
-    title = fill(D.city ? t.welcomeTitle : t.welcomeTitleNoCity, {city:D.city, name});
+    title = fill(D.city ? t.welcomeTitle : t.welcomeTitleNoCity, {city:D.city, name:name || "friend"});
     body = `<p>${esc(t.welcomeIntro)}</p><ol>${t.checklist.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`;
   } else {
     const landed = D.kind === "landed", reminder = D.kind === "reminder";
@@ -309,7 +328,7 @@ function render(code){
     title = landed ? t.landedTitle : reminder ? t.remTitle : t.confTitle;
     const intro = landed ? t.landedIntro : reminder ? t.remIntro : t.confIntro;
     const steps = landed ? t.landedSteps : t.steps;
-    body = `<p>${esc(fill(t.hello,{name}))}</p><p>${esc(intro)}</p>
+    body = `<p>${esc(name ? fill(t.hello,{name}) : t.helloNoName)}</p><p>${esc(intro)}</p>
     <div class="people">${person(D.driver,t.driver,D.dd,t)}${person(D.welfare,t.welfare,D.wd,t)}</div>
     ${detailRows(t)}<h3>${esc(t.what)}</h3><ol>${steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`;
   }
@@ -318,7 +337,8 @@ function render(code){
   document.getElementById("content").innerHTML = `<h1>${esc(title)}</h1>` + body;
   document.getElementById("footer").innerHTML = footer(t, why);
 }
-render(T[q.get("lang")] ? q.get("lang") : "en");
+const rawLang = (pickPublic("lang","language") || "en").trim().toLowerCase().split("-")[0];
+render(T[rawLang] ? rawLang : "en");
 </script>
 </body>
 </html>
