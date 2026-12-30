@@ -36,7 +36,7 @@ function countryFor(name,value){
  if(name==='school'&&/(arizona|west virginia|mit|massachusetts|ucla|california|texas|new york university|harvard|stanford|pittsburgh|phoenix)/.test(v))return 'USA';
  return '';
 }
-['city','school'].forEach(function(name){
+['city'].forEach(function(name){
  var input=form.querySelector('[name="'+name+'"]');if(!input)return;
  var combo=input.closest('.combo');
  if(!combo){combo=document.createElement('div');combo.className='combo';input.parentNode.insertBefore(combo,input);combo.appendChild(input)}

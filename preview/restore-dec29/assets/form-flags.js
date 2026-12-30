@@ -1,4 +1,5 @@
-/* Country flags + icons for booking form, reference design Dec 29 */
+/* Country flags + icons for booking form, reference design Dec 29.
+   University is not here: institutions show their own logo, see institution-flight.js. */
 (function(){
 var CA='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><rect width="15" height="40" fill="#d80621"/><rect x="45" width="15" height="40" fill="#d80621"/><path fill="#d80621" d="M30 7l2.2 5.4 4-2.6-1.2 5 5.2-1.4-3.4 4.6 4.4 1-4.8 2.6 2 4-4.6-2.4L32 28h-4l-1.8-4.8-4.6 2.4 2-4-4.8-2.6 4.4-1-3.4-4.6 5.2 1.4-1.2-5 4 2.6z"/></svg>';
 var US='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40">'+Array.from({length:13},function(_,i){return '<rect y="'+(i*40/13).toFixed(2)+'" width="60" height="'+(40/13+.2).toFixed(2)+'" fill="'+(i%2?'#fff':'#b22234')+'"/>'}).join('')+'<rect width="26" height="21.5" fill="#3c3b6e"/>'+Array.from({length:9},function(_,r){return Array.from({length:r%2?5:6},function(_,c){return '<circle cx="'+(2.4+c*4.3+(r%2?2.1:0)).toFixed(1)+'" cy="'+(2.2+r*2.2).toFixed(1)+'" r="1" fill="#fff"/>'}).join('')}).join('')+'</svg>';
@@ -20,7 +21,7 @@ function countryOf(name,value){
  if(/, USA$/.test(value)||value==='USA')return 'USA';
  return '';
 }
-['airport','university','fromCountry'].forEach(function(name){
+['airport','fromCountry'].forEach(function(name){
  var input=document.querySelector('#rideForm [name="'+name+'"]');if(!input)return;
  var field=input.closest('.field'),combo=input.closest('.combo');
  field.classList.add('has-icon');
