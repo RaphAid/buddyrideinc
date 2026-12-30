@@ -100,3 +100,65 @@ h1,h2,h3,h4{letter-spacing:-.04em;font-weight:800}
 .booking .field select,#settlementForm .field select,#volunteerForm .field select,#partnerForm .field select,#vacancyForm .field select{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;
   background-repeat:no-repeat!important;background-position:right 4px center!important;background-size:22px!important}
+
+/* Dec 30 volunteer check: modern-font-forms tint rules use :has(), which
+   outranks the plain pill rule above, so email, city, school and role
+   fields still showed green and blue tints. Reference is plain #f2f2f2
+   on every field, no tints. Same for the vol-step label size. */
+#volunteerForm .field:has(input[name="email"]),
+#volunteerForm .field:has(input[name="city"]),
+#volunteerForm .field:has(input[name="school"]),
+#volunteerForm .field:has(select[name="primaryRole"]),
+#volunteerForm .field:has(select[name="secondRole"]){background:#f2f2f2!important}
+#volunteerForm .vol-step .field>span{font-size:16px!important}
+
+/* Dec 30 volunteer and ride check, second pass:
+   one chevron only on volunteer selects (volunteer-phone added a second
+   text chevron under the clean SVG chevron), Optional and Required tags
+   stay small inline pills, long select values wrap at spaces not mid
+   word, suggestion rows are normal case black like the reference, and
+   empty flag or institution chips never show as a white box. */
+#volunteerForm .field.has-select:after{content:none!important}
+.optional-tag,.email-badge{display:inline-block!important;width:auto!important;max-width:max-content!important}
+.booking .field select,#settlementForm .field select,#volunteerForm .field select,
+#partnerForm .field select,#vacancyForm .field select{overflow-wrap:normal!important;word-break:normal!important}
+.booking .suggest button,.booking .suggest button span,
+#settlementForm .suggest button,#settlementForm .suggest button span,
+#volunteerForm .suggest button,#volunteerForm .suggest button span,
+#partnerForm .suggest button,#partnerForm .suggest button span{text-transform:none!important}
+.booking .suggest button,#settlementForm .suggest button,
+#volunteerForm .suggest button,#partnerForm .suggest button{color:#000!important}
+.flag-chip:not(.on),.inst-chip:not(.on){display:none!important}
+
+/* Dec 30 desktop check: long combo values truncated with ellipsis in the
+   narrow desktop booking card, for example Arizona State University.
+   The wrapping mirror from phone-form-clean.js now runs at desktop too,
+   styled here at desktop value size. Phone mirror styles stay in
+   phone-form-clean.css. */
+@media(min-width:701px){
+  .booking .field .br-value-wrap,#settlementForm .field .br-value-wrap,
+  #volunteerForm .field .br-value-wrap,#partnerForm .field .br-value-wrap,
+  #vacancyForm .field .br-value-wrap{
+    position:relative;flex:1 1 auto;min-width:0;display:block;
+    text-transform:none!important;color:#000!important;font-size:20px!important;
+    font-weight:500!important;letter-spacing:-.02em!important;margin:0!important}
+  .booking .field .br-value-mirror,#settlementForm .field .br-value-mirror,
+  #volunteerForm .field .br-value-mirror,#partnerForm .field .br-value-mirror,
+  #vacancyForm .field .br-value-mirror{
+    display:block;font-size:20px!important;line-height:1.3!important;font-weight:500!important;
+    color:#000!important;text-transform:none!important;letter-spacing:-.02em!important;
+    overflow-wrap:anywhere;white-space:pre-wrap;min-height:26px;pointer-events:none;margin:0!important}
+  .booking .field .br-value-mirror.is-placeholder,#settlementForm .field .br-value-mirror.is-placeholder,
+  #volunteerForm .field .br-value-mirror.is-placeholder,#partnerForm .field .br-value-mirror.is-placeholder,
+  #vacancyForm .field .br-value-mirror.is-placeholder{color:#9a9a9a!important;font-weight:400!important}
+  .booking .field .br-value-wrap>input,#settlementForm .field .br-value-wrap>input,
+  #volunteerForm .field .br-value-wrap>input,#partnerForm .field .br-value-wrap>input,
+  #vacancyForm .field .br-value-wrap>input{
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+    color:transparent!important;-webkit-text-fill-color:transparent!important;
+    caret-color:#000;background:transparent!important}
+  .booking .field .br-value-wrap>input:focus,#settlementForm .field .br-value-wrap>input:focus,
+  #volunteerForm .field .br-value-wrap>input:focus,#partnerForm .field .br-value-wrap>input:focus,
+  #vacancyForm .field .br-value-wrap>input:focus{color:#000!important;-webkit-text-fill-color:#000!important}
+  .br-value-wrap>input:focus+.br-value-mirror{visibility:hidden}
+}

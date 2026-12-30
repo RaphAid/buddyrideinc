@@ -40,7 +40,7 @@
   }
 
   function fitSelect(sel) {
-    if (!mq.matches) { sel.style.fontSize = ""; return; }
+    if (!mq.matches) { sel.style.removeProperty("font-size"); return; }
     var text = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : "";
     var avail = sel.clientWidth - 42;
     if (!text || avail < 60) return;
@@ -51,11 +51,10 @@
       if (ctx.measureText(text).width <= avail) break;
       size -= 0.5;
     }
-    sel.style.fontSize = size + "px";
+    sel.style.setProperty("font-size", size + "px", "important");
   }
 
   function init() {
-    if (!mq.matches) return;
     var sel = ".booking .field input, #settlementForm .field input, #volunteerForm .field input," +
       "#partnerForm .field input, #vacancyForm .field input";
     document.querySelectorAll(sel).forEach(function (input) {
@@ -70,7 +69,7 @@
       if (!s.dataset.brFit) {
         s.dataset.brFit = "1";
         s.addEventListener("change", function () { fitSelect(s); });
-        s.addEventListener("focus", function () { s.style.fontSize = "16px"; });
+        s.addEventListener("focus", function () { s.style.setProperty("font-size", "16px", "important"); });
         s.addEventListener("blur", function () { fitSelect(s); });
       }
       fitSelect(s);
@@ -84,7 +83,7 @@
   } else { init(); }
   /* Suggestion picks and auto filled fields set value in code, so keep
      mirrors in step. Cheap: text compare only, phone widths only. */
-  setInterval(function () { if (mq.matches) { init(); syncAll(); } }, 500);
+  setInterval(function () { init(); syncAll(); }, 500);
   document.addEventListener("click", function () { setTimeout(syncAll, 60); }, true);
   if (mq.addEventListener) mq.addEventListener("change", init);
 })();

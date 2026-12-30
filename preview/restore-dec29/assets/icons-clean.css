@@ -2,7 +2,7 @@
    One outline family: 1.9 stroke, round caps and joins, local inline SVG, no CDN. */
 .br-ico{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0;color:inherit}
 .br-ico svg{display:block;width:100%;height:100%}
-.field-icon{width:25px!important;height:25px!important;color:#0d2f45!important}
+.field-icon{width:25px!important;height:25px!important;color:#000!important}/* Dec 30: reference icon is black outline, not navy */
 .field-icon svg{stroke:currentColor!important}
 @media(max-width:700px){.field-icon,#volunteerForm .vol-step .field>.field-icon,#settlementForm .field-icon,#partnerForm .field-icon{width:23px!important;height:23px!important}}
 .ps-ico{color:#0d2f45!important}
@@ -35,3 +35,14 @@
 .track-ico{display:inline-flex;align-items:center;justify-content:center}
 .track-ico svg{width:58%;height:58%;display:block}
 .round svg{width:22px;height:22px;display:block;margin:auto}
+/* Dec 30: field icon sits inside the label span, whose grey label colour
+   outranked .field-icon, so icons rendered grey. Reference icon is black
+   outline, 32px desktop like the volunteer fields. */
+.booking .field>span.field-icon,#settlementForm .field>span.field-icon,
+#volunteerForm .field>span.field-icon,#partnerForm .field>span.field-icon,
+#vacancyForm .field>span.field-icon{color:#000!important;width:32px!important;height:32px!important}
+@media(max-width:700px){
+ .booking .field>span.field-icon,#settlementForm .field>span.field-icon,
+ #volunteerForm .field>span.field-icon,#partnerForm .field>span.field-icon,
+ #vacancyForm .field>span.field-icon{width:23px!important;height:23px!important}
+}

@@ -141,3 +141,9 @@
   .field-icon,#volunteerForm .vol-step .field>.field-icon,#settlementForm .field-icon,#partnerForm .field-icon{left:12px!important;width:22px!important;height:22px!important}
   .booking .field.has-icon .suggest,#volunteerForm .vol-step .suggest,#vacancyForm .suggest{left:-48px!important;right:-13px!important}
 }
+
+/* Dec 30 volunteer check: vol-step label selector outranked the 13px
+   phone label above and stayed 17px on phone. Match the phone scale. */
+@media(max-width:700px){
+  #volunteerForm .vol-step .field>span{font-size:13px!important}
+}
