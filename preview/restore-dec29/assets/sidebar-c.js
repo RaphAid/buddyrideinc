@@ -19,7 +19,7 @@
  pane.classList.add('sidebar-c');
  var nav=links.map(function(l){return '<a class="link'+(l[0]==='admin.html'?' admin':'')+'" href="'+l[0]+'" data-name="'+l[1].toLowerCase()+'"'+(l[0]===page?' aria-current="page"':'')+'><span class="ico">'+svg(l[2])+'</span><span class="lab">'+l[1]+'</span><span class="chev">'+svg('chev')+'</span></a>';}).join('');
  var soc=social.map(function(s){return '<a href="'+s[1]+'" aria-label="'+s[0]+'" title="'+s[0]+'"><img src="'+s[2]+'" alt="'+s[0]+'"></a>';}).join('');
- pane.innerHTML='<div class="side-head"><div class="side-brand"><img src="buddyride-logo-white-transparent.png" alt="BuddyRide"><div class="side-tag">Free airport rides and settlement guidance</div></div>'
+ pane.innerHTML='<div class="side-head"><div class="side-brand"><img src="buddyride-logo-transparent.png" alt="BuddyRide"><div class="side-tag">Free airport rides and settlement guidance</div></div>'
   +'<button class="side-close" id="sideCloseC" aria-label="Close menu">'+svg('close')+'</button></div>'
   +'<label class="side-search">'+svg('search')+'<input type="search" placeholder="Search pages" aria-label="Search pages" id="sideSearchC"></label>'
   +'<nav class="side-simple" aria-label="Site pages"><div class="side-note">Explore BuddyRide</div>'+nav

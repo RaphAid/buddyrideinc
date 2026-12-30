@@ -1,8 +1,8 @@
-/* Sidebar C: floating rounded app panel, chosen by Raphael Dec 30 2026. */
+/* Sidebar C only, original clean white colours, chosen by Raphael Dec 30 2026. Menu button keeps old style. */
 .side-scrim{background:rgba(7,31,48,.52)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-.sidepane{top:14px!important;left:14px!important;bottom:14px!important;height:auto!important;max-height:calc(100dvh - 28px)!important;width:min(330px,calc(100vw - 28px))!important;border-radius:30px!important;box-shadow:0 28px 70px rgba(7,31,48,.42)!important;transform:translateX(calc(-100% - 28px))!important}
+.sidepane{background:#fff!important;color:#0d2f45!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid #e3edf4!important;top:14px!important;left:14px!important;bottom:14px!important;height:auto!important;max-height:calc(100dvh - 28px)!important;width:min(330px,calc(100vw - 28px))!important;border-radius:30px!important;box-shadow:0 28px 70px rgba(7,31,48,.42)!important;transform:translateX(calc(-100% - 28px))!important}
 .sidepane.open{transform:none!important}
-.side-head{padding:20px 20px 10px!important;border-bottom:0!important;border-radius:30px 30px 0 0!important}
+.side-head{background:#fff!important;padding:20px 20px 10px!important;border-bottom:0!important;border-radius:30px 30px 0 0!important}
 .side-head .side-brand img{width:168px!important;max-width:72%!important}
 .side-tag{font:700 12.5px/1.45 Inter,Arial,sans-serif;color:#486581;margin-top:5px}
 .side-close{background:#eef6fb!important;color:#0d2f45!important;border:0!important;width:46px!important;height:46px!important}
@@ -25,7 +25,7 @@
 .side-simple a.link.admin{background:#eaf6c9!important;color:#0d2f45!important;box-shadow:inset 0 0 0 1.5px #cfe09a;margin-top:5px!important;justify-content:flex-start!important;text-align:left!important}
 .side-simple a.link.admin .ico{background:#0d2f45;color:#d9f08a}
 .side-empty{display:none;padding:14px;font:700 14px Inter,Arial,sans-serif;color:#486581}
-.side-foot{margin-top:auto;padding-top:20px}
+.side-foot{margin:auto 0 0!important;padding:20px 0 0!important;background:transparent!important;border:0!important;border-radius:0!important;color:#0d2f45!important}
 .side-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .side-cta a{display:block!important;min-height:0!important;text-align:center!important;text-decoration:none;font:850 15px Inter,Arial,sans-serif!important;padding:14px 8px!important;border-radius:999px!important;margin:0!important}
 .side-cta .book{background:#0d2f45!important;color:#fff!important}
@@ -39,41 +39,9 @@
 .side-social{display:flex;gap:9px;margin-top:14px}
 .side-social a{width:40px;height:40px;min-height:40px!important;border-radius:12px!important;background:#fff!important;display:grid!important;place-items:center;padding:0!important;margin:0!important;box-shadow:none!important}
 .side-social img{width:24px;height:24px;object-fit:contain}
-/* Visible Menu hamburger on every page */
-.burger{display:inline-flex!important;align-items:center!important;gap:10px!important;background:#fff!important;color:#0d2f45!important;border:2px solid #0d2f45!important;border-radius:999px!important;padding:10px 18px!important;min-height:48px!important;font:800 15px Inter,Arial,sans-serif!important;cursor:pointer}
-.burger .menu-ico{display:inline-flex!important;flex-direction:column!important;gap:4px!important;width:20px!important;height:auto!important;background:none!important;border-radius:0!important}
-.burger .menu-ico i{display:block!important;width:20px!important;height:3px!important;border-radius:3px!important;background:#0d2f45!important}
-.burger .menu-ico:after{content:"";display:block;width:20px;height:3px;border-radius:3px;background:#0d2f45}
-.burger .menu-label{color:#0d2f45!important}
 @media(max-width:420px){.sidepane{top:10px!important;left:10px!important;bottom:10px!important;max-height:calc(100dvh - 20px)!important;width:min(330px,calc(100vw - 20px))!important}}
 @media(prefers-reduced-motion:reduce){.sidepane,.side-scrim{transition:none!important}.side-simple{scroll-behavior:auto!important}}
-/* C layout, B colours: navy glass modern, lime accents. */
-.sidepane{background:linear-gradient(175deg,rgba(23,90,125,.94),rgba(13,47,69,.97))!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;border:1px solid rgba(255,255,255,.22)!important}
-.side-head{background:transparent!important}
-.side-tag{color:#c6dcea}
-.side-close{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important}
-.side-search{background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.22)}
-.side-search input{color:#fff}.side-search input::placeholder{color:#c6dcea}
-.side-simple .side-note{color:#9fc6dd!important}
-.side-simple a.link{background:rgba(255,255,255,.07)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16)}
-.side-simple a.link:hover,.side-simple a.link:focus-visible{background:rgba(255,255,255,.14)!important}
-.side-simple a.link .ico{background:rgba(255,255,255,.13);color:#d9f08a}
-.side-simple a.link .chev{color:#9db637}
-.side-simple a.link[aria-current="page"]{background:#eaf6c9!important;color:#0d2f45!important}
-.side-simple a.link[aria-current="page"] .ico{background:#0d2f45;color:#d9f08a}
-.side-simple a.link[aria-current="page"] .chev{color:#0d2f45}
-.side-simple a.link.admin{background:#d9f08a!important;color:#0d2f45!important;box-shadow:none}
-.side-simple a.link.admin .ico{background:#0d2f45;color:#d9f08a}
-.side-simple a.link.admin .chev{color:#0d2f45}
-.side-empty{color:#c6dcea}
-.side-cta .book{background:#9db637!important;color:#0d2f45!important}
-.side-cta .vol{background:rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
-.side-card{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
-.side-card span{color:#c6dcea}
-.side-mail{color:#fff!important}.side-mail svg{color:#d9f08a}
-.sidepane .side-simple{background:transparent!important}
-.sidepane .side-head{background:transparent!important}
-.sidepane .side-head img{background:transparent!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
-.sidepane .side-simple a.link:after{content:none!important}
-.sidepane .side-simple{display:flex!important;flex-direction:column!important}
+.sidepane .side-simple{background:#fff!important;display:flex!important;flex-direction:column!important}
 .sidepane .side-simple a.link{flex:0 0 auto;width:100%;box-sizing:border-box}
+.sidepane .side-simple a.link:after{content:none!important}
+.sidepane .side-head img{background:transparent!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
