@@ -1,0 +1,12 @@
+/* Expand collapse polish: regular visible icons everywhere. */
+.collapse-toggle,.how-toggle,.br-toggle,.footer-toggle{position:relative}
+.collapse-toggle .chev,.how-chev,.br-chev{display:inline-grid!important;place-items:center!important;width:40px!important;height:40px!important;flex:0 0 40px!important;border-radius:50%!important;background:#0d2f45!important;color:#fff!important;font-size:24px!important;line-height:1!important;transition:transform .3s!important}
+.collapse-toggle[aria-expanded="true"] .chev,.how-toggle[aria-expanded="true"] .how-chev,.br-toggle[aria-expanded="true"] .br-chev{transform:rotate(180deg)!important}
+.br-expand-btn{width:52px!important;height:52px!important;min-width:52px!important;border-radius:50%!important;display:inline-grid!important;place-items:center!important;background:#fff!important;color:#0d2f45!important;border:2px solid #0d2f45!important;box-shadow:0 8px 22px rgba(13,47,69,.18)!important}
+.br-expand-btn svg{width:24px;height:24px}
+.br-form-expanded{position:fixed!important;inset:0!important;z-index:1150!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;background:#eef6fb!important;padding:calc(var(--br-header-h,84px) + 14px) 14px 44px!important;box-sizing:border-box!important;scroll-behavior:smooth}
+.br-form-expanded .br-expand-bar{position:sticky!important;top:calc(var(--br-header-h,84px) + 10px)!important;z-index:90!important;display:flex!important;justify-content:flex-end!important;margin:0 auto 12px!important;max-width:900px!important;background:transparent!important;pointer-events:none}
+.br-form-expanded .br-expand-btn{pointer-events:auto;background:#0d2f45!important;color:#fff!important;border-color:#0d2f45!important}
+body.br-form-open{overflow:hidden!important}
+@media(max-width:760px){:root{--br-header-h:76px}.br-form-expanded{padding-left:10px!important;padding-right:10px!important}}
+@media(prefers-reduced-motion:reduce){.collapse-toggle .chev,.how-chev,.br-chev{transition:none!important}.br-form-expanded{scroll-behavior:auto}}

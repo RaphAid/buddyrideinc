@@ -36,3 +36,31 @@ body.gal-lock{overflow:hidden}
 .card.gal:hover img,.card.gal:focus-visible img{transform:none!important}
 .card.gal.gal-in,.gal-lightbox.open{animation:none!important}
 }
+/* Folders and automatic slideshow */
+.gal-folders{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0 0 28px}
+.gal-folder{appearance:none;text-align:left;border:0;padding:0;background:#fff;border-radius:22px;overflow:hidden;cursor:pointer;box-shadow:0 14px 34px rgba(13,47,69,.14);transition:transform .35s,box-shadow .35s;font-family:Inter,Arial,sans-serif}
+.gal-folder:hover,.gal-folder:focus-visible{transform:translateY(-6px);box-shadow:0 24px 48px rgba(13,47,69,.2);outline:3px solid #5dafd4}
+.gal-folder .cover{height:190px;overflow:hidden;position:relative;background:#0d2f45}
+.gal-folder .cover img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.gal-folder:hover .cover img{transform:scale(1.09)}
+.gal-folder .folder-icon{position:absolute;left:14px;top:14px;background:#fff;color:#0d2f45;border-radius:999px;padding:7px 11px;font-weight:900;font-size:13px}
+.gal-folder .meta{padding:16px 18px 18px}.gal-folder h3{margin:0 0 5px;color:#0d2f45;font-size:20px}.gal-folder p{margin:0;color:#486581;font-weight:650}
+.gal-folder[aria-pressed="true"]{outline:4px solid #9db637}
+.gal-show{position:relative;border-radius:26px;overflow:hidden;background:#0d2f45;min-height:520px;margin:0 0 30px;box-shadow:0 24px 60px rgba(13,47,69,.24)}
+.gal-show .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.gal-show .slide.active{opacity:1}
+.gal-show .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.gal-show.playing .slide.active img{animation:galKen 5.5s ease forwards}
+@keyframes galKen{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.12) translateX(-1.5%)}}
+.gal-show .shade{position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(7,31,48,.88));z-index:2}
+.gal-show .caption{position:absolute;left:26px;right:26px;bottom:76px;z-index:3;color:#fff}.gal-show .caption h3{margin:0;font-size:clamp(26px,4vw,44px);line-height:1.1}.gal-show .caption p{margin:7px 0 0;color:#d9f08a;font-weight:800}
+.gal-controls{position:absolute;left:20px;right:20px;bottom:18px;z-index:4;display:flex;align-items:center;gap:10px}
+.gal-controls button{appearance:none;border:2px solid #fff;background:rgba(13,47,69,.72);color:#fff;border-radius:999px;min-width:48px;height:48px;padding:0 16px;font:800 15px Inter,Arial,sans-serif;cursor:pointer}
+.gal-controls button:hover{background:#fff;color:#0d2f45}
+.gal-progress{flex:1;height:6px;background:rgba(255,255,255,.35);border-radius:999px;overflow:hidden}.gal-progress i{display:block;height:100%;width:0;background:#d9f08a}
+.gal-show.playing .gal-progress i{animation:galProg 5s linear forwards}
+@keyframes galProg{from{width:0}to{width:100%}}
+.gal-folder-title{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px}.gal-folder-title h2{margin:0;color:#0d2f45}
+@media(max-width:900px){.gal-folders{grid-template-columns:repeat(2,1fr)}.gal-show{min-height:440px}}
+@media(max-width:560px){.gal-folders{grid-template-columns:1fr 1fr;gap:12px}.gal-folder .cover{height:130px}.gal-folder .meta{padding:12px}.gal-folder h3{font-size:17px}.gal-show{min-height:390px;border-radius:20px}.gal-show .caption{left:18px;right:18px;bottom:82px}.gal-controls{left:12px;right:12px}}
+@media(prefers-reduced-motion:reduce){.gal-folder,.gal-folder .cover img,.gal-show .slide{transition:none!important}.gal-show.playing .slide.active img,.gal-show.playing .gal-progress i{animation:none!important}}

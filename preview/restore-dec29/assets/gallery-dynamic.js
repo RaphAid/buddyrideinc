@@ -11,7 +11,7 @@
     var img = card.querySelector('img');
     var cap = card.querySelector('h3');
     if (!card.dataset.category) {
-      card.dataset.category = i < 6 ? 'winter' : (i < 12 ? 'rides' : 'volunteers');
+      card.dataset.category = i < 6 ? 'winter' : (i < 12 ? 'rides' : (i < 16 ? 'volunteers' : 'anniversary'));
     }
     if (img && !img.parentElement.classList.contains('gal-frame')) {
       var frame = document.createElement('div');
@@ -62,7 +62,35 @@
   });
   grid.parentNode.insertBefore(filters, grid);
   grid.parentNode.insertBefore(count, grid);
-  applyFilter('all');
+
+  filters.style.display='none'; count.style.display='none';
+  var folderDefs=[['winter','Winter 2027','Airport pickups this winter'],['rides','Rides','From arrivals to home'],['volunteers','Volunteers','The buddies who show up'],['anniversary','Anniversary','One year of BuddyRide']];
+  var folders=document.createElement('div');folders.className='gal-folders';folders.setAttribute('aria-label','Gallery folders');
+  var galShow=document.createElement('section');galShow.className='gal-show';galShow.setAttribute('aria-label','Automatic gallery slideshow');
+  galShow.innerHTML='<div class="shade"></div><div class="caption"><h3></h3><p></p></div><div class="gal-controls"><button type="button" class="gal-play">Pause</button><button type="button" class="gal-prev2" aria-label="Previous slide">←</button><div class="gal-progress"><i></i></div><button type="button" class="gal-next2" aria-label="Next slide">→</button></div>';
+  var title=document.createElement('div');title.className='gal-folder-title';title.innerHTML='<h2></h2><p class="gal-count"></p>';
+  grid.parentNode.insertBefore(folders,grid);grid.parentNode.insertBefore(galShow,grid);grid.parentNode.insertBefore(title,grid);
+  var slideIndex=0,timer=null,playing=!reduced,currentFolder='winter';
+  function folderCards(key){return cards.filter(function(c){return c.dataset.category===key;});}
+  function renderSlides(){
+    galShow.querySelectorAll('.slide').forEach(function(x){x.remove();});
+    visible.forEach(function(card,i){var d=document.createElement('div');d.className='slide'+(i===slideIndex?' active':'');var im=document.createElement('img');var src=card.querySelector('img');im.src=src.currentSrc||src.src;im.alt=src.alt||'';d.appendChild(im);galShow.insertBefore(d,galShow.firstChild);});
+    var card=visible[slideIndex];if(card){galShow.querySelector('.caption h3').textContent=card.querySelector('h3').textContent;galShow.querySelector('.caption p').textContent=folderDefs.filter(function(f){return f[0]===currentFolder;})[0][1]+' · '+(slideIndex+1)+' of '+visible.length;}
+    var bar=galShow.querySelector('.gal-progress i');bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';
+    galShow.classList.toggle('playing',playing&&!reduced);
+    galShow.querySelector('.gal-play').textContent=playing?'Pause':'Play';
+  }
+  function restart(){clearInterval(timer);if(playing&&!reduced&&visible.length>1){timer=setInterval(function(){slideIndex=(slideIndex+1)%visible.length;renderSlides();},5000);}}
+  function openFolder(key){currentFolder=key;slideIndex=0;applyFilter(key);title.querySelector('h2').textContent=folderDefs.filter(function(f){return f[0]===key;})[0][1];title.querySelector('.gal-count').textContent=visible.length+' photos';folders.querySelectorAll('.gal-folder').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.folder===key?'true':'false');});renderSlides();restart();}
+  folderDefs.forEach(function(def){var list=folderCards(def[0]);var b=document.createElement('button');b.type='button';b.className='gal-folder';b.dataset.folder=def[0];b.setAttribute('aria-pressed','false');var cover=list[0].querySelector('img');b.innerHTML='<div class="cover"><img src="'+(cover.currentSrc||cover.src)+'" alt=""><span class="folder-icon">Folder</span></div><div class="meta"><h3>'+def[1]+'</h3><p>'+list.length+' photos · '+def[2]+'</p></div>';b.addEventListener('click',function(){openFolder(def[0]);galShow.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});});folders.appendChild(b);});
+  galShow.querySelector('.gal-play').addEventListener('click',function(){playing=!playing;renderSlides();restart();});
+  galShow.querySelector('.gal-prev2').addEventListener('click',function(){slideIndex=(slideIndex-1+visible.length)%visible.length;renderSlides();restart();});
+  galShow.querySelector('.gal-next2').addEventListener('click',function(){slideIndex=(slideIndex+1)%visible.length;renderSlides();restart();});
+  var sx=null;galShow.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  galShow.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45){slideIndex=(slideIndex+(dx<0?1:-1)+visible.length)%visible.length;renderSlides();restart();}sx=null;},{passive:true});
+  document.addEventListener('keydown',function(e){if(box.classList.contains('open'))return;if(e.key==='ArrowLeft'){slideIndex=(slideIndex-1+visible.length)%visible.length;renderSlides();restart();}else if(e.key==='ArrowRight'){slideIndex=(slideIndex+1)%visible.length;renderSlides();restart();}else if(e.key===' '&&document.activeElement===galShow){e.preventDefault();playing=!playing;renderSlides();restart();}});
+  openFolder('winter');
+
 
   if (fine && !reduced) {
     cards.forEach(function (card) {
