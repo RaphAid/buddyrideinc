@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>BuddyRide sidebar options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#dfeaf2;color:#0d2f45}
+.top{max-width:1280px;margin:0 auto;padding:28px 20px 6px}.top h1{margin:0 0 6px;font-size:30px;letter-spacing:-.02em}.top p{margin:0;color:#486581;font-weight:650}
+.grid{max-width:1280px;margin:0 auto;padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.opt>h2{margin:0 0 4px;font-size:19px}.opt>p{margin:0 0 12px;color:#486581;font-size:14px;font-weight:650;line-height:1.5}
+.stage{height:880px;border-radius:26px;position:relative;overflow:hidden;background:linear-gradient(160deg,#175a7d,#0d2f45 60%);box-shadow:0 24px 60px rgba(13,47,69,.28)}
+.stage:before{content:"Free airport rides and settlement guidance";position:absolute;right:18px;top:84px;width:150px;color:#fff;font-weight:900;font-size:24px;line-height:1.25;opacity:.92}
+.stage:after{content:"";position:absolute;inset:0;background:rgba(7,31,48,.34);backdrop-filter:blur(3px)}
+.panel{position:absolute;z-index:2;top:0;left:0;bottom:0;width:min(330px,88%);display:flex;flex-direction:column;overflow:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.head{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:20px 20px 12px}
+.head img{width:168px;max-width:70%;height:auto;display:block}.tag{font-size:12.5px;font-weight:700;line-height:1.45;margin-top:5px}
+.close{flex:none;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center}
+.close svg{width:20px;height:20px}
+.search{flex:none;margin:4px 16px 12px;display:flex;align-items:center;gap:9px;border-radius:14px;padding:0 13px;height:50px}
+.search svg{width:19px;height:19px;flex:none}.search input{border:0;outline:0;background:none;font:700 15px Inter,Arial,sans-serif;width:100%;color:inherit}
+.nav{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;padding:2px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.note{font-size:12px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px 9px}
+a.link{display:flex;align-items:center;gap:13px;min-height:57px;padding:8px 12px;border-radius:16px;text-decoration:none;font-weight:780;font-size:16px;transition:background .2s,transform .2s}
+a.link:hover{transform:translateX(3px)}
+.ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}.ico svg{width:21px;height:21px}
+.lab{flex:1}.chev{width:20px;height:20px;display:grid;place-items:center}.chev svg{width:20px;height:20px}
+.foot{margin-top:auto;padding-top:20px}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.cta a{text-align:center;text-decoration:none;font-weight:850;font-size:15px;padding:14px 8px;border-radius:14px}
+.card{border-radius:18px;padding:16px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#9db637,#5dafd4)}
+.card b{display:block;font-size:15px;margin-bottom:3px}.card span{font-size:13px;font-weight:650;line-height:1.5;display:block}
+.mail{display:inline-flex;gap:8px;align-items:center;margin-top:11px;font-weight:850;font-size:13.5px;text-decoration:none}
+.mail svg{width:17px;height:17px}
+.social{display:flex;gap:9px;margin-top:14px}.social a{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;transition:transform .2s}.social a:hover{transform:translateY(-2px)}
+.social img{width:24px;height:24px;object-fit:contain}
+.empty{display:none;padding:14px;font-weight:700;font-size:14px}
+/* A clean white */
+.a .panel{background:#fff;border-radius:0 26px 26px 0;box-shadow:24px 0 60px rgba(13,47,69,.3)}
+.a .tag{color:#486581}.a .close{background:#0d2f45;color:#fff}
+.a .search{background:#f2f2f2;color:#0d2f45}.a .note{color:#486581}
+.a a.link{color:#0d2f45}.a .ico{background:#eef6fb;color:#0d2f45}.a .chev{color:#9db637}
+.a a.link:hover{background:#eef6fb}.a a.link.active{background:#eaf6c9;box-shadow:inset 0 0 0 1.5px #cfe09a}
+.a a.link.active .ico{background:#0d2f45;color:#d9f08a}
+.a a.link.admin{background:#0d2f45;color:#fff;margin-top:12px}.a a.link.admin .ico{background:rgba(255,255,255,.14);color:#d9f08a}.a a.link.admin .chev{color:#d9f08a}
+.a .cta .book{background:#9db637;color:#0d2f45}.a .cta .vol{background:#fff;color:#0d2f45;box-shadow:inset 0 0 0 2px #0d2f45}
+.a .card{background:#0d2f45;color:#fff}.a .card span{color:#c6dcea}.a .mail{color:#fff}.a .mail svg{color:#d9f08a}
+/* B navy glass */
+.b .panel{background:linear-gradient(175deg,rgba(23,90,125,.92),rgba(13,47,69,.96));backdrop-filter:blur(16px);border-radius:0 30px 30px 0;box-shadow:24px 0 60px rgba(7,31,48,.45);color:#fff;border-right:1px solid rgba(255,255,255,.22)}
+.b .tag{color:#c6dcea}.b .close{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.b .search{background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.22)}.b .search input::placeholder{color:#c6dcea}
+.b .note{color:#9fc6dd}.b a.link{color:#fff}.b .ico{background:rgba(255,255,255,.13);color:#d9f08a}.b .chev{color:#9db637}
+.b a.link:hover{background:rgba(255,255,255,.12)}.b a.link.active{background:#eaf6c9;color:#0d2f45}
+.b a.link.active .ico{background:#0d2f45;color:#d9f08a}
+.b a.link.admin{background:#d9f08a;color:#0d2f45;margin-top:12px}.b a.link.admin .ico{background:#0d2f45;color:#d9f08a}.b a.link.admin .chev{color:#0d2f45}
+.b .cta .book{background:#9db637;color:#0d2f45}.b .cta .vol{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.b .card{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}.b .card span{color:#c6dcea}.b .mail{color:#fff}.b .mail svg{color:#d9f08a}
+/* C floating app panel */
+.c .panel{top:14px;left:14px;bottom:14px;width:min(322px,calc(88% - 14px));background:#fff;border-radius:30px;box-shadow:0 28px 70px rgba(7,31,48,.42)}
+.c .tag{color:#486581}.c .close{background:#eef6fb;color:#0d2f45}
+.c .search{background:#f2f2f2;color:#0d2f45;border-radius:999px}.c .note{color:#486581}
+.c a.link{color:#0d2f45;border-radius:18px;box-shadow:inset 0 0 0 1.5px #e3edf4;margin-bottom:7px;background:#fff}
+.c .ico{background:#eef6fb;color:#175a7d;border-radius:50%}.c .chev{color:#5dafd4}
+.c a.link:hover{background:#eef6fb}.c a.link.active{background:#0d2f45;color:#fff;box-shadow:none}
+.c a.link.active .ico{background:#d9f08a;color:#0d2f45}.c a.link.active .chev{color:#d9f08a}
+.c a.link.admin{background:#eaf6c9;color:#0d2f45;box-shadow:inset 0 0 0 1.5px #cfe09a;margin-top:5px}
+.c a.link.admin .ico{background:#0d2f45;color:#d9f08a}
+.c .cta .book{background:#0d2f45;color:#fff;border-radius:999px}.c .cta .vol{background:#eaf6c9;color:#0d2f45;border-radius:999px}
+.c .card{background:#eef6fb;color:#0d2f45}.c .card span{color:#486581}.c .mail{color:#0d2f45}.c .mail svg{color:#175a7d}
+@media(max-width:980px){.grid{grid-template-columns:1fr;max-width:560px}.stage{height:820px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}a.link:hover{transform:none}}
+</style></head><body>
+<div class="top"><h1>BuddyRide sidebar, 3 options</h1><p>Same links, search and footer in each. Try the search in any panel, then choose A, B or C.</p></div>
+<div class="grid" id="grid"></div>
+<script>
+var I={
+home:'<path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/>',
+users:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M16 5.8a3.2 3.2 0 0 1 0 5.6M17.8 15.3c1.5.7 2.4 2 2.8 4.2"/>',
+book:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7Z"/><path d="M5 19.5A1.5 1.5 0 0 1 6.5 18H19v3H6.5A1.5 1.5 0 0 1 5 19.5Z"/>',
+info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 7.8h.01"/>',
+image:'<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m5 17 4.5-4.5 3 3L16 12l3 3"/>',
+help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.4A2.4 2.4 0 1 1 12 12.2V14"/><path d="M12 17h.01"/>',
+file:'<path d="M7 3.5h7L18.5 8v12.5h-11.5Z"/><path d="M13.5 3.5v5h5"/><path d="m9.3 15 2 2 3.6-3.8"/>',
+lock:'<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2"/>',
+chev:'<path d="m9.5 5.5 6 6.5-6 6.5"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+close:'<path d="m6 6 12 12M18 6 6 18"/>',mail:'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>'};
+function svg(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[n]+'</svg>'}
+var links=[['index.html','Home','home',1],['meet-team.html','Meet the Team','users'],['learn.html','Learn with BuddyRide','book'],['about.html','About','info'],['gallery.html','Gallery','image'],['help.html','Help and FAQ','help'],['terms.html','Terms and consent','file'],['admin.html','Team sign in','lock']];
+var social=[['Instagram','https://www.instagram.com/buddyrideinc/','icon-instagram.png'],['TikTok','https://www.tiktok.com/@buddyrideinc','icon-tiktok.png'],['Facebook','https://www.facebook.com/buddyrideinc','icon-facebook.png'],['LinkedIn','https://www.linkedin.com/company/buddyrideinc','icon-linkedin.png'],['YouTube','https://www.youtube.com/@BuddyRideInc','icon-youtube.png']];
+var opts=[['a','A. Clean white icon cards','Bright, simple, closest to the current site. Navy footer card fills the bottom.','buddyride-logo-transparent.png'],
+['b','B. Navy glass modern','Dark glass panel over the hero video, lime accents, premium feel.','buddyride-logo-white-transparent.png'],
+['c','C. Floating rounded app panel','Floating card with soft shadow, pill search and buttons, app feel.','buddyride-logo-transparent.png']];
+document.getElementById('grid').innerHTML=opts.map(function(o){
+ var nav=links.map(function(l){return '<a class="link'+(l[3]?' active':'')+(l[0]==='admin.html'?' admin':'')+'" href="https://www.buddyride.org/'+l[0]+'" data-name="'+l[1].toLowerCase()+'"><span class="ico">'+svg(l[2])+'</span><span class="lab">'+l[1]+'</span><span class="chev">'+svg('chev')+'</span></a>'}).join('');
+ var soc=social.map(function(s){return '<a href="'+s[1]+'" aria-label="'+s[0]+'" title="'+s[0]+'"><img src="'+s[2]+'" alt="'+s[0]+'"></a>'}).join('');
+ return '<section class="opt '+o[0]+'"><h2>'+o[1]+'</h2><p>'+o[2]+'</p><div class="stage"><aside class="panel" aria-label="Sidebar option '+o[0].toUpperCase()+'">'
+ +'<div class="head"><div><img src="'+o[3]+'" alt="BuddyRide"><div class="tag">Free airport rides and settlement guidance</div></div><button class="close" aria-label="Close menu">'+svg('close')+'</button></div>'
+ +'<label class="search">'+svg('search')+'<input type="search" placeholder="Search pages" aria-label="Search pages"></label>'
+ +'<nav class="nav"><div class="note">Explore BuddyRide</div>'+nav+'<div class="empty">No page matches. Try another word.</div>'
+ +'<div class="foot"><div class="cta"><a class="book" href="https://www.buddyride.org/">Book your ride</a><a class="vol" href="https://www.buddyride.org/">Volunteer</a></div>'
+ +'<div class="card"><b>Questions? We are here.</b><span>Free airport rides and settlement guidance for international students.</span>'
+ +'<a class="mail" href="mailto:buddyrideinc@gmail.com">'+svg('mail')+'buddyrideinc@gmail.com</a>'
+ +'<div class="social">'+soc+'</div></div></div></nav></aside></div></section>'}).join('');
+document.querySelectorAll('.opt').forEach(function(opt){
+ var input=opt.querySelector('input'),items=[].slice.call(opt.querySelectorAll('a.link')),empty=opt.querySelector('.empty');
+ input.addEventListener('input',function(){var q=input.value.trim().toLowerCase(),n=0;items.forEach(function(a){var show=!q||a.dataset.name.indexOf(q)>-1;a.style.display=show?'':'none';if(show)n++});empty.style.display=n?'none':'block'});
+ opt.querySelector('.close').addEventListener('click',function(){var p=opt.querySelector('.panel');p.style.transform='translateX(-108%)';setTimeout(function(){p.style.transform=''},650)});
+});
+</script></body></html>
