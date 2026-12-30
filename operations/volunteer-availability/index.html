@@ -124,6 +124,19 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background
 .status-pill{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#f2f2f2;color:#111;vertical-align:2px}
 .name-note{font-size:14px;color:#555;line-height:1.55;margin:10px 2px 0}
 .name-note b{color:#111}
+
+.addr-search{position:relative;min-width:0;margin-top:12px}
+.addr-list{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;border:1px solid #e2e2e2;border-radius:18px;box-shadow:0 20px 44px rgba(0,0,0,.18);max-height:340px;overflow:auto;z-index:60;display:none}
+.addr-opt{display:block;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid #eee;padding:13px 16px;cursor:pointer;font:inherit;color:#111;overflow-wrap:anywhere}
+.addr-opt:hover,.addr-opt.active{background:#f2f2f2}
+.addr-opt b{font-size:16px}
+.addr-meta{display:block;margin-top:3px;font-size:13px;color:#555;line-height:1.45;overflow-wrap:anywhere}
+.addr-note{font-size:14px;color:#555;line-height:1.55;margin:10px 2px 0}
+.addr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;min-width:0}
+.addr-map{margin-top:12px;border-radius:18px;overflow:hidden;border:1px solid #e2e2e2;display:none}
+.addr-map iframe{display:block;width:100%;height:220px;border:0}
+.addr-map a{display:block;padding:10px 14px;background:#f2f2f2;color:#111;font-weight:700;font-size:14px;text-decoration:none}
+@media(max-width:640px){.addr-grid{grid-template-columns:1fr}}
 @media(max-width:640px){
  main{padding:10px 12px 190px}
  header{padding:18px 16px 0}
@@ -181,6 +194,19 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background
 <div><div class="field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><div class="field-body"><label for="timezone">Timezone</label><select id="timezone">
 <option>America/Toronto</option><option>America/Winnipeg</option><option>America/Edmonton</option><option>America/Vancouver</option><option>America/Halifax</option><option>UTC</option>
 </select></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div></div></div>
+<p class="field-label">Your address, search the map</p>
+<div class="addr-search"><div class="field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg></span><div class="field-body"><label for="addrSearch">Search your address, type a few letters</label><input id="addrSearch" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="addrList" aria-autocomplete="list" placeholder="Example: 845 Sherbrooke, Toronto, Winnipeg" aria-haspopup="listbox"></div></div>
+<div class="addr-list" id="addrList" role="listbox"></div></div>
+<p class="addr-note" id="addrNote">Tap the exact address from the map suggestions and the fields below fill in. You can edit anything after. No match? Just type your address in the fields yourself.</p>
+<div class="addr-grid">
+<div class="field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M2 21h20M16 9h3a1 1 0 0 1 1 1v11"/></svg></span><div class="field-body"><label for="addrLine1">Address line 1</label><input id="addrLine1" autocomplete="address-line1" placeholder="Street number and street"></div></div>
+<div class="field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></span><div class="field-body"><label for="addrLine2">Address line 2, Optional</label><input id="addrLine2" autocomplete="address-line2" placeholder="Apartment, unit, floor"></div></div>
+<div class="field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg></span><div class="field-body"><label for="addrCity">City</label><input id="addrCity" autocomplete="address-level2" placeholder="Montreal"></div></div>
+<div class="field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg></span><div class="field-body"><label for="addrRegion">Province or State</label><input id="addrRegion" autocomplete="address-level1" placeholder="Quebec"></div></div>
+<div class="field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg></span><div class="field-body"><label for="addrPostal">Postal code or ZIP</label><input id="addrPostal" autocomplete="postal-code" placeholder="H3A 0G4"></div></div>
+<div class="field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg></span><div class="field-body"><label for="addrCountry">Country</label><input id="addrCountry" autocomplete="country-name" placeholder="Canada"></div></div>
+</div>
+<div class="addr-map" id="addrMap"><iframe id="addrFrame" title="Map preview of your address" loading="lazy"></iframe><a id="addrMapLink" href="#" target="_blank" rel="noopener">Open this address in OpenStreetMap</a></div>
 <p class="field-label">Settlement activities you can help with</p><div class="checks" id="activities"></div>
 </section>
 
@@ -306,7 +332,7 @@ function storageKey(){return 'buddyrideAvailability:'+project+':'+(token||docume
 let lastUpdated='';
 function persist(){
  try{const data={selected,name:document.getElementById('name').value,timezone:document.getElementById('timezone').value,
-  activities:[...actBox.querySelectorAll('input:checked')].map(x=>x.value),panelState,lastUpdated:lastUpdated||new Date().toISOString()};
+  activities:[...actBox.querySelectorAll('input:checked')].map(x=>x.value),address:addrValue(),panelState,lastUpdated:lastUpdated||new Date().toISOString()};
   localStorage.setItem(storageKey(),JSON.stringify(data));}catch(e){}
 }
 function restore(){
@@ -323,7 +349,7 @@ function restore(){
  // support dashboard roleProfiles prefill
  (data.roleProfiles||[]).forEach(r=>{expandPortfolio(r.portfolio||r.role).forEach(pid=>{if(!selected.includes(pid)&&selected.length<2)selected.push(pid);const st=ensureState(pid);st.city=r.city||'';st.online=!!r.online;st.max=r.maxPerWeek||2;st.skills=r.skills||'';
   (r.windows||[]).forEach(w=>st.dates[w.date]={start:w.start,end:w.end})})});
- lastUpdated=data.lastUpdated||data.updatedAt||'';
+ addrRestore(data.address);lastUpdated=data.lastUpdated||data.updatedAt||'';
  return true;
 }
 function calendarHtml(id){
@@ -426,7 +452,7 @@ function collect(){
   roles:selected.slice(),roleProfiles,activities,
   windows:roleProfiles.flatMap(r=>r.windows),
   maxPerWeek:roleProfiles.length?Math.max(...roleProfiles.map(r=>r.maxPerWeek),1):0,
-  city:roleProfiles[0]?.city||'',online:roleProfiles.some(r=>r.online),
+  address:addrValue(),city:roleProfiles[0]?.city||addrValue().city||'',online:roleProfiles.some(r=>r.online),
   notes:roleProfiles.map(r=>r.skills).filter(Boolean).join(' | '),
   lastUpdated:lastUpdated||new Date().toISOString(),submittedAt:new Date().toISOString()};
 }
@@ -454,7 +480,7 @@ function review(){
  document.getElementById('summary').innerHTML=d.primaryRole?
   '<b>Primary portfolio: '+byId[d.primaryRole].name+'</b>'+(d.secondaryRole?'<br><span class="small">Second portfolio: '+byId[d.secondaryRole].name+' (optional)</span>':'<br><span class="small">Second portfolio optional. You can confirm with one portfolio.</span>'):
   '<b>Primary portfolio required.</b><br><span class="small">Choose your main portfolio first.</span>';
- document.getElementById('review').innerHTML='<pre>'+(d.roleProfiles.length?d.roleProfiles.map((r,i)=>
+ document.getElementById('review').innerHTML='<pre>'+(d.address&&d.address.formatted?'Address: '+d.address.formatted+'\n\n':'')+(d.roleProfiles.length?d.roleProfiles.map((r,i)=>
   (i===0?'Primary portfolio (required): ':'Second portfolio (optional): ')+byId[r.role].name+' · '+(r.city||'City not set')+(r.online?' · Online':'')+
   '\n'+(r.windows.length+' dates chosen: '+r.windows.map(w=>w.date+' '+w.start+'-'+w.end).join(', ')||'No dates yet')).join('\n\n'):'No portfolio chosen yet. Choose your main portfolio first.')+'</pre>';
  return d;
@@ -540,6 +566,100 @@ fetch('volunteers.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then
  else if(document.activeElement===nameInput||nameInput.value)renderNameList();
  syncClear();
 }).catch(()=>{VOLUNTEERS=[];if(document.activeElement===nameInput)renderNameList()});
+
+
+// Address map search, OpenStreetMap Photon, Canada and USA first, manual entry always works
+let addrLat='',addrLon='',addrResults=[],addrActive=-1,addrTimer=null,addrSeq=0;
+const addrEls={search:document.getElementById('addrSearch'),list:document.getElementById('addrList'),note:document.getElementById('addrNote'),
+ line1:document.getElementById('addrLine1'),line2:document.getElementById('addrLine2'),city:document.getElementById('addrCity'),
+ region:document.getElementById('addrRegion'),postal:document.getElementById('addrPostal'),country:document.getElementById('addrCountry'),
+ map:document.getElementById('addrMap'),frame:document.getElementById('addrFrame'),mapLink:document.getElementById('addrMapLink')};
+function addrValue(){return{line1:addrEls.line1.value.trim(),line2:addrEls.line2.value.trim(),city:addrEls.city.value.trim(),
+ provinceState:addrEls.region.value.trim(),postalZip:addrEls.postal.value.trim(),country:addrEls.country.value.trim(),
+ latitude:addrLat,longitude:addrLon,
+ formatted:[addrEls.line1.value.trim(),addrEls.line2.value.trim(),addrEls.city.value.trim(),addrEls.region.value.trim(),addrEls.postal.value.trim(),addrEls.country.value.trim()].filter(Boolean).join(', ')}}
+function addrShowMap(){
+ if(addrLat===''||addrLon===''){addrEls.map.style.display='none';return}
+ const d=0.01,lat=Number(addrLat),lon=Number(addrLon);
+ addrEls.frame.src='https://www.openstreetmap.org/export/embed.html?bbox='+(lon-d)+','+(lat-d)+','+(lon+d)+','+(lat+d)+'&layer=mapnik&marker='+lat+','+lon;
+ addrEls.mapLink.href='https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lon+'#map=16/'+lat+'/'+lon;
+ addrEls.map.style.display='block';
+}
+function addrSyncCity(){
+ const c=addrEls.city.value.trim();if(!c)return;
+ Object.values(panelState).forEach(st=>{st.city=c});
+ document.querySelectorAll('.role-panel .city').forEach(i=>{i.value=c});
+ paintCityFlags(document);
+}
+function addrHide(){addrEls.list.style.display='none';addrEls.search.setAttribute('aria-expanded','false');addrActive=-1}
+function addrLabel(f){
+ const p=f.properties||{};
+ const main=[p.housenumber,p.street].filter(Boolean).join(' ')||p.name||'';
+ const city=p.city||p.town||p.village||p.county||'';
+ const tail=[city,p.state,p.postcode,p.country].filter(Boolean).join(', ');
+ return{main:main||tail,tail:main?tail:''};
+}
+function addrRender(msg){
+ addrEls.list.innerHTML=msg||addrResults.map((f,i)=>{const l=addrLabel(f);
+  return '<button type="button" class="addr-opt" role="option" id="addrOpt'+i+'" data-i="'+i+'"><b>'+escHtml(l.main)+'</b>'+(l.tail?'<span class="addr-meta">'+escHtml(l.tail)+'</span>':'')+'</button>'}).join('');
+ addrEls.list.style.display='block';addrEls.search.setAttribute('aria-expanded','true');addrActive=-1;
+ addrEls.list.querySelectorAll('.addr-opt[data-i]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();addrSelect(addrResults[Number(b.dataset.i)])}));
+}
+async function addrFetch(q){
+ const seq=++addrSeq;
+ addrRender('<div class="name-head">Searching the map…</div>');
+ try{
+  const url='https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&limit=8&lang=en&bbox=-168,18,-52,84';
+  let feats=[];
+  try{const r=await fetch(url);if(r.ok){const d=await r.json();feats=d.features||[]}}catch(e){}
+  if(!feats.length){ // Photon empty or offline, fall back to Nominatim, debounced above
+   const nr=await fetch('https://nominatim.openstreetmap.org/search?q='+encodeURIComponent(q)+'&format=jsonv2&addressdetails=1&limit=8&countrycodes=ca,us');
+   if(!nr.ok)throw new Error(nr.status);
+   const nd=await nr.json();
+   feats=nd.map(x=>{const a=x.address||{};return{properties:{name:x.name,housenumber:a.house_number,street:a.road,city:a.city||a.town||a.village,county:a.county,state:a.state,postcode:a.postcode,country:a.country,countrycode:(a.country_code||'').toUpperCase()},geometry:{coordinates:[Number(x.lon),Number(x.lat)]}}});
+  }
+  if(seq!==addrSeq)return;
+  addrResults=feats.filter(f=>['CA','US'].includes((f.properties||{}).countrycode))
+   .sort((a,b)=>((a.properties.countrycode==='CA'?0:1)-(b.properties.countrycode==='CA'?0:1)));
+  if(!addrResults.length){addrRender('<div class="addr-opt"><b>No map match in Canada or USA.</b><span class="addr-meta">Type your address in the fields below, that works too.</span></div>');return}
+  addrRender();
+ }catch(e){if(seq===addrSeq)addrRender('<div class="addr-opt"><b>Map search is offline right now.</b><span class="addr-meta">Type your address in the fields below, that works too.</span></div>')}
+}
+function addrSelect(f){
+ if(!f)return;const p=f.properties||{},c=(f.geometry||{}).coordinates||[];
+ addrEls.line1.value=[p.housenumber,p.street].filter(Boolean).join(' ')||p.name||'';
+ if(p.name&&p.street&&!p.housenumber&&!addrEls.line2.value)addrEls.line2.value=p.name;
+ addrEls.city.value=p.city||p.town||p.village||(!p.street?p.name:'')||p.county||'';
+ addrEls.region.value=p.state||'';addrEls.postal.value=p.postcode||'';addrEls.country.value=p.country||'';
+ addrLon=c[0]??'';addrLat=c[1]??'';
+ addrEls.search.value=addrValue().formatted;
+ addrHide();addrShowMap();addrSyncCity();
+ addrEls.note.innerHTML='<b>Address filled from the map.</b> Check every field and edit anything that is not right, for example your apartment in Address line 2.';
+ savePanels();review();
+}
+addrEls.search.addEventListener('input',()=>{
+ clearTimeout(addrTimer);const q=addrEls.search.value.trim();
+ if(q.length<3){addrHide();return}
+ addrTimer=setTimeout(()=>addrFetch(q),350);
+});
+addrEls.search.addEventListener('keydown',e=>{
+ const opts=[...addrEls.list.querySelectorAll('.addr-opt[data-i]')];
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!opts.length)return;
+  addrActive=e.key==='ArrowDown'?(addrActive+1)%opts.length:(addrActive-1+opts.length)%opts.length;
+  opts.forEach((o,i)=>o.classList.toggle('active',i===addrActive));addrEls.search.setAttribute('aria-activedescendant','addrOpt'+addrActive);opts[addrActive].scrollIntoView({block:'nearest'})}
+ else if(e.key==='Enter'&&opts.length){e.preventDefault();addrSelect(addrResults[addrActive>=0?addrActive:0])}
+ else if(e.key==='Escape')addrHide();
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.addr-search'))addrHide()});
+[addrEls.line1,addrEls.line2,addrEls.city,addrEls.region,addrEls.postal,addrEls.country].forEach(el=>el.addEventListener('input',()=>{addrSyncCity();savePanels();review()}));
+function addrRestore(a){
+ if(!a)return;
+ addrEls.line1.value=a.line1||'';addrEls.line2.value=a.line2||'';addrEls.city.value=a.city||'';
+ addrEls.region.value=a.provinceState||a.region||'';addrEls.postal.value=a.postalZip||a.postal||'';addrEls.country.value=a.country||'';
+ addrLat=a.latitude??'';addrLon=a.longitude??'';
+ if(a.formatted)addrEls.search.value=a.formatted;
+ addrShowMap();
+}
 
 // Prefill from link, primary first, no duplicates, max two
 (p.get('roles')||p.get('portfolios')||'').split('|').filter(Boolean).forEach(name=>{
