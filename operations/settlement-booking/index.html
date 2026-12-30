@@ -65,7 +65,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:#08294a;color:#fff;bor
 
 <section class="card"><h2>1. Choose your settlement activities</h2>
 <p class="muted">Tap to add or remove activities. You can choose more than one for the same visit.</p>
-<div class="acts" id="acts"></div></section>
+<div class="acts" id="acts"></div><div id="otherNeedWrap" hidden><label for="otherNeed">Your exact need, required</label><input id="otherNeed" autocomplete="off" placeholder="Type the exact help you need"></div></section>
 
 <section class="card"><h2>2. Choose a time</h2>
 <p class="muted" id="slotHelp">Pick one of the suggested times, or suggest a new time below.</p>
@@ -122,17 +122,20 @@ $('partyNotice').innerHTML='You are answering as: <b>'+esc(roleLabel[partyRole]|
 if(partyRole==='driver'){$('bookBtn').textContent='Suggest these activities and this time';$('slotHelp').textContent='As the driver, mainly suggest a time that works. The student, welfare volunteer and any settlement volunteer still confirm the same plan.'}
 
 const ACTIVITIES=[
-{id:'housing_documents',name:'Housing and documents',mins:40,desc:'Lease basics, keys, utilities and mail.'},
-{id:'study_permit_university',name:'Study permit and university',mins:40,desc:'Campus check in, ID card and enrolment.'},
-{id:'phone_plan',name:'Phone plan',mins:30,desc:'SIM, eSIM and a Canadian number.'},
-{id:'bank_account',name:'Bank account',mins:45,desc:'Open an account and set up your debit card.'},
-{id:'sin_documents',name:'SIN and documents',mins:30,desc:'Social Insurance Number, step by step.'},
-{id:'transit_winter',name:'Transit and winter basics',mins:30,desc:'Bus pass, routes and dressing for winter.'},
-{id:'health_coverage',name:'Health coverage',mins:30,desc:'Health card and where to get care.'},
-{id:'groceries_community',name:'Groceries and community',mins:35,desc:'Affordable stores and meeting your community.'}];
+{id:'housing_move_in',name:'Housing and move in',mins:40,desc:'Lease basics, keys, utilities, mail and moving in.'},
+{id:'phone_bank',name:'Phone and bank',mins:40,desc:'Phone plan, student bank account and debit card.'},
+{id:'sin_service_canada',name:'SIN and Service Canada',mins:30,desc:'Social Insurance Number at Service Canada, step by step.'},
+{id:'transit_winter_clothing',name:'Transit and winter clothing',mins:30,desc:'Transit pass, routes and dressing for winter.'},
+{id:'health_insurance_basics',name:'Health and insurance basics',mins:30,desc:'School health plan, insurance basics and where to get care.'},
+{id:'groceries_essentials',name:'Groceries and essentials',mins:35,desc:'Affordable groceries and everyday essentials near home.'},
+{id:'university_registration_campus_id_student_email',name:'University registration, campus ID and student email',mins:40,desc:'Registration, campus ID, student email and key campus offices.'},
+{id:'local_orientation_community',name:'Local orientation and community',mins:35,desc:'Neighbourhood orientation and community connections.'},
+{id:'budgeting_safety_scams',name:'Budgeting and safety from scams',mins:30,desc:'First month budget and spotting common newcomer scams.'},
+{id:'family_school_childcare',name:'Family, school and childcare',mins:40,desc:'If applicable, school, childcare and family supports.'},
+{id:'other',name:'Other',mins:30,desc:'Type your exact need below.'}];
 const byId=Object.fromEntries(ACTIVITIES.map(a=>[a.id,a]));
 function normAct(x){const k=String(x||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
- const aliases={bank:'bank_account',phone:'phone_plan',sin:'sin_documents',housing:'housing_documents',study:'study_permit_university',transit:'transit_winter',health:'health_coverage',groceries:'groceries_community'};
+ const aliases={bank:'phone_bank',phone:'phone_bank',phone_plan:'phone_bank',bank_account:'phone_bank',sin:'sin_service_canada',sin_documents:'sin_service_canada',housing:'housing_move_in',housing_documents:'housing_move_in',study:'university_registration_campus_id_student_email',study_permit_university:'university_registration_campus_id_student_email',university:'university_registration_campus_id_student_email',transit:'transit_winter_clothing',transit_winter:'transit_winter_clothing',health:'health_insurance_basics',health_coverage:'health_insurance_basics',groceries:'groceries_essentials',groceries_community:'groceries_essentials',community:'local_orientation_community',budgeting:'budgeting_safety_scams',family:'family_school_childcare'};
  if(byId[k])return k;if(aliases[k])return aliases[k];
  const found=ACTIVITIES.find(a=>a.name.toLowerCase().replace(/[^a-z0-9]+/g,'_')===k);return found?found.id:''}
 let selected=new Set();
@@ -176,7 +179,7 @@ function renderParties(){
 }
 function renderActs(){
  $('acts').innerHTML=ACTIVITIES.map(a=>'<button type="button" class="act'+(selected.has(a.id)?' sel':'')+'" data-id="'+a.id+'" aria-pressed="'+selected.has(a.id)+'"><b>'+a.name+'</b><span>'+a.desc+'</span><span class="pick">'+(selected.has(a.id)?'Chosen · ':'Tap to choose · ')+a.mins+' min</span></button>').join('');
- document.querySelectorAll('.act').forEach(el=>el.onclick=()=>{selected.has(el.dataset.id)?selected.delete(el.dataset.id):selected.add(el.dataset.id);render()});
+ document.querySelectorAll('.act').forEach(el=>el.onclick=()=>{selected.has(el.dataset.id)?selected.delete(el.dataset.id):selected.add(el.dataset.id);render();if(el.dataset.id==='other'&&selected.has('other'))$('otherNeed').focus()});$('otherNeedWrap').hidden=!selected.has('other');
 }
 function renderSlots(){
  $('slots').innerHTML=slots.length?slots.map(s=>'<button type="button" class="slot'+(s===chosenSlot?' sel':'')+'" data-s="'+esc(s)+'">'+esc(s)+'</button>').join(''):'<p class="muted">No suggested times were sent with this link. Suggest a date and time below.</p>';
@@ -315,7 +318,7 @@ function payload(action){
  const proposed=($('date').value||$('time').value)?{date:$('date').value,time:$('time').value,timezone:$('timezone').value}:null;
  return {type:'buddyride_settlement_booking',version:1,token:token,action:action,partyRole:partyRole,
   student:student,bookingPerson:$('bookingPerson').value.trim(),city:$('bookingCity').value,locationMode:$('locationMode').value,selectedDriver:selectedDriver,selectedSettlementVolunteer:selectedVolunteer,selectedVolunteer:selectedVolunteer,teamAssignDriver:teamAssignDriver,teamAssignSettlement:teamAssign,teamAssign:teamAssign||teamAssignDriver,samePersonBothRoles:!!(selectedDriver&&selectedVolunteer&&selectedDriver.name===selectedVolunteer.name),appointmentVersion:version,test:test,
-  activities:acts,activityNames:acts.map(id=>byId[id].name),
+  activities:acts,activityNames:acts.map(id=>id==='other'&&$('otherNeed').value.trim()?'Other: '+$('otherNeed').value.trim():byId[id].name),otherNeed:selected.has('other')?$('otherNeed').value.trim():'',otherActivity:selected.has('other')?$('otherNeed').value.trim():'',
   slot:chosenSlot||'',proposedTime:proposed,timezone:$('timezone').value,
   place:$('place').value.trim(),note:$('note').value.trim(),
   parties:partiesList(),submittedAt:new Date().toISOString()};
@@ -339,6 +342,7 @@ function validate(action,d){
  if(action==='book'&&partyRole==='student'&&!d.selectedDriver&&!d.teamAssignDriver)return 'Choose an available driver, or tap Ask the team to assign a driver.';
  if(action==='book'&&partyRole==='student'&&!d.selectedVolunteer&&!d.teamAssignSettlement)return 'Choose an available settlement volunteer, or tap Ask the team to assign a settlement volunteer.';
  if(action!=='decline'&&!d.activities.length)return 'Choose at least one settlement activity first.';
+ if(action!=='decline'&&d.activities.includes('other')&&!d.otherNeed)return 'Type your exact need for Other. This is required when Other is selected.';
  if(action==='book'&&!d.slot&&!d.proposedTime)return 'Choose a suggested time, or suggest a date and time.';
  if(action==='propose'&&!d.proposedTime&&!d.slot)return 'Suggest a date and time first.';
  if(action==='propose'&&d.proposedTime&&(!d.proposedTime.date||!d.proposedTime.time))return 'Add both a date and a start time for your suggestion.';
@@ -362,7 +366,7 @@ $('proposeBtn').onclick=()=>send('propose');
 $('declineBtn').onclick=()=>send('decline');
 $('copyBtn').onclick=async()=>{const d=payload('book'),err=validate('book',d);if(err){showError(err);return}
  await navigator.clipboard.writeText(submissionText(d));alert('Your answer is copied. Email it to buddyrideinc@gmail.com.');};
-['date','time','timezone','place','note','bookingPerson','bookingCity','locationMode'].forEach(id=>$(id).addEventListener('input',()=>{applyRider();review()}));
+['date','time','timezone','place','note','bookingPerson','bookingCity','locationMode','otherNeed'].forEach(id=>$(id).addEventListener('input',()=>{applyRider();review()}));
 $('teamAssignBtn').onclick=()=>{teamAssign=true;selectedVolunteer=null;render()};
 $('teamAssignDriverBtn').onclick=()=>{teamAssignDriver=true;selectedDriver=null;render()};
 

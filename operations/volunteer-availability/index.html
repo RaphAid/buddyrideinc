@@ -208,7 +208,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background
 <div class="field"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg></span><div class="field-body"><label for="addrCountry">Country</label><input id="addrCountry" autocomplete="country-name" placeholder="Canada"></div></div>
 </div>
 <div class="addr-map" id="addrMap"><iframe id="addrFrame" title="Map preview of your address" loading="lazy"></iframe><a id="addrMapLink" href="#" target="_blank" rel="noopener">Open this address in OpenStreetMap</a></div>
-<p class="field-label">Settlement activities you can help with</p><div class="checks" id="activities"></div>
+<p class="field-label">Settlement activities you can help with</p><div class="checks" id="activities"></div><div id="otherActivityWrap" hidden><p class="field-label">Your exact settlement help, required</p><div class="field"><div class="field-body"><label for="otherActivity">Type your exact help</label><input id="otherActivity" type="text" autocomplete="off" placeholder="Example: French conversation practice"></div></div></div>
 </section>
 
 <section class="card" id="availabilitySection">
@@ -275,11 +275,15 @@ function isEventSupport(x){return ['event support','event_support','events'].inc
 function expandPortfolio(x){const k=String(x||'').trim().toLowerCase();if(isEventSupport(k)){pendingEventChoice=true;return[]}if(EXPAND_PORTFOLIO[k])return EXPAND_PORTFOLIO[k].slice();const id=mapPortfolio(x);return id?[id]:[]}
 function mapPortfolio(id){return byId[id]?id:(LEGACY_TO_PORTFOLIO[id]||LEGACY_NAMES[String(id||'').trim().toLowerCase()]||'')}
 const byId=Object.fromEntries(ROLES.map(r=>[r.id,r]));
-const ACTIVITY_OPTIONS=['Housing and documents','Study permit and university','Phone plan','Bank account','SIN and documents','Transit and winter basics','Health coverage','Groceries and community'];
+const ACTIVITY_OPTIONS=["Housing and move in", "Phone and bank", "SIN and Service Canada", "Transit and winter clothing", "Health and insurance basics", "Groceries and essentials", "University registration, campus ID and student email", "Local orientation and community", "Budgeting and safety from scams", "Family, school and childcare", "Other"];
 const actBox=document.getElementById('activities');
 ACTIVITY_OPTIONS.forEach(a=>{const l=document.createElement('label');l.className='check';
 l.innerHTML='<input type="checkbox" value="'+a+'"> '+a;actBox.appendChild(l)});
 
+const LEGACY_ACTIVITY={'Housing and documents':'Housing and move in','Study permit and university':'University registration, campus ID and student email','Phone plan':'Phone and bank','Bank account':'Phone and bank','SIN and documents':'SIN and Service Canada','Transit and winter basics':'Transit and winter clothing','Health coverage':'Health and insurance basics','Groceries and community':'Groceries and essentials'};
+function syncOtherActivity(){const on=[...actBox.querySelectorAll('input:checked')].some(x=>x.value==='Other');document.getElementById('otherActivityWrap').hidden=!on;return on}
+actBox.addEventListener('change',e=>{if(syncOtherActivity()&&e.target.value==='Other')document.getElementById('otherActivity').focus();review()});
+document.getElementById('otherActivity').addEventListener('input',review);
 let selected=[]; // [primaryId, secondaryId?]
 
 function renderRoles(){
@@ -334,7 +338,7 @@ function storageKey(){return 'buddyrideAvailability:'+project+':'+(token||docume
 let lastUpdated='';
 function persist(){
  try{const data={selected,name:document.getElementById('name').value,timezone:document.getElementById('timezone').value,
-  activities:[...actBox.querySelectorAll('input:checked')].map(x=>x.value),address:addrValue(),panelState,lastUpdated:lastUpdated||new Date().toISOString()};
+  activities:[...actBox.querySelectorAll('input:checked')].map(x=>x.value),otherActivity:document.getElementById('otherActivity').value.trim(),address:addrValue(),panelState,lastUpdated:lastUpdated||new Date().toISOString()};
   localStorage.setItem(storageKey(),JSON.stringify(data));}catch(e){}
 }
 function restore(){
@@ -346,7 +350,7 @@ function restore(){
  if(Array.isArray(data.selected)&&data.selected.length)selected=[...new Set(data.selected.flatMap(expandPortfolio).filter(Boolean))].slice(0,2);
  if(data.name)document.getElementById('name').value=data.name;
  if(data.timezone)document.getElementById('timezone').value=data.timezone;
- (data.activities||[]).forEach(a=>{const x=[...actBox.querySelectorAll('input')].find(i=>i.value===a);if(x)x.checked=true});
+ (data.activities||[]).forEach(a=>{const mapped=LEGACY_ACTIVITY[a]||a;const x=[...actBox.querySelectorAll('input')].find(i=>i.value===mapped);if(x)x.checked=true});if(data.otherActivity)document.getElementById('otherActivity').value=data.otherActivity;syncOtherActivity();
  Object.entries(data.panelState||{}).forEach(([k,v])=>{expandPortfolio(k).forEach(id=>{if(!panelState[id])panelState[id]=JSON.parse(JSON.stringify(v));else{panelState[id].dates={...(v.dates||{}),...(panelState[id].dates||{})};panelState[id].skills=[panelState[id].skills,v.skills].filter(Boolean).join(' | ');panelState[id].otherSkills=[...new Set([...(panelState[id].otherSkills||[]),...(Array.isArray(v.otherSkills)?v.otherSkills:[])])]}})});
  // support dashboard roleProfiles prefill
  (data.roleProfiles||[]).forEach(r=>{expandPortfolio(r.portfolio||r.role).forEach(pid=>{if(!selected.includes(pid)&&selected.length<2)selected.push(pid);const st=ensureState(pid);st.city=r.city||'';st.online=!!r.online;st.max=r.maxPerWeek||2;st.skills=r.skills||'';st.otherSkills=Array.isArray(r.otherSkills)?r.otherSkills.slice():(r.otherSkill?[r.otherSkill]:st.otherSkills||[]);
@@ -453,12 +457,12 @@ function collect(){
   return {role:id,portfolio:id,portfolioName:byId[id].name,legacyRoles:byId[id].legacy,city:(st.city||'').trim(),online:!!st.online,otherSkills,otherSkill:otherSkills.join(', '),skills:[otherSkills.join(', '),(st.skills||'').trim()].filter(Boolean).join(' | '),
    maxPerWeek:Number(st.max||2),dates:windows.map(w=>w.date),windows};
  });
- const activities=[...actBox.querySelectorAll('input:checked')].map(x=>x.value);
+ const activities=[...actBox.querySelectorAll('input:checked')].map(x=>x.value);const otherActivity=activities.includes('Other')?document.getElementById('otherActivity').value.trim():'';
  return {type:'buddyride_availability_submission',version:5,portfolioModel:'8_portfolios_dec26_v2',token,project,start,end,wholeTimeline:true,updateAnytime:true,
   name:document.getElementById('name').value.trim(),nameMatched:!!matchedVolunteer,matchedVolunteer:matchedVolunteer||null,
   timezone:document.getElementById('timezone').value,
   primaryRole:selected[0]||'',secondaryRole:selected[1]||'',primaryPortfolio:selected[0]||'',secondaryPortfolio:selected[1]||'',portfolios:selected.slice(),
-  roles:selected.slice(),roleProfiles,otherSkills:roleProfiles.flatMap(r=>r.otherSkills||[]),activities,
+  roles:selected.slice(),roleProfiles,otherSkills:roleProfiles.flatMap(r=>r.otherSkills||[]),activities,otherActivity,otherSettlementHelp:otherActivity,
   windows:roleProfiles.flatMap(r=>r.windows),
   maxPerWeek:roleProfiles.length?Math.max(...roleProfiles.map(r=>r.maxPerWeek),1):0,
   address:addrValue(),city:roleProfiles[0]?.city||addrValue().city||'',online:roleProfiles.some(r=>r.online),
@@ -469,6 +473,7 @@ function validate(d){
  if(!d.primaryRole)return 'Choose your main portfolio first. Primary portfolio is required.';
  if(d.primaryRole===d.secondaryRole)return 'Your second portfolio cannot be the same as your primary portfolio. Choose a different second portfolio, or remove it.';
  if(!d.name)return 'Please add your name.';
+  if(d.activities.includes('Other')&&!d.otherActivity)return 'Type your exact settlement help for Other. This is required when Other is selected.';
  for(let i=0;i<d.roleProfiles.length;i++){
   const r=d.roleProfiles[i];
   if(r.role==='other'&&!(r.otherSkills||[]).length)return 'Type your exact skill for Other. This is required when Other is selected.';
@@ -490,7 +495,7 @@ function review(){
  document.getElementById('summary').innerHTML=d.primaryRole?
   '<b>Primary portfolio: '+byId[d.primaryRole].name+'</b>'+(d.secondaryRole?'<br><span class="small">Second portfolio: '+byId[d.secondaryRole].name+' (optional)</span>':'<br><span class="small">Second portfolio optional. You can confirm with one portfolio.</span>'):
   '<b>Primary portfolio required.</b><br><span class="small">Choose your main portfolio first.</span>';
- document.getElementById('review').innerHTML='<pre>'+(d.address&&d.address.formatted?'Address: '+d.address.formatted+'\n\n':'')+(d.roleProfiles.length?d.roleProfiles.map((r,i)=>
+ document.getElementById('review').innerHTML='<pre>'+(d.address&&d.address.formatted?'Address: '+d.address.formatted+'\n\n':'')+(d.activities.length?'Settlement activities: '+escHtml(d.activities.map(a=>a==='Other'&&d.otherActivity?'Other: '+d.otherActivity:a).join(', '))+'\n\n':'')+(d.roleProfiles.length?d.roleProfiles.map((r,i)=>
   (i===0?'Primary portfolio (required): ':'Second portfolio (optional): ')+byId[r.role].name+' · '+(r.city||'City not set')+(r.online?' · Online':'')+
   (r.otherSkills&&r.otherSkills.length?'\nExact skill: '+escHtml(r.otherSkills.join(', ')):'')+
   '\n'+(r.windows.length+' dates chosen: '+r.windows.map(w=>w.date+' '+w.start+'-'+w.end).join(', ')||'No dates yet')).join('\n\n'):'No portfolio chosen yet. Choose your main portfolio first.')+'</pre>';

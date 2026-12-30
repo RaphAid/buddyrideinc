@@ -39,13 +39,17 @@ var META={
  'Research and impact':[I.chart,'Surveys and program evaluation'],
  'Other':[I.dots,'Tell us in the offer box below'],
  /* settlement help */
- 'Housing and documents':[I.home,'Housing search, lease and your documents'],
+ 'Housing and move in':[I.home,'Lease basics, keys, utilities, mail and moving in'],
  'Phone and bank':[I.phone,'Phone plan and student bank account'],
  'SIN and Service Canada':[I.doc,'Social Insurance Number at Service Canada'],
- 'Transit and winter':[I.bus,'Transit pass and winter clothing'],
- 'Health coverage':[I.heart,'Health insurance and finding care'],
- 'Groceries and community':[I.cart,'Groceries, essentials and community'],
- 'Study permit and university':[I.cap,'Study permit and university check in']
+ 'Transit and winter clothing':[I.bus,'Transit pass, routes and winter clothing'],
+ 'Health and insurance basics':[I.heart,'School health plan, insurance basics and finding care'],
+ 'Groceries and essentials':[I.cart,'Groceries and everyday essentials near home'],
+ 'University registration, campus ID and student email':[I.cap,'Registration, campus ID, student email and campus offices'],
+ 'Local orientation and community':[I.users,'Neighbourhood orientation and community connections'],
+ 'Budgeting and safety from scams':[I.card,'First month budget and spotting newcomer scams'],
+ 'Family, school and childcare':[I.users,'If applicable, school, childcare and family supports'],
+ 'Other':[I.dots,'Type your exact need below']
 };
 var HEADINGS={
  settlementForm:['What do you need help with?','Pick all that fit. Your settlement guide confirms one date with you, your driver and your welfare buddy.'],
@@ -81,6 +85,11 @@ var HEADINGS={
    label.append(ico,txt,chk);
    input.addEventListener('change',refresh);
  });
+ var otherInput=grid.querySelector('input[value="Other"]');
+ var otherWrap=form.querySelector('#otherHelpWrap');
+ var otherText=otherWrap?otherWrap.querySelector('input[name="otherHelp"]'):null;
+ function syncOther(){if(!otherWrap||!otherInput)return;var on=otherInput.checked;otherWrap.hidden=!on;if(otherText){otherText.required=on;if(on)setTimeout(function(){otherText.focus()},50)}}
+ if(otherInput&&otherWrap){otherInput.addEventListener('change',syncOther);syncOther()}
  refresh();
 });
 /* Canada flag on settlement city when a Canadian city is chosen */
