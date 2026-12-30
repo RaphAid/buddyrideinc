@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-30T14:58:24.942812+00:00",
+  "updatedAt": "2026-12-30T15:34:39.155586+00:00",
   "source": "BuddyRide Dashboard workbook, Volunteer Dashboard 1",
   "counts": {
-    "Approved": 14,
+    "Approved": 13,
     "Completed": 16,
     "Pending": 0
   },
@@ -233,15 +233,6 @@
       "portfolios": [
         "finance_fundraising",
         "web_tech_development"
-      ]
-    },
-    {
-      "name": "Samira Eliasu",
-      "city": "Winnipeg, Manitoba",
-      "status": "Approved",
-      "portfolios": [
-        "welfare_welcome_settlement",
-        "creative_media"
       ]
     },
     {
