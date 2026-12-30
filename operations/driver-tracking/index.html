@@ -125,14 +125,15 @@
         <p>While tracking is on, your location is shared only with the BuddyRide team, your rider
         and the welfare contact for this pickup. It is shared only while tracking is on. You can
         pause or stop at any time, and this link expires at the end of the travel day.</p>
-        <p>Each update opens your mail app with a ready made email to BuddyRide. Tap send in your
-        mail app to share it. Nothing is sent silently.</p>
+        <p>Stage taps and GPS points save directly to BuddyRide. No email app opens. The page
+        confirms Saved only after BuddyRide receives the update. If GPS does not work, tap the
+        stage anyway and it still saves without location.</p>
       </div>
 
       <button class="btn-activate" id="btn-activate" type="button">Activate tracking</button>
       <div class="activation-banner" id="activation-banner" role="status" aria-live="polite"></div>
-      <button class="btn-send" id="btn-send" type="button">Send update by email</button>
-      <button class="btn-copy" id="btn-copy" type="button">Copy update</button>
+      <button class="btn-send" id="btn-send" type="button">Save update now</button>
+      <button class="btn-copy" id="btn-copy" type="button">Retry saved updates</button>
       <p class="hint" id="copy-note" aria-live="polite"></p>
     </div>
 
@@ -145,8 +146,9 @@
         <div class="stat"><div class="k">Points queued</div><div class="v" id="stat-queued">0</div></div>
       </div>
       <p class="hint">Keep this page open while you drive. Your screen will try to stay awake.
-      Location points are queued as you move. Tap Send location update when it appears, and use
-      the stage buttons below at each step. Every tap opens a ready made email, one tap on send shares it.</p>
+      GPS points save automatically about every minute or 100 metres. Stage taps save immediately,
+      even when GPS is denied or unavailable.</p>
+      <div class="notice" id="gps-diagnostics" aria-live="polite">GPS check will appear here after you tap Activate tracking or a stage.</div>
       <div class="controls">
         <button id="btn-pause" type="button">Pause</button>
         <button id="btn-resume" type="button" disabled>Resume</button>
@@ -156,7 +158,7 @@
 
     <div class="card" id="stage-card">
       <h2>Pickup stages</h2>
-      <p class="sub">Tap each stage as you reach it. The tap opens a ready made email to BuddyRide with your stage and location.</p>
+      <p class="sub">Tap each stage as you reach it. The stage saves automatically, with GPS if available and without GPS if not.</p>
       <div class="stage-list" id="stage-list"></div>
     </div>
   </section>
@@ -182,8 +184,7 @@
 <script>
 (function(){
   "use strict";
-  var EMAIL = "buddyrideinc@gmail.com";
-  var SUBJECT = "BUDDYRIDE_TRACKING_UPDATE";
+  var API = "https://buddyride-zeta.vercel.app/api/config?tracking=1";
   var STAGES = [
     {id:"booked", label:"Booked"},
     {id:"en_route", label:"Driver en route"},
@@ -313,8 +314,9 @@
     tracking:false, paused:false, finished:false,
     stage:null, watchId:null, wakeLock:null,
     lastPos:null, queue:[], lastQueuedAt:0, lastBatchAt:0,
-    lastUpdate:null
+    lastUpdate:null, pending:[], saving:false, gpsState:"not_started", permission:"unknown", lastError:""
   };
+  try{state.pending=JSON.parse(localStorage.getItem("buddyride-tracking-pending")||"[]");}catch(e){state.pending=[];}
 
   var stageList = $("stage-list");
   var stageBtns = {};
@@ -340,7 +342,7 @@
       b.classList.toggle("done", i < cur || (state.finished && s.id === "arrived"));
       b.classList.toggle("current", i === cur && !state.finished);
       b.querySelector(".n").textContent = (i < cur || (state.finished && s.id === "arrived")) ? "\u2713" : String(i + 1);
-      b.disabled = !state.tracking || state.finished;
+      b.disabled = blocked || state.finished;
     });
     $("btn-pause").disabled = !state.tracking || state.paused || state.finished;
     $("btn-resume").disabled = !state.tracking || !state.paused || state.finished;
@@ -349,15 +351,15 @@
   function refreshSendButton(){
     var btn = $("btn-send");
     if(state.tracking && !state.finished){
-      btn.textContent = state.queue.length > 0 ? "Send update now (" + state.queue.length + (state.queue.length === 1 ? " point" : " points") + ")" : "Send update now";
+      btn.textContent = state.saving ? "Saving..." : (state.pending.length ? "Retry saved updates ("+state.pending.length+")" : "Save update now");
       btn.classList.add("show");
     } else if(state.lastUpdate && !state.finished){
-      btn.textContent = "Send update by email";
+      btn.textContent = "Save update now";
       btn.classList.add("show");
     } else {
       btn.classList.remove("show");
     }
-    $("btn-copy").classList.toggle("show", !!state.lastUpdate);
+    $("btn-copy").classList.toggle("show", state.pending.length>0); $("btn-copy").textContent="Retry saved updates ("+state.pending.length+")";
     $("stat-queued").textContent = String(state.queue.length);
   }
 
@@ -393,25 +395,43 @@
     state.lastUpdate = update;
     return update;
   }
-  function mailtoFor(update){
-    return "mailto:" + EMAIL +
-      "?subject=" + encodeURIComponent(SUBJECT) +
-      "&body=" + encodeURIComponent(JSON.stringify(update, null, 2));
+  function persistPending(){try{localStorage.setItem("buddyride-tracking-pending",JSON.stringify(state.pending.slice(-100)));}catch(e){} refreshSendButton();}
+  function diagnostics(extra){
+    var el=$("gps-diagnostics"); if(!el)return;
+    var age=state.lastPos?Math.max(0,Math.round((Date.now()-new Date(state.lastPos.timestamp).getTime())/1000))+" seconds ago":"no fix yet";
+    el.textContent="GPS: "+state.gpsState+". Permission: "+state.permission+". Secure page: "+(window.isSecureContext?"yes":"no")+". In app browser frame: "+(window.top!==window.self?"yes, open in Safari or Chrome":"no")+". Accuracy: "+(state.lastPos&&state.lastPos.accuracy!=null?"about "+state.lastPos.accuracy+" m":"unknown")+". Last fix: "+age+". "+(extra||state.lastError||"");
   }
-  function openEmail(update){
-    var url = mailtoFor(update);
-    window.__lastTrackingMailto = url;
-    window.__lastTrackingUpdate = update;
-    window.location.href = url;
+  function checkPermission(){
+    if(!navigator.permissions||!navigator.permissions.query){state.permission="browser does not report it";diagnostics();return;}
+    navigator.permissions.query({name:"geolocation"}).then(function(r){state.permission=r.state;diagnostics();r.onchange=function(){state.permission=r.state;diagnostics();};}).catch(function(){state.permission="browser does not report it";diagnostics();});
+  }
+  async function postUpdate(update){
+    var controller=("AbortController" in window)?new AbortController():null;
+    var timer=controller?setTimeout(function(){controller.abort();},15000):null;
+    try{
+      var r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(update),signal:controller?controller.signal:undefined,keepalive:true});
+      var j=await r.json().catch(function(){return null;});
+      if(!r.ok||!j||!j.saved)throw new Error((j&&j.message)||("Save failed, HTTP "+r.status));
+      return j;
+    }finally{if(timer)clearTimeout(timer);}
+  }
+  async function flushPending(){
+    if(state.saving||!state.pending.length)return;
+    state.saving=true;refreshSendButton();
+    while(state.pending.length){
+      try{await postUpdate(state.pending[0]);state.pending.shift();persistPending();}
+      catch(e){state.lastError="Save is waiting for connection: "+e.message;$("copy-note").textContent="Not saved yet. Keep this page open, check connection, then tap Retry saved updates. Stage is kept on this phone.";diagnostics();break;}
+    }
+    state.saving=false;refreshSendButton();
+    if(!state.pending.length&&state.lastUpdate)$("copy-note").textContent="Saved to BuddyRide at "+fmtTime(new Date())+". No email needed.";
   }
   function prepareAndSend(event){
-    var update = buildUpdate(event);
-    state.queue = [];
-    state.lastBatchAt = Date.now();
-    refreshSendButton();
-    openEmail(update);
+    var update=buildUpdate(event);update.clientId=update.submittedAt+"-"+event+"-"+(update.stage||"none");update.gps=state.gpsState;
+    state.queue=[];state.lastBatchAt=Date.now();state.pending.push(update);persistPending();
+    $("copy-note").textContent="Saving "+(update.stage?update.stage.replace(/_/g," "):event)+" to BuddyRide...";
+    flushPending();
   }
-
+  window.addEventListener("online",flushPending);
   function distanceM(a, b){
     var R = 6371000, toRad = Math.PI / 180;
     var dLat = (b.lat - a.lat) * toRad, dLon = (b.lon - a.lon) * toRad;
@@ -432,23 +452,23 @@
     $("stat-accuracy").textContent = pt.accuracy == null ? "Unknown" : "About " + pt.accuracy + " m";
     $("stat-updated").textContent = fmtTime(new Date(pt.timestamp));
     $("stat-coords").textContent = pt.lat.toFixed(4) + ", " + pt.lon.toFixed(4);
-    if(!state.paused && !state.finished){ setStatus("Tracking is on, GPS live", "live"); $("activation-banner").textContent="Tracking is ON and GPS is live. Stage: "+(state.stage?state.stage.replace(/_/g," "):"Driver en route")+". Tap Send update now to share it."; }
+    state.gpsState="live";state.lastError="";if(!state.paused && !state.finished){ setStatus("Tracking is on, GPS live", "live"); $("activation-banner").textContent="Tracking is ON and GPS is live. Stage: "+(state.stage?state.stage.replace(/_/g," "):"Driver en route")+". Updates save automatically."; } diagnostics(); if(state.tracking&&!state.paused&&state.queue.length&&(now-state.lastBatchAt>=60000||state.queue.length>=2))prepareAndSend("location");
     refreshSendButton();
   }
   function onGeoError(err){
     if(err && err.code === 1){
-      showAlert("Location permission was denied. Tracking stages are still on: tap each stage below and Send update now. To share GPS, allow location: iPhone Settings, Privacy and Security, Location Services, Safari Websites, While Using the App. Android: lock icon in Chrome, Permissions, Location, Allow. Then tap Try GPS again.");
+      state.gpsState="permission denied";state.permission="denied";state.lastError="Location permission was denied for this website or app browser.";showAlert("Location permission was denied. Stages still save automatically without GPS. To share GPS on iPhone: open this link in Safari, tap aA, Website Settings, Location, Allow, and turn on Precise Location. Also check Settings, Privacy and Security, Location Services, Safari Websites, While Using the App. Android: lock icon in Chrome, Permissions, Location, Allow. Then tap Try GPS again.");diagnostics();
       setStatus("Tracking on, GPS permission denied", "paused");
-      $("activation-banner").textContent = "Tracking is ON without GPS. Stage: Driver en route. Tap Send update now, then tap each stage as you reach it.";
+      $("activation-banner").textContent = "Tracking is ON without GPS. Stage: Driver en route. Stages save automatically.";
       $("btn-activate").textContent = "Try GPS again";
       $("btn-activate").disabled = false;
       $("btn-activate").classList.remove("on");
       refreshStageButtons(); refreshSendButton();
       $("alert").scrollIntoView({behavior:"smooth",block:"center"});
     } else if(err && err.code === 3){
-      setStatus("Tracking on, waiting for GPS", "paused"); $("activation-banner").textContent="Tracking is ON. Stage: Driver en route. Waiting for GPS, you can still tap Send update now and use stages.";
+      state.gpsState="timed out waiting for fix";state.lastError="GPS timed out. Move near a window or outside, keep page open, stages still save.";setStatus("Tracking on, waiting for GPS", "paused"); $("activation-banner").textContent="Tracking is ON. Waiting for GPS. Stages save automatically without GPS.";diagnostics();
     } else {
-      setStatus("Tracking on, GPS unavailable", "paused"); $("activation-banner").textContent="Tracking is ON without a GPS fix yet. Stage: Driver en route. Tap Send update now and use stages.";
+      state.gpsState="unavailable";state.lastError="GPS position unavailable from this browser.";setStatus("Tracking on, GPS unavailable", "paused"); $("activation-banner").textContent="Tracking is ON without a GPS fix yet. Stages save automatically.";diagnostics();
     }
   }
 
@@ -492,16 +512,16 @@
     $("btn-activate").classList.add("on");
     $("btn-activate").disabled = true;
     var banner = $("activation-banner");
-    banner.textContent = "Tracking is ON. Stage: Driver en route. Asking your phone for GPS permission now. Tap Send update now to share activation.";
+    banner.textContent = "Tracking is ON. Stage: Driver en route. Saving now and asking your phone for GPS permission.";
     banner.classList.add("show");
     setStatus("Tracking on, starting GPS", "paused");
-    buildUpdate("activated");
+    state.gpsState="starting";checkPermission();prepareAndSend("activated");
     refreshStageButtons();
     refreshSendButton();
-    $("copy-note").textContent = "Activated. The green Send update now button shares this with BuddyRide. Stage buttons below work even without GPS.";
+    $("copy-note").textContent = "Activated and saving automatically. Stage buttons work even without GPS.";diagnostics();
     banner.scrollIntoView({behavior:"smooth",block:"center"});
     if(!("geolocation" in navigator) || !navigator.geolocation){
-      showAlert("This browser does not support GPS. Tracking stages are still on: tap Send update now and each stage. For GPS, open this link in Safari on iPhone or Chrome on Android.");
+      state.gpsState="unsupported browser";showAlert("This browser does not support GPS. Stages still save automatically. For GPS, open this link in Safari on iPhone or Chrome on Android, not inside Gmail or WhatsApp.");diagnostics();
       setStatus("Tracking on, no GPS in this browser", "paused");
       $("btn-activate").textContent = "Tracking is ON, no GPS";
       return;
@@ -514,7 +534,8 @@
   });
 
   function onStage(stageId){
-    if(!state.tracking || state.finished) return;
+    if(blocked || state.finished) return;
+    if(!state.tracking){state.tracking=true;state.paused=false;$("btn-activate").textContent="Tracking is ON, manual stages";$("btn-activate").classList.add("on");$("activation-banner").textContent="Tracking is ON. Stage saves automatically, GPS or no GPS.";$("activation-banner").classList.add("show");checkPermission();}
     state.stage = stageId;
     if(stageId === "arrived"){
       state.finished = true;
@@ -523,13 +544,13 @@
       setStatus("Arrived. Tracking stopped", "");
       refreshStageButtons();
       prepareAndSend("arrived");
-      $("copy-note").textContent = "Welcome home. Tracking has stopped. Please tap send in your mail app so the team knows you arrived.";
+      $("copy-note").textContent = "Welcome home. Arrived is saving automatically. Tracking has stopped.";
       refreshSendButton();
       return;
     }
     refreshStageButtons();
     prepareAndSend("stage");
-    $("copy-note").textContent = "Stage saved. Please tap send in your mail app to share it with the team.";
+    $("copy-note").textContent = "Stage tap received. Saving automatically to BuddyRide.";
   }
 
   $("btn-pause").addEventListener("click", function(){
@@ -564,31 +585,11 @@
   });
 
   $("btn-send").addEventListener("click", function(){
-    if(state.tracking){
-      prepareAndSend(state.queue.length > 0 ? "location" : "activated");
-      $("copy-note").textContent = "Please tap send in your mail app to share this location update.";
-    } else if(state.lastUpdate){
-      openEmail(state.lastUpdate);
-    }
+    if(state.pending.length){flushPending();return;}
+    if(state.tracking)prepareAndSend(state.queue.length>0?"location":"activated");
   });
-  $("btn-copy").addEventListener("click", function(){
-    var update = state.queue.length > 0 ? buildUpdate("location") : state.lastUpdate;
-    if(!update) return;
-    var text = JSON.stringify(update, null, 2);
-    function done(){ $("copy-note").textContent = "Update copied. Paste it into an email to " + EMAIL + " with subject " + SUBJECT + "."; }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
-    } else fallback();
-    function fallback(){
-      var ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      try{ document.execCommand("copy"); done(); }
-      catch(e){ $("copy-note").textContent = "Copy did not work on this browser. Please use Send update by email instead."; }
-      document.body.removeChild(ta);
-    }
-  });
-
+  $("btn-copy").addEventListener("click", flushPending);
+  if(state.pending.length)flushPending();
   refreshStageButtons();
 })();
 </script>
