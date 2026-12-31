@@ -32,7 +32,7 @@ if(cityWrap){
  var stage=document.createElement('div');stage.className='br3d-city-stage';stage.setAttribute('aria-label','3D rotating Winter city cards. Drag left or right, tap the front card to flip and explore.');
  var ring=document.createElement('div');ring.className='br3d-city-ring';stage.appendChild(ring);
  var controls=document.createElement('div');controls.className='br3d-city-controls';
- controls.innerHTML='<button type="button" class="br3d-city-nav" data-dir="-1" aria-label="Previous city">&#8592;</button><span class="br3d-city-hint">Drag to rotate. Tap front card to flip and explore.</span><button type="button" class="br3d-city-nav" data-dir="1" aria-label="Next city">&#8594;</button>';
+ controls.innerHTML='<button type="button" class="br3d-city-nav" data-dir="-1" aria-label="Previous city">&#8592;</button><span class="br3d-city-hint">Hover to pause. Drag to rotate. Tap front card to flip and explore.</span><button type="button" class="br3d-city-nav" data-dir="1" aria-label="Next city">&#8594;</button><button type="button" class="br3d-city-video-toggle" aria-label="Pause city video">Pause video</button><span class="br3d-city-dots" aria-hidden="true"></span>';
  var credits=document.createElement('details');credits.className='br3d-city-credits';
  credits.innerHTML='<summary>City photo credits</summary><p>Montreal: Wilfredo Rodriguez, CC0; Noon Plastic, CC BY 4.0. Guelph: Maksim Sokolov and Ryan Hodnett, CC BY-SA 4.0. Toronto: TheWxResearcher, CC0; Taxiarchos228, CC BY 3.0. Winnipeg: Ethan Sahagun, CC BY 4.0; Milorad Dimic, CC BY-SA 4.0. Photos via Wikimedia Commons, resized.</p>';
  cityBtns.forEach(function(btn,i){
@@ -41,17 +41,20 @@ if(cityWrap){
   btn.classList.add('br3d-city');btn.dataset.city=name;btn.dataset.index=i;
   btn.setAttribute('aria-label','Flip '+name+' city card and explore');
   var imgs=d.photos.map(function(p,j){return '<img class="br3d-city-photo'+(j===0?' is-active':'')+'" src="'+p[0]+'" alt="'+p[1]+', '+name+'" loading="lazy">';}).join('');
-  btn.innerHTML='<span class="br3d-city-inner"><span class="br3d-city-face br3d-city-front">'+imgs+'<span class="br3d-city-shade"></span><span class="br3d-city-copy"><strong>'+name+'</strong><small class="br3d-city-caption">'+(d.photos[0]?d.photos[0][1]:'')+'</small><small>Tap to flip and explore</small></span></span><span class="br3d-city-face br3d-city-back"><strong>'+name+'</strong><small>'+d.back+'</small><small>Explore details below</small></span></span>';
+  var vid=reduced?'':'<video class="br3d-city-video" muted loop playsinline preload="none" poster="'+(d.photos[0]?d.photos[0][0]:'')+'" aria-hidden="true"><source src="assets/cities/'+name.toLowerCase()+'.mp4" type="video/mp4"></video>';
+  btn.innerHTML='<span class="br3d-city-inner"><span class="br3d-city-face br3d-city-front">'+imgs+vid+'<span class="br3d-city-shade"></span><span class="br3d-city-copy"><strong>'+name+'</strong><small class="br3d-city-caption">'+(d.photos[0]?d.photos[0][1]:'')+'</small><small>Tap to flip and explore</small></span></span><span class="br3d-city-face br3d-city-back"><strong>'+name+'</strong><small>'+d.back+'</small><small>Explore details below</small></span></span>';
   btn.addEventListener('click',function(){btn.classList.toggle('is-flipped');});
   ring.appendChild(btn);
  });
  cityWrap.appendChild(stage);cityWrap.appendChild(controls);cityWrap.appendChild(credits);
- var angle=0,vel=0,drag=null,lastX=0,lastT=0,moved=0,suppress=false,paused=false,resumeAt=0,anim=0;
+ var angle=0,vel=0,drag=null,lastX=0,lastT=0,moved=0,suppress=false,paused=false,resumeAt=0,anim=0,videoPaused=false,tiltX=0,tiltY=0;
+ var dots=controls.querySelector('.br3d-city-dots');cityBtns.forEach(function(){dots.appendChild(document.createElement('i'));});
+ controls.querySelector('.br3d-city-video-toggle').addEventListener('click',function(){videoPaused=!videoPaused;this.textContent=videoPaused?'Play video':'Pause video';this.setAttribute('aria-label',videoPaused?'Play city video':'Pause city video');draw();});
  function radius(){return window.innerWidth<640?205:295;}
  function layout(){cityBtns.forEach(function(b,i){b.style.transform=reduced?'none':'rotateY('+(i*90)+'deg) translateZ('+radius()+'px)';});draw();}
  function frontIndex(){return ((Math.round(-angle/90)%4)+4)%4;}
- function draw(){ring.style.transform=reduced?'none':'rotateY('+angle+'deg)';
-  var f=frontIndex();cityBtns.forEach(function(b,i){b.classList.toggle('is-front',i===f);b.setAttribute('aria-hidden',(!reduced&&i!==f&&Math.abs(((angle+i*90+180)%360+360)%360-180)>100)?'true':'false');});}
+ function draw(){ring.style.transform=reduced?'none':'rotateX('+tiltY.toFixed(2)+'deg) rotateY('+angle+'deg)';Array.prototype.forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===frontIndex());});
+  var f=frontIndex();cityBtns.forEach(function(b,i){b.classList.toggle('is-front',i===f);var v=b.querySelector('.br3d-city-video');if(v){if(i===f&&!reduced&&!videoPaused&&!document.hidden){if(v.paused)v.play().catch(function(){});}else if(!v.paused)v.pause();}b.setAttribute('aria-hidden',(!reduced&&i!==f&&Math.abs(((angle+i*90+180)%360+360)%360-180)>100)?'true':'false');});}
  function goTo(i){var target=-i*90;while(target-angle>180)target-=360;while(target-angle<-180)target+=360;animateTo(target);}
  function animateTo(target){if(reduced)return;cancelAnimationFrame(anim);var start=angle,t0=performance.now();
   (function ease(t){var p=Math.min(1,(t-t0)/480);angle=start+(target-start)*(1-Math.pow(1-p,3));draw();if(p<1)anim=requestAnimationFrame(ease);})(t0);}
@@ -67,7 +70,9 @@ if(cityWrap){
   if(!reduced&&Number(btn.dataset.index)!==frontIndex()){e.preventDefault();e.stopPropagation();goTo(Number(btn.dataset.index));resumeAt=Date.now()+6000;}
  },true);
  controls.querySelectorAll('.br3d-city-nav').forEach(function(b){b.addEventListener('click',function(){angle+=Number(b.dataset.dir)*-90;animateTo(Math.round(angle/90)*90);resumeAt=Date.now()+6000;});});
- stage.addEventListener('pointerenter',function(){paused=true;});stage.addEventListener('pointerleave',function(){paused=false;resumeAt=Date.now()+3000;});
+ cityWrap.addEventListener('pointerenter',function(){paused=true;stage.classList.add('is-hover');});cityWrap.addEventListener('pointerleave',function(){paused=false;resumeAt=Date.now()+2500;stage.classList.remove('is-hover');tiltX=0;tiltY=0;draw();});
+ stage.addEventListener('pointermove',function(e){if(reduced||drag!==null||e.pointerType!=='mouse')return;var r=stage.getBoundingClientRect();tiltX=((e.clientX-r.left)/r.width-.5)*7;tiltY=-((e.clientY-r.top)/r.height-.5)*5;draw();});
+ stage.addEventListener('focusin',function(){paused=true;});stage.addEventListener('focusout',function(){paused=false;resumeAt=Date.now()+2500;});
  /* Slow auto rotation, pauses on drag, hover, flipped card, hidden tab. */
  var lastFrame=performance.now();
  (function spin(now){requestAnimationFrame(spin);if(reduced||drag!==null||paused||document.hidden||Date.now()<resumeAt||cityWrap.querySelector('.is-flipped')){lastFrame=now;return;}
@@ -76,9 +81,9 @@ if(cityWrap){
  if(!reduced)cityBtns.forEach(function(btn,i){
   var photos=btn.querySelectorAll('.br3d-city-photo'),cap=btn.querySelector('.br3d-city-caption'),d=cityData[btn.dataset.city],cur=0;
   if(photos.length<2)return;
-  setInterval(function(){if(document.hidden||btn.classList.contains('is-flipped'))return;
+  setInterval(function(){if(document.hidden||btn.classList.contains('is-flipped')||videoPaused)return;
    photos[cur].classList.remove('is-active');cur=(cur+1)%photos.length;photos[cur].classList.add('is-active');
-   if(cap&&d)cap.textContent=d.photos[cur][1];},3400+i*650);
+   if(cap&&d){cap.classList.add('fade');setTimeout(function(){cap.textContent=d.photos[cur][1];cap.classList.remove('fade');},350);}},4200+i*700);
  });
  window.addEventListener('resize',layout);layout();
 }
@@ -102,7 +107,7 @@ if(grid&&!document.querySelector('.gal-folders')){
  var anchor=document.querySelector('.gal-folders')||grid;
  anchor.parentNode.insertBefore(wrap,anchor);
  var angle=0,vel=0,drag=null,lastX=0,lastT=0,anim=0;
- function draw(){ring.style.transform=reduced?'none':'rotateY('+angle+'deg)';}
+ function draw(){ring.style.transform=reduced?'none':'rotateX('+tiltY.toFixed(2)+'deg) rotateY('+angle+'deg)';Array.prototype.forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===frontIndex());});}
  function settle(){
   if(reduced)return;cancelAnimationFrame(anim);
   function step(){angle+=vel;vel*=.94;draw();

@@ -86,3 +86,17 @@ body.gal-lock{overflow:hidden}
  .gal-folder{position:relative;inset:auto;width:100%;transform:none!important;filter:none!important}
  .gal-folder .cover{height:150px}.gal-folder-controls{display:none}.gal-show.folder-in{animation:none!important}
 }
+
+/* Hover pause, smooth cover cycle and slideshow, Dec 30 2026. */
+.gal-folder .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.4s ease,transform 4.2s ease}
+.gal-folder .cover-img.is-active{opacity:1;transform:scale(1.01)}
+.gal-folder .cover-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.gal-folder.is-front .cover-video{opacity:1}
+.cover-video-tag{position:absolute;right:14px;top:14px;background:#d9f08a;color:#0d2f45;border-radius:999px;padding:7px 11px;font-weight:900;font-size:13px;z-index:2}
+.gal-folder .folder-icon{z-index:2}
+.gal-folder.is-front{box-shadow:0 28px 58px rgba(13,47,69,.3),0 0 0 3px rgba(157,182,55,.55)}
+.gal-folder-stage.is-hover{cursor:default}
+.gal-show .slide{transition:opacity 1.5s ease}
+.gal-show .slide img{transition:transform 5.5s ease}
+.gal-show.hover-paused .gal-progress i{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.gal-folder .cover-video{display:none}.gal-folder .cover-img{transition:none;transform:none}}
