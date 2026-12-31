@@ -1,0 +1,25 @@
+/* BuddyRide 3D A Gentle, Raphael chose Dec 30 2026. */
+.booking{transform-style:preserve-3d;will-change:transform}
+.wrap.grid{perspective:900px}.wrap.grid>.card{transform-style:preserve-3d;will-change:transform}.wrap.grid>.card .num{transform:translateZ(18px)}
+.city-explore.br3d-city{position:relative;min-height:118px;padding:0;overflow:visible;background:transparent;border:0;perspective:900px}
+.br3d-city-inner{position:relative;display:block;width:100%;min-height:118px;transform-style:preserve-3d;transition:transform .55s ease}
+.br3d-city.is-flipped .br3d-city-inner{transform:rotateY(180deg)}
+.br3d-city-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:18px;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:left;box-shadow:0 10px 28px rgba(13,47,69,.14)}
+.br3d-city-front{background:#fff;color:#0d2f45;border:1px solid #d7e6ef}.br3d-city-front strong{font-size:21px}.br3d-city-front small{color:#527084;font-size:13px}
+.br3d-city-back{background:#0d2f45;color:#fff;transform:rotateY(180deg)}.br3d-city-back strong{color:#d9f08a;font-size:16px}.br3d-city-back small{font-size:13px;line-height:1.45}
+.br3d-ring-wrap{margin:8px 0 28px;padding:22px 18px 18px;background:#eef6fb;border:1px solid #d7e6ef;border-radius:24px;overflow:hidden}
+.br3d-ring-wrap h2{margin:0 0 4px;color:#0d2f45}.br3d-ring-wrap p{margin:0;color:#527084}
+.br3d-ring-stage{height:300px;display:grid;place-items:center;perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.br3d-ring-stage:active{cursor:grabbing}
+.br3d-ring{position:relative;width:210px;height:240px;transform-style:preserve-3d;will-change:transform}
+.br3d-ring figure{position:absolute;inset:0;margin:0;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 18px 38px rgba(13,47,69,.22);backface-visibility:hidden}
+.br3d-ring img{width:100%;height:196px;object-fit:cover;display:block;pointer-events:none}
+.br3d-ring figcaption{padding:10px 12px;color:#0d2f45;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid3{perspective:1000px}.grid3 .card.gal{transform-style:preserve-3d;will-change:transform}.grid3 .card.gal .copy{transform:translateZ(16px)}
+@media(max-width:640px){.br3d-ring-stage{height:270px}.br3d-ring{width:176px;height:218px}.br3d-ring img{height:176px}.city-explore.br3d-city,.br3d-city-inner{min-height:108px}}
+@media(prefers-reduced-motion:reduce){.booking,.wrap.grid>.card,.grid3 .card.gal{transform:none!important;transition:none!important}.br3d-city-inner{transition:none}.br3d-ring-stage{height:auto;display:block;perspective:none;overflow-x:auto;cursor:auto}.br3d-ring{display:flex;gap:14px;width:max-content;height:auto;transform:none!important}.br3d-ring figure{position:static;width:190px;flex:0 0 190px;transform:none!important}}
+#winterCities{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:100%}
+.city-explore.br3d-city{display:block;width:100%;white-space:normal;flex:none}
+@media(max-width:800px){#winterCities{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.br3d-city-back{background:#123f5c!important}.br3d-city-front{background:#fff!important}
+.br3d-city.is-flipped .br3d-city-front{visibility:hidden}.br3d-city:not(.is-flipped) .br3d-city-back{visibility:hidden}
