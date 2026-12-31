@@ -65,33 +65,88 @@
 
   filters.style.display='none'; count.style.display='none';
   var folderDefs=[['winter','Winter 2027','Airport pickups this winter'],['rides','Rides','From arrivals to home'],['volunteers','Volunteers','The buddies who show up'],['anniversary','Anniversary','One year of BuddyRide']];
-  var folders=document.createElement('div');folders.className='gal-folders';folders.setAttribute('aria-label','Gallery folder cards');folders.innerHTML='<div class="gal-folder-head"><h2>Choose a folder</h2><p>Tap a folder card and its pictures turn in.</p></div><div class="gal-folder-stage" aria-label="Folder cards: Winter 2027, Rides, Volunteers, Anniversary"><div class="gal-folder-ring"></div></div><div class="gal-folder-controls" hidden><button type="button" data-dir="-1" aria-label="Previous folder">&#8592;</button><span>Winter 2027 · Rides · Volunteers · Anniversary</span><button type="button" data-dir="1" aria-label="Next folder">&#8594;</button></div>';
-  var galShow=document.createElement('section');galShow.className='gal-show';galShow.setAttribute('aria-label','Automatic gallery slideshow');
-  galShow.innerHTML='<div class="shade"></div><div class="caption"><h3></h3><p></p></div><div class="gal-controls"><button type="button" class="gal-play">Pause</button><button type="button" class="gal-prev2" aria-label="Previous slide">←</button><div class="gal-progress"><i></i></div><button type="button" class="gal-next2" aria-label="Next slide">→</button></div>';
+  var folders=document.createElement('div');folders.className='gal-folders';folders.setAttribute('aria-label','Gallery folder cards');folders.innerHTML='<div class="gal-folder-head"><h2>Choose a folder</h2><p>Tap a folder card and its pictures spin in 3D. Drag to turn them, tap the front picture to open it.</p></div><div class="gal-folder-stage" aria-label="Folder cards: Winter 2027, Rides, Volunteers, Anniversary"><div class="gal-folder-ring"></div></div><div class="gal-folder-controls" hidden><button type="button" data-dir="-1" aria-label="Previous folder">&#8592;</button><span>Winter 2027 · Rides · Volunteers · Anniversary</span><button type="button" data-dir="1" aria-label="Next folder">&#8594;</button></div>';
+  var galShow=document.createElement('section');galShow.className='gal-show gal-ring-show';galShow.setAttribute('aria-label','Folder pictures in a rotating 3D ring');
+  galShow.innerHTML='<div class="gal-ring-stage" aria-label="Drag to rotate the pictures"><div class="gal-ring"></div></div><div class="caption"><h3></h3><p></p></div><div class="gal-controls"><button type="button" class="gal-play">Pause</button><button type="button" class="gal-prev2" aria-label="Previous picture">\u2190</button><span class="gal-ring-hint">Drag to turn</span><button type="button" class="gal-next2" aria-label="Next picture">\u2192</button></div>';
   var title=document.createElement('div');title.className='gal-folder-title';title.innerHTML='<h2></h2><p class="gal-count"></p>';
   grid.parentNode.insertBefore(folders,grid);grid.parentNode.insertBefore(galShow,grid);grid.parentNode.insertBefore(title,grid);
-  var slideIndex=0,timer=null,playing=!reduced,currentFolder='winter';
+  var ringEl=galShow.querySelector('.gal-ring'),stageEl=galShow.querySelector('.gal-ring-stage');
+  var playing=!reduced,currentFolder='winter',angle=0,targetAngle=null,velocity=0,dragging=false,hoverPaused=false,resumeAt=0,frontIndex=-1,ringItems=[];
   function folderCards(key){return cards.filter(function(c){return c.dataset.category===key;});}
-  var turnDir=1;function renderSlides(){galShow.dataset.turn=turnDir<0?'back':'fwd';
-    var existing=galShow.querySelectorAll('.slide');
-    if(existing.length!==visible.length||galShow.dataset.folder!==currentFolder){existing.forEach(function(x){x.remove();});galShow.dataset.folder=currentFolder;
-    visible.forEach(function(card,i){var d=document.createElement('div');d.className='slide';var im=document.createElement('img');var src=card.querySelector('img');im.src=src.currentSrc||src.src;im.alt=src.alt||'';d.appendChild(im);galShow.insertBefore(d,galShow.firstChild);});}
-    galShow.querySelectorAll('.slide').forEach(function(d,i){d.classList.toggle('active',i===slideIndex);});
-    var card=visible[slideIndex];if(card){galShow.querySelector('.caption h3').textContent=card.querySelector('h3').textContent;galShow.querySelector('.caption p').textContent=folderDefs.filter(function(f){return f[0]===currentFolder;})[0][1]+' · '+(slideIndex+1)+' of '+visible.length;}
-    var bar=galShow.querySelector('.gal-progress i');bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';
-    galShow.classList.toggle('playing',playing&&!reduced);
+  function stepDeg(){return visible.length?360/visible.length:360;}
+  function ringRadius(){var w=ringItems.length?ringItems[0].offsetWidth:340;var n=Math.max(visible.length,3);return Math.max(w*0.72,(w/2)/Math.tan(Math.PI/n)+36);}
+  function layoutRing(){var r=ringRadius();ringItems.forEach(function(item,i){item.style.transform='rotateY('+(i*stepDeg())+'deg) translateZ('+r+'px)';});}
+  function nearestIndex(){if(!visible.length)return 0;var n=visible.length;return ((Math.round(-angle/stepDeg())%n)+n)%n;}
+  function renderRing(){
+    ringEl.style.transform='translateZ(-'+ringRadius()+'px) rotateY('+angle+'deg)';
+    var idx=nearestIndex();
+    if(idx!==frontIndex){frontIndex=idx;ringItems.forEach(function(item,i){item.classList.toggle('is-front',i===idx);});
+      var card=visible[idx];
+      if(card){galShow.querySelector('.caption h3').textContent=card.querySelector('h3').textContent;
+        galShow.querySelector('.caption p').textContent=folderDefs.filter(function(f){return f[0]===currentFolder;})[0][1]+' \u00b7 '+(idx+1)+' of '+visible.length;}}
     galShow.querySelector('.gal-play').textContent=playing?'Pause':'Play';
   }
-  function restart(){clearInterval(timer);if(playing&&!reduced&&visible.length>1){timer=setInterval(function(){turnDir=1;slideIndex=(slideIndex+1)%visible.length;renderSlides();},5000);}}
-  function openFolder(key){turnDir=1;currentFolder=key;visible=[];galShow.classList.remove('folder-in');void galShow.offsetWidth;galShow.classList.add('folder-in');slideIndex=0;applyFilter(key);title.querySelector('h2').textContent=folderDefs.filter(function(f){return f[0]===key;})[0][1];title.querySelector('.gal-count').textContent=visible.length+' photos';folders.querySelectorAll('.gal-folder').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.folder===key?'true':'false');});renderSlides();restart();}
-  folderDefs.forEach(function(def){var list=folderCards(def[0]);var b=document.createElement('button');b.type='button';b.className='gal-folder';b.dataset.folder=def[0];b.setAttribute('aria-pressed','false');var cover=list[0].querySelector('img');var stack=list.map(function(c,j){var im=c.querySelector('img');return '<img class="cover-img'+(j===0?' is-active':'')+'" src="'+(im.currentSrc||im.src)+'" alt="" loading="lazy">';}).join('');var vid=(def[0]==='winter'&&!reduced)?'<video class="cover-video" muted loop playsinline preload="none" poster="'+(cover.currentSrc||cover.src)+'" aria-hidden="true"><source src="airport-bg.mp4" type="video/mp4"></video>':'';b.innerHTML='<div class="cover">'+stack+vid+'<span class="folder-icon">Folder</span>'+(vid?'<span class="cover-video-tag">Video</span>':'')+'</div><div class="meta"><h3>'+def[1]+'</h3><p>'+list.length+' photos · '+def[2]+'</p></div>';b.addEventListener('click',function(){openFolder(def[0]);galShow.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});});b.dataset.index=folderDefs.indexOf(def);folders.querySelector('.gal-folder-ring').appendChild(b);});
-  galShow.addEventListener('pointerenter',function(){clearInterval(timer);galShow.classList.add('hover-paused');});galShow.addEventListener('pointerleave',function(){galShow.classList.remove('hover-paused');restart();});
-  galShow.querySelector('.gal-play').addEventListener('click',function(){playing=!playing;renderSlides();restart();});
-  galShow.querySelector('.gal-prev2').addEventListener('click',function(){turnDir=-1;slideIndex=(slideIndex-1+visible.length)%visible.length;renderSlides();restart();});
-  galShow.querySelector('.gal-next2').addEventListener('click',function(){turnDir=1;slideIndex=(slideIndex+1)%visible.length;renderSlides();restart();});
-  var sx=null;galShow.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
-  galShow.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45){slideIndex=(slideIndex+(dx<0?1:-1)+visible.length)%visible.length;renderSlides();restart();}sx=null;},{passive:true});
-  document.addEventListener('keydown',function(e){if(box.classList.contains('open'))return;if(e.key==='ArrowLeft'){slideIndex=(slideIndex-1+visible.length)%visible.length;renderSlides();restart();}else if(e.key==='ArrowRight'){slideIndex=(slideIndex+1)%visible.length;renderSlides();restart();}else if(e.key===' '&&document.activeElement===galShow){e.preventDefault();playing=!playing;renderSlides();restart();}});
+  function buildRing(){
+    ringEl.innerHTML='';ringItems=[];frontIndex=-1;
+    visible.forEach(function(card,i){
+      var src=card.querySelector('img');var cap=card.querySelector('h3');
+      var item=document.createElement('button');item.type='button';item.className='gal-ring-item';item.dataset.index=i;
+      item.setAttribute('aria-label','Picture '+(i+1)+': '+(cap?cap.textContent:'BuddyRide photo')+'. Tap to bring to front, tap again to open.');
+      var face='<span class="gal-ring-face"><img src="'+(src.currentSrc||src.src)+'" alt="" draggable="false"><span class="gal-ring-cap">'+(cap?cap.textContent:'')+'</span></span>';
+      item.innerHTML=face+'<span class="gal-ring-face gal-ring-back" aria-hidden="true"><img src="'+(src.currentSrc||src.src)+'" alt="" draggable="false"></span>';
+      item.addEventListener('click',function(){
+        if(item.dataset.dragged==='1'){item.dataset.dragged='';return;}
+        if(nearestIndex()===i){open(card);}else{goTo(i);}
+      });
+      ringEl.appendChild(item);ringItems.push(item);
+    });
+    layoutRing();renderRing();
+  }
+  function goTo(i){var n=visible.length;if(!n)return;var desired=-i*stepDeg();var turns=Math.round((angle-desired)/360);targetAngle=desired+turns*360;velocity=0;}
+  function stepBy(dir){targetAngle=(targetAngle===null?Math.round(angle/stepDeg())*stepDeg():targetAngle)-dir*stepDeg();velocity=0;}
+  function openFolder(key){currentFolder=key;angle=0;targetAngle=null;velocity=0;applyFilter(key);
+    title.querySelector('h2').textContent=folderDefs.filter(function(f){return f[0]===key;})[0][1];
+    title.querySelector('.gal-count').textContent=visible.length+' photos';
+    folders.querySelectorAll('.gal-folder').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.folder===key?'true':'false');});
+    buildRing();}
+  folderDefs.forEach(function(def){var list=folderCards(def[0]);var b=document.createElement('button');b.type='button';b.className='gal-folder';b.dataset.folder=def[0];b.setAttribute('aria-pressed','false');var cover=list[0].querySelector('img');var stack=list.map(function(c,j){var im=c.querySelector('img');return '<img class="cover-img'+(j===0?' is-active':'')+'" src="'+(im.currentSrc||im.src)+'" alt="" loading="lazy">';}).join('');var vid=(def[0]==='winter'&&!reduced)?'<video class="cover-video" muted loop playsinline preload="none" poster="'+(cover.currentSrc||cover.src)+'" aria-hidden="true"><source src="airport-bg.mp4" type="video/mp4"></video>':'';b.innerHTML='<div class="cover">'+stack+vid+'<span class="folder-icon">Folder</span>'+(vid?'<span class="cover-video-tag">Video</span>':'')+'</div><div class="meta"><h3>'+def[1]+'</h3><p>'+list.length+' photos \u00b7 '+def[2]+'</p></div>';b.addEventListener('click',function(){openFolder(def[0]);galShow.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});});b.dataset.index=folderDefs.indexOf(def);folders.querySelector('.gal-folder-ring').appendChild(b);});
+  /* Ring motion: slow auto rotate, hover or focus stops it, drag turns it. */
+  var lastT=0;
+  function tick(t){
+    requestAnimationFrame(tick);
+    if(reduced||document.hidden)return;
+    var dt=Math.min(50,t-(lastT||t));lastT=t;
+    if(dragging){renderRing();return;}
+    if(targetAngle!==null){
+      var diff=targetAngle-angle;angle+=diff*Math.min(1,dt/140);
+      if(Math.abs(diff)<0.05){angle=targetAngle;targetAngle=null;}
+    }else if(Math.abs(velocity)>0.01){
+      angle+=velocity*dt/16.7;velocity*=0.94;
+      if(Math.abs(velocity)<=0.05){velocity=0;targetAngle=Math.round(angle/stepDeg())*stepDeg();}
+    }else if(playing&&!hoverPaused&&t>resumeAt){
+      angle-=dt*0.006;
+    }
+    renderRing();
+  }
+  if(!reduced)requestAnimationFrame(tick);
+  stageEl.addEventListener('pointerenter',function(){hoverPaused=true;galShow.classList.add('hover-paused');});
+  stageEl.addEventListener('pointerleave',function(){hoverPaused=false;resumeAt=performance.now()+2500;galShow.classList.remove('hover-paused');});
+  galShow.addEventListener('focusin',function(){hoverPaused=true;});
+  galShow.addEventListener('focusout',function(){hoverPaused=false;resumeAt=performance.now()+2500;});
+  var dragX=null,dragMoved=0;
+  stageEl.addEventListener('pointerdown',function(e){dragging=true;dragX=e.clientX;dragMoved=0;velocity=0;targetAngle=null;stageEl.setPointerCapture&&e.pointerId!==undefined&&stageEl.setPointerCapture(e.pointerId);});
+  stageEl.addEventListener('pointermove',function(e){if(!dragging||dragX===null)return;var dx=e.clientX-dragX;dragX=e.clientX;dragMoved+=Math.abs(dx);angle+=dx*0.32;velocity=dx*0.32;renderRing();});
+  function endDrag(){if(!dragging)return;dragging=false;dragX=null;
+    if(dragMoved>6){ringItems.forEach(function(item){item.dataset.dragged='1';});setTimeout(function(){ringItems.forEach(function(item){item.dataset.dragged='';});},80);}
+    if(Math.abs(velocity)<=0.05)targetAngle=Math.round(angle/stepDeg())*stepDeg();
+    resumeAt=performance.now()+2500;}
+  stageEl.addEventListener('pointerup',endDrag);
+  stageEl.addEventListener('pointercancel',endDrag);
+  galShow.querySelector('.gal-play').addEventListener('click',function(){playing=!playing;renderRing();});
+  galShow.querySelector('.gal-prev2').addEventListener('click',function(){stepBy(-1);});
+  galShow.querySelector('.gal-next2').addEventListener('click',function(){stepBy(1);});
+  window.addEventListener('resize',function(){layoutRing();renderRing();});
+  document.addEventListener('keydown',function(e){if(typeof box!=='undefined'&&box.classList.contains('open'))return;if(e.key==='ArrowLeft')stepBy(-1);else if(e.key==='ArrowRight')stepBy(1);});
   openFolder('winter');
 
   /* Folder cards with motion. Covers cycle, hover pauses and tilts, click turns images in. */
