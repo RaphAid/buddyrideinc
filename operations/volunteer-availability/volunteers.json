@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-31T20:59:04.516642+00:00",
+  "updatedAt": "2026-12-31T21:44:40.654442+00:00",
   "source": "BuddyRide Dashboard workbook, Volunteer Dashboard 1",
   "counts": {
-    "Approved": 13,
+    "Approved": 14,
     "Completed": 16,
-    "Pending": 1
+    "Pending": 0
   },
   "volunteers": [
     {
@@ -79,7 +79,7 @@
     {
       "name": "Ewura-Esi Manful",
       "city": "Hershey",
-      "status": "Pending",
+      "status": "Approved",
       "portfolios": [
         "welfare_welcome_settlement",
         "web_tech_development"
