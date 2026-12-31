@@ -1,0 +1,77 @@
+/* BuddyRide sticky header, Dec 30 2026.
+   Raphael: free the header and menu so scrolling down still shows them.
+   One slim fixed bar on every page, above page content and expanded
+   forms, below the sidebar scrim and pane so the menu opens over it. */
+html:root{--br-header-h:64px;scroll-padding-top:calc(var(--br-header-h) + 12px)}
+body{padding-top:var(--br-header-h)!important}
+body>nav:not(.br-acc):not(.br-legal),
+body>header:not(.hero),
+nav.top,header.top{
+  position:fixed!important;top:0!important;left:0!important;right:0!important;
+  height:var(--br-header-h)!important;z-index:1180!important;
+  background:#fff!important;border-bottom:1px solid #c6dcea!important;
+  box-shadow:0 6px 20px rgba(13,47,69,.10)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  box-sizing:border-box!important}
+body>nav:not(.br-acc):not(.br-legal)>.nav,
+body>header:not(.hero)>.nav,
+body>header:not(.hero)>.topin,
+nav.top>.nav,header.top>.topin{
+  height:100%!important;min-height:0!important;box-sizing:border-box!important;
+  padding-top:6px!important;padding-bottom:6px!important;
+  display:flex!important;align-items:center!important;gap:12px!important}
+header.top:not(:has(>.topin)){display:flex!important;align-items:center!important;gap:14px!important;padding:6px 18px!important}
+body>nav .brand img,body>header .brand img,body>header img.logo,
+header.top>a>img,header.top .topin>a>img{
+  width:auto!important;height:42px!important;max-width:170px!important;
+  object-fit:contain!important;display:block!important}
+body>nav .burger,body>header .burger{
+  height:46px!important;min-height:46px!important;flex:none!important}
+body>nav .burger .menu-ico,body>header .burger .menu-ico{
+  width:34px!important;height:34px!important}
+body>nav .burger .menu-ico i:first-child{top:12px!important}
+body>nav .burger .menu-ico i:last-child{top:20px!important}
+body>nav .nav>.btn,nav.top .nav>.btn{
+  min-height:44px!important;padding:10px 18px!important;white-space:nowrap!important}
+section[id],form[id],div[id]{scroll-margin-top:calc(var(--br-header-h) + 12px)!important}
+/* Expanded forms scroll under the fixed header, collapse stays clear. */
+.br-form-expanded{padding-top:calc(var(--br-header-h) + 14px)!important}
+.br-form-expanded .br-expand-bar{top:calc(var(--br-header-h) + 10px)!important}
+/* Full screen layers stay above the header. */
+.entry-overlay{z-index:1400!important}
+.gal-lightbox{z-index:1250!important}
+@media(max-width:760px){
+  html:root{--br-header-h:58px}
+  body>nav:not(.br-acc):not(.br-legal)>.nav,
+  body>header:not(.hero)>.nav,
+  body>header:not(.hero)>.topin,
+  nav.top>.nav,header.top>.topin{gap:8px!important;padding-left:10px!important;padding-right:10px!important}
+  body>nav .brand img,body>header .brand img,body>header img.logo,
+  header.top>a>img,header.top .topin>a>img{height:36px!important;max-width:132px!important}
+  body>nav .burger,body>header .burger{height:44px!important;min-height:44px!important}
+  body>nav .nav>.btn,nav.top .nav>.btn{min-height:42px!important;padding:9px 13px!important;font-size:14px!important}
+  header.top:not(:has(>.topin)){padding:6px 12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body>nav,body>header,nav.top,header.top{transition:none!important}
+}
+
+/* Laptop sizes, Dec 30 2026: 14 inch 1366x768 and 1440x900,
+   16 inch 1920x1080 and 2560 wide. Hero and form fit first screen
+   on short laptops, content widens on large screens, no overflow. */
+@media(min-width:1024px) and (max-height:920px){
+  .hero-inner{padding:34px 22px 46px!important;gap:40px!important}
+  .hero-copy{padding-top:6px!important}
+  .hero-copy h1{font-size:clamp(52px,4.6vw,66px)!important;line-height:1.04!important;margin:18px 0 14px!important}
+  .hero-copy .lead{font-size:17px!important;line-height:1.5!important}
+  .hero-copy .btn{min-height:54px!important;padding:14px 24px!important;font-size:17px!important}
+  .booking{padding:26px 28px!important;max-height:calc(100svh - var(--br-header-h) - 56px)!important;overflow-y:auto!important;scrollbar-width:thin;scrollbar-color:#c6dcea transparent}
+  .booking h2{font-size:36px!important;line-height:1.12!important}
+}
+@media(min-width:1800px){
+  .wrap{max-width:1320px!important}
+  .hero-inner{max-width:1320px;margin-left:auto;margin-right:auto}
+  .hero-copy h1{font-size:84px!important}
+  .booking{width:520px;justify-self:end}
+  body .sidepane{width:420px!important}
+}
