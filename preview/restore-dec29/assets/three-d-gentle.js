@@ -85,7 +85,7 @@ if(cityWrap){
 
 /* Gallery drag ring using existing real gallery photos. */
 var grid=document.querySelector('.grid3');
-if(grid){
+if(grid&&!document.querySelector('.gal-folders')){
  var cards=Array.prototype.slice.call(grid.querySelectorAll('.card.gal')).slice(0,8);
  var wrap=document.createElement('section');wrap.className='br3d-ring-wrap';wrap.setAttribute('aria-label','Drag gallery photos in 3D');
  wrap.innerHTML='<h2>Drag the photos</h2><p>Move left or right. Real BuddyRide arrivals and volunteers.</p><div class="br3d-ring-stage" tabindex="0" aria-label="3D photo ring, drag or use arrow keys"><div class="br3d-ring"></div></div>';
