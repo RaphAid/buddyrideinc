@@ -32,3 +32,4 @@
 @media(max-width:1080px){.br-footer .br-grid{grid-template-columns:1fr 1fr 1fr}.br-footer .br-brand{grid-column:1/-1}}
 @media(max-width:720px){.br-footer{padding-top:36px}.br-footer .br-grid{grid-template-columns:1fr;gap:12px;padding-bottom:22px}.br-footer .br-brand img{width:155px}.br-footer .br-bottom{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.br-footer .br-panel,.br-footer .br-chev{transition:none}}
+.reach{margin-top:10px!important}.reach a{display:inline-block;font-weight:750;color:#0a66c2;text-decoration:none;border:1.5px solid #0a66c2;border-radius:999px;padding:7px 16px}.reach a:hover{background:#0a66c2;color:#fff}
