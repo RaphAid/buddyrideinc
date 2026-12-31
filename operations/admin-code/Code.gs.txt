@@ -1,0 +1,690 @@
+// BuddyRide website forms backend. Deploy as a Web App in the buddyrideinc
+// Google account, bound to or standalone with access to the BuddyRide
+// Dashboard workbook. See SETUP.md and EMAIL-OWNERSHIP.md beside this file.
+//
+// ONE SENDER RULE (Raphael, Dec 29 2026): every email type has exactly one
+// owner, and every send is claimed first in the workbook tab
+// "Email Outbox Ledger" so the website and the dashboard can never both
+// send the same email to the same parties.
+//   Website (this script) owns ONLY: receipt (request received) and
+//     team_note (note to buddyrideinc@gmail.com inbox).
+//   Dashboard (BuddyRide Operations) owns: team decision summary,
+//     confirmation, reminder_1day, reminder_pickup_day, landed, welcome,
+//     thank_you, volunteer decision, settlement confirmation.
+// The website must never send confirmation, reminders, landed, welcome or
+// thank-you email. Website email uses the slim dashboard design (plain
+// solid colours, grey footer, hosted logos, dashboard sign-offs).
+// Those dashboard emails need approval, driver/welfare assignment and
+// completion state that only the dashboard knows. If the website has sent
+// the receipt, the dashboard does not send another receipt, and the other
+// way round: whoever claims the ledger key first is the only sender.
+// Workbook ID lives in Script Properties (WORKBOOK_ID), never in public code.
+var WORKBOOK_ID = PropertiesService.getScriptProperties().getProperty('WORKBOOK_ID');
+var TEAM_EMAIL = 'buddyrideinc@gmail.com';
+
+function doPost(e) {
+  var out = { ok: false };
+  try {
+    var req = JSON.parse(e.postData.contents);
+    var secret = PropertiesService.getScriptProperties().getProperty('APPS_SCRIPT_SECRET');
+    if (!secret || req.secret !== secret) throw new Error('unauthorized');
+    var lock = LockService.getScriptLock();
+    lock.waitLock(20000);
+    try {
+      var ss = SpreadsheetApp.openById(WORKBOOK_ID);
+      var handlers = { ride: appendRide, volunteer: appendVolunteer, settlement: appendSettlement, vacancy: appendVacancy, partnership: appendPartnership,
+        admin_get_account: adminGetAccount, admin_list_accounts: adminListAccounts,
+        admin_create_account: adminCreateAccount, admin_update_account: adminUpdateAccount,
+        admin_audit: adminAudit, admin_dashboard_data: adminDashboardData,
+        admin_dashboard_action: adminDashboardAction };
+      if (!handlers[req.type]) throw new Error('unknown type');
+      out = handlers[req.type](ss, req);
+    } finally { lock.releaseLock(); }
+    if (out.ok && !out.duplicate && ['ride','volunteer','settlement','vacancy','partnership'].indexOf(req.type) !== -1) sendReceipt(ss, req);
+  } catch (err) { out = { ok: false, error: String(err) }; }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function findDuplicate(sheet, key, searchCols) {
+  if (!key || sheet.getLastRow() < 2) return 0;
+  var values = sheet.getRange(2, 1, sheet.getLastRow() - 1, sheet.getLastColumn()).getValues();
+  for (var i = 0; i < values.length; i++) {
+    var rowText = values[i].join(' | ');
+    if (rowText.indexOf('Dedupe key: ' + key) !== -1 || rowText.indexOf(key) !== -1) return i + 2;
+  }
+  return 0;
+}
+
+function stamp(req, extra) {
+  return 'Website submission ' + req.reference + '. Source: Website. Dedupe key: ' + req.dedupeKey + '. ' + (extra || '');
+}
+
+/* Flight number, Raphael Dec 30: airline and flight number are separate
+   fields. The existing Sheet flight column and Google Form flight field
+   keep the combined value, example KLM KL671. Automated tracking uses
+   flightNumber plus arrival date and airport. No new Sheet column. */
+function combinedFlight(d) {
+  var number = String(d.flightNumber || '').toUpperCase().replace(/[\s-]+/g, '');
+  var airline = String(d.airline || d.flight || '').trim().replace(/\s+[A-Z0-9]{2}$/, '');
+  if (number && airline && airline.toUpperCase().indexOf(number) !== -1) return airline;
+  return [airline, number].filter(Boolean).join(' ');
+}
+function flightNumberOf(d) {
+  var number = String(d.flightNumber || '').toUpperCase().replace(/[\s-]+/g, '');
+  if (number) return number;
+  var m = String(d.flight || '').toUpperCase().match(/\b[A-Z0-9]{2}\d{1,4}[A-Z]?\b/);
+  return m ? m[0] : '';
+}
+
+function appendRide(ss, req) {
+  var d = req.data, sheet = ss.getSheetByName('Ride Request Dashboard');
+  var dup = findDuplicate(sheet, req.dedupeKey);
+  if (dup) return { ok: true, duplicate: true, row: dup };
+  var details = stamp(req, 'Preferred email for approvals: ' + (d.email || 'not entered, use university email') +
+    '. Home continent: ' + (d.continent || '') + '. Carry-on bags: ' + (d.carryOn || '0') +
+    '. Arrival city: ' + (d.arrivalCity || '') + '. University city/location: ' + (d.universityCity || '') + ' ' + (d.universityLocation || '') +
+    '. Time zone entered: ' + (d.timezone || '') + '. Flight number: ' + flightNumberOf(d) + '. Tracking key: ' + flightNumberOf(d) + ' on ' + (d.arrivalDate || '') + ' into ' + (d.airport || '') + '. Media consent: ' + (d.mediaConsent ? 'yes' : 'no') +
+    '. Terms agreed: yes, Dec 29 2026 version.' + (d.specialDescribe ? ' Special needs: ' + d.specialDescribe : ''));
+  var row = new Array(43).fill('');
+  row[0] = new Date();                 // Timestamp
+  row[1] = d.email || d.universityEmail; // Email Address (effective)
+  row[2] = d.fullName; row[3] = d.whatsapp;
+  row[4] = [d.emergencyName, d.emergencyNumber].filter(Boolean).join(', ');
+  row[5] = d.emergencyNumber || '';
+  row[6] = d.language; row[7] = d.continent || ''; row[8] = d.fromCountry; row[9] = d.toCountry;
+  if (d.toCountry === 'Canada') row[10] = d.provinceState; else row[25] = d.provinceState;
+  row[11] = d.arrivalDate; row[12] = d.arrivalTime; row[13] = combinedFlight(d); // Airline + flight number, example KLM KL671
+  row[14] = d.passengers; row[15] = d.luggage; row[16] = d.carryOn || '';
+  row[17] = d.dropoff; row[18] = d.specialNeeds || 'No'; row[19] = details;
+  row[20] = 'I agree'; row[21] = d.accessibility || '5'; row[22] = d.timezone;
+  if (d.toCountry === 'Canada') row[23] = d.airport; else row[24] = d.airport;
+  row[27] = d.universityEmail; row[28] = d.university; row[29] = d.level;
+  row[30] = 'Pending';
+  sheet.appendRow(row);
+  return { ok: true, row: sheet.getLastRow() };
+}
+
+function appendVolunteer(ss, req) {
+  var d = req.data, sheet = ss.getSheetByName('Volunteer Dashboard 1');
+  var dup = findDuplicate(sheet, req.dedupeKey);
+  if (dup) return { ok: true, duplicate: true, row: dup };
+  var statement = stamp(req, 'Main role: ' + d.primaryRole + '. Second role: ' + (d.secondRole || 'none') +
+    '. Availability: ' + (d.days || '') + '. Weekly tasks: ' + (d.weekly || '') + '. Skills: ' + (d.skills || '') +
+    '. Media consent: ' + (d.mediaConsent ? 'yes' : 'no') + '. Terms agreed Dec 29 2026.');
+  var roleMap = { 'Driver': 'Driver', 'Welfare, Welcome and Settlement Guidance': 'Welfare Team',
+    'Communications and Social Media': 'Communication Team', 'Creative Design and Media': 'Graphic Design & Photography/Videography',
+    'Operations and Logistics': 'Logistics Team', 'Finance and Fundraising': 'Fundraising/Grant Writing',
+    'Outreach and People': 'Events & Community Guide', 'Web and Tech Development': 'Website Development' };
+  var row = new Array(25).fill('');
+  row[0] = new Date(); row[1] = d.email; row[2] = d.name; row[3] = 'Student';
+  row[4] = 'Website application ' + req.reference; row[5] = d.school || 'Not entered';
+  row[6] = d.email; row[7] = d.whatsapp; row[8] = 'English'; row[9] = 'Not entered';
+  row[10] = 'Canada'; row[11] = d.city; row[12] = roleMap[d.primaryRole] || d.primaryRole;
+  row[13] = d.days || 'Weekends (Day)'; row[14] = /driver/i.test(d.primaryRole) ? 'Yes' : 'No';
+  row[15] = 'No'; row[16] = 'Not entered on website'; row[17] = 'Not entered on website';
+  row[18] = '1'; row[19] = 'I agree'; row[20] = 'I agree'; row[21] = statement; row[22] = '5';
+  row[23] = 'Pending';
+  sheet.appendRow(row);
+  return { ok: true, row: sheet.getLastRow() };
+}
+
+function ensureSheet(ss, title, headers) {
+  var sheet = ss.getSheetByName(title);
+  if (!sheet) { sheet = ss.insertSheet(title); sheet.appendRow(headers); sheet.setFrozenRows(1); }
+  return sheet;
+}
+
+function appendSettlement(ss, req) {
+  var d = req.data;
+  var sheet = ensureSheet(ss, 'Website Settlement Requests',
+    ['Timestamp', 'Reference', 'Dedupe Key', 'Name', 'Email', 'City', 'Date', 'Time', 'Mode', 'Help Topics', 'Media Consent', 'Terms Agreed', 'Status']);
+  var dup = findDuplicate(sheet, req.dedupeKey);
+  if (dup) return { ok: true, duplicate: true, row: dup };
+  sheet.appendRow([new Date(), req.reference, req.dedupeKey, d.name, d.email, d.city, d.date, d.time, d.mode,
+    (d.help || []).join(', '), d.mediaConsent ? 'yes' : 'no', 'yes', 'Pending']);
+  return { ok: true, row: sheet.getLastRow() };
+}
+
+function appendVacancy(ss, req) {
+  var d = req.data;
+  var sheet = ensureSheet(ss, 'Website Vacancy Applications',
+    ['Timestamp', 'Reference', 'Dedupe Key', 'Role', 'Full Name', 'Email', 'WhatsApp', 'School', 'City', 'CV Link', 'Experience', 'Why This Role', 'Media Consent', 'Terms Agreed', 'Status']);
+  var dup = findDuplicate(sheet, req.dedupeKey);
+  if (dup) return { ok: true, duplicate: true, row: dup };
+  sheet.appendRow([new Date(), req.reference, req.dedupeKey, d.role, d.fullName, d.email, d.whatsapp, d.school,
+    d.city, d.cv || '', d.experience, d.why, d.mediaConsent ? 'yes' : 'no', 'yes', 'Pending']);
+  return { ok: true, row: sheet.getLastRow() };
+}
+
+
+function appendPartnership(ss, req) {
+  var d = req.data;
+  var sheet = ensureSheet(ss, 'Website Partnership Requests',
+    ['Timestamp', 'Reference', 'Dedupe Key', 'Organization', 'Organization Type', 'Contact Name', 'Contact Role', 'Email', 'Phone', 'Website', 'City or Region', 'Capacities', 'Offer', 'Timeline', 'Students Reachable', 'Media Consent', 'Terms Agreed', 'Status']);
+  var dup = findDuplicate(sheet, req.dedupeKey);
+  if (dup) return { ok: true, duplicate: true, row: dup };
+  sheet.appendRow([new Date(), req.reference, req.dedupeKey, d.organization, d.orgType, d.contactName,
+    d.contactRole || '', d.email, d.phone || '', d.websiteUrl || '', d.city,
+    (d.capacities || []).join(', '), d.offer, d.timeline, d.reach || '',
+    d.mediaConsent ? 'yes' : 'no', 'yes', 'Pending']);
+  return { ok: true, row: sheet.getLastRow() };
+}
+
+
+// --- Email Outbox Ledger: shared claim book for website and dashboard ---
+var LEDGER_TAB = 'Email Outbox Ledger';
+var LEDGER_HEADERS = ['Claim Key', 'Reference', 'Email Type', 'Owner', 'Status',
+  'To', 'Cc', 'Subject', 'Claimed At (Toronto)', 'Sent At (Toronto)',
+  'Gmail Search Key', 'Notes'];
+
+function ledgerSheet(ss) {
+  var sheet = ss.getSheetByName(LEDGER_TAB);
+  if (!sheet) {
+    sheet = ss.insertSheet(LEDGER_TAB);
+    sheet.appendRow(LEDGER_HEADERS);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function torontoNow() {
+  return Utilities.formatDate(new Date(), 'America/Toronto', 'yyyy-MM-dd HH:mm:ss');
+}
+
+// Claim one email before sending. Returns the ledger row number when this
+// caller won the claim, or 0 when the key already exists in any status
+// (claimed, sent, skipped, declined, failed). A declined or skipped email
+// is never revived by a later claim. Caller must hold the script lock, or
+// the dashboard must check Gmail Sent and its outbox as well as this tab.
+function claimEmail(ss, claimKey, reference, type, owner, to, cc, subject) {
+  var sheet = ledgerSheet(ss);
+  if (sheet.getLastRow() > 1) {
+    var keys = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getValues();
+    for (var i = 0; i < keys.length; i++) {
+      if (String(keys[i][0]) === claimKey) return 0;
+    }
+  }
+  sheet.appendRow([claimKey, reference, type, owner, 'claimed', to || '', cc || '',
+    subject || '', torontoNow(), '', claimKey, '']);
+  return sheet.getLastRow();
+}
+
+function markEmail(ss, row, status, note) {
+  if (!row) return;
+  var sheet = ledgerSheet(ss);
+  sheet.getRange(row, 5).setValue(status);
+  if (status === 'sent') sheet.getRange(row, 10).setValue(torontoNow());
+  if (note) sheet.getRange(row, 12).setValue(note);
+}
+
+// --- Slim email design, same as the dashboard (Raphael, Dec 29 2026) ---
+// Plain solid colours, white body, max 560px, crisp text, no shadows or
+// blur. Solid navy header, Buddy white and Ride lime. Grey centred footer:
+// exact original logo on a white plate, volunteer join inside the footer
+// only for rider and settlement emails, hosted colour social logos,
+// why line, questions, copyright, unsubscribe. No em-dashes.
+var EMAIL_ASSETS = 'https://raphaid.github.io/buddyrideinc/operations/email-assets/';
+
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// Sign-off rule, same as dashboard: volunteer Cephas, welcome Derrick
+// (dashboard only), partnerships Raphael (top level), other operations
+// Donald. Website receipts follow the same names.
+function signOffFor(type) {
+  if (type === 'volunteer') return { name: 'Cephas Amoah', role: 'Volunteer Coordinator, BuddyRide' };
+  if (type === 'partnership') return { name: 'Raphael Aidoo', role: 'Founder and President, BuddyRide' };
+  return { name: 'Donald Bimpong', role: 'Co-Founder and VP Operations and Logistics, BuddyRide' };
+}
+
+function slimFooterHtml(whyLine, showVolunteerJoin) {
+  var socials = [
+    ['Instagram', 'https://www.instagram.com/buddyrideinc/', 'icon-instagram.png'],
+    ['TikTok', 'https://www.tiktok.com/@buddyrideinc', 'icon-tiktok.png'],
+    ['Facebook', 'https://www.facebook.com/buddyrideinc', 'icon-facebook.png'],
+    ['LinkedIn', 'https://www.linkedin.com/company/buddyrideinc', 'icon-linkedin.png'],
+    ['YouTube', 'https://www.youtube.com/@BuddyRideInc', 'icon-youtube.png']
+  ];
+  var icons = socials.map(function (s) {
+    return '<a href="' + s[1] + '" title="' + s[0] + '" aria-label="' + s[0] + '" style="display:inline-block;margin:0 8px;text-decoration:none">' +
+      '<img src="' + EMAIL_ASSETS + s[2] + '" width="34" height="34" alt="' + s[0] + '" style="display:block;width:34px;height:34px;border:0"></a>';
+  }).join('');
+  var join = showVolunteerJoin
+    ? '<p style="margin:16px auto 0;max-width:420px;font-size:13px;line-height:1.55;color:#555555">Would you like to join BuddyRide as a volunteer and help the next student? ' +
+      '<a href="https://www.buddyride.org/" style="display:inline-block;margin:4px 0 0 4px;padding:5px 11px;background:#0d2f45;color:#ffffff;border-radius:999px;text-decoration:none;font-weight:800;font-size:12px">Join as a volunteer</a></p>'
+    : '';
+  return '<tr><td style="background:#f4f4f4;padding:28px 24px 24px;text-align:center">' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:0 auto"><tr>' +
+    '<td bgcolor="#ffffff" style="background:#ffffff;border-radius:12px;padding:8px 12px">' +
+    '<img src="' + EMAIL_ASSETS + 'buddyride-logo-original.jpg" width="150" alt="BuddyRide" style="display:block;width:150px;max-width:100%;height:auto;border:0">' +
+    '</td></tr></table>' + join +
+    '<div style="margin:16px 0 4px">' + icons + '</div>' +
+    '<p style="margin:14px auto 0;max-width:420px;font-size:13px;line-height:1.65;color:#666666">' + escHtml(whyLine) + '</p>' +
+    '<p style="margin:10px auto 0;max-width:420px;font-size:13px;line-height:1.65;color:#666666">Questions? Reply to ' +
+    '<a href="mailto:buddyrideinc@gmail.com" style="color:#0d2f45;font-weight:700">buddyrideinc@gmail.com</a> or visit ' +
+    '<a href="https://www.buddyride.org/" style="color:#0d2f45;font-weight:700">buddyride.org</a>.</p>' +
+    '<p style="margin:16px auto 0;font-size:12px;line-height:1.6;color:#777777">Copyright (c) 2026 BuddyRide | ' +
+    '<a href="https://www.buddyride.org/" style="color:#0d2f45">buddyride.org</a></p>' +
+    '<p style="margin:12px auto 0;font-size:12px"><a href="mailto:buddyrideinc@gmail.com?subject=Unsubscribe%20or%20manage%20preferences" style="color:#555555;font-weight:700">unsubscribe or manage preferences</a></p>' +
+    '</td></tr>';
+}
+
+function slimFooterText(whyLine, showVolunteerJoin) {
+  return '\n\nBuddyRide\n' +
+    (showVolunteerJoin ? '\nWould you like to join BuddyRide as a volunteer and help the next student?\nJoin as a volunteer: https://www.buddyride.org/\n' : '') +
+    '\nInstagram: https://www.instagram.com/buddyrideinc/' +
+    '\nTikTok: https://www.tiktok.com/@buddyrideinc' +
+    '\nFacebook: https://www.facebook.com/buddyrideinc' +
+    '\nLinkedIn: https://www.linkedin.com/company/buddyrideinc' +
+    '\nYouTube: https://www.youtube.com/@BuddyRideInc\n\n' +
+    whyLine + '\nQuestions? Reply to buddyrideinc@gmail.com or visit https://www.buddyride.org/ .\n\n' +
+    'Copyright (c) 2026 BuddyRide | buddyride.org\n' +
+    'Unsubscribe or manage preferences: mailto:buddyrideinc@gmail.com?subject=Unsubscribe%20or%20manage%20preferences';
+}
+
+// Slim shell: navy header, heading, reference chip, short paragraphs,
+// optional detail rows, sign-off, grey footer. paragraphs and detailRows
+// are plain text and escaped here.
+function slimEmailHtml(opts) {
+  var paras = (opts.paragraphs || []).map(function (p) {
+    return '<p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:#102a43">' + escHtml(p) + '</p>';
+  }).join('');
+  var rows = (opts.detailRows || []).filter(function (r) { return r && r[1]; }).map(function (r) {
+    return '<tr><td style="padding:8px 12px;font-size:14px;font-weight:700;color:#0d2f45;background:#eef6fb;border-bottom:1px solid #d7e8f2;width:38%">' + escHtml(r[0]) + '</td>' +
+      '<td style="padding:8px 12px;font-size:14px;line-height:1.5;color:#102a43;border-bottom:1px solid #d7e8f2">' + escHtml(r[1]) + '</td></tr>';
+  }).join('');
+  var details = rows
+    ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 18px;border:1px solid #d7e8f2;border-radius:12px;overflow:hidden">' + rows + '</table>'
+    : '';
+  var sign = opts.signOff
+    ? '<p style="margin:20px 0 0;font-size:16px;line-height:1.6;color:#102a43">Warm regards,<br><strong>' + escHtml(opts.signOff.name) + '</strong><br>' +
+      '<span style="font-size:14px;color:#44586a">' + escHtml(opts.signOff.role) + '</span></p>'
+    : '';
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>' + escHtml(opts.heading) + '</title></head>' +
+    '<body style="margin:0;padding:0;background:#eef6fb;font-family:Arial,Helvetica,sans-serif">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef6fb;padding:14px 8px"><tr><td align="center">' +
+    '<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;background:#ffffff;border-radius:20px;overflow:hidden;border:1px solid #d7e8f2">' +
+    '<tr><td style="padding:18px 24px;background:#0d2f45">' +
+    '<span style="font-size:28px;font-weight:900;color:#ffffff">Buddy</span><span style="font-size:28px;font-weight:900;color:#d9f08a">Ride</span>' +
+    '<div style="font-size:10px;letter-spacing:2px;color:#ffffff;font-weight:800;margin-top:4px">FREE AIRPORT RIDES AND SETTLEMENT GUIDANCE</div>' +
+    '</td></tr>' +
+    '<tr><td style="padding:24px 24px 8px">' +
+    '<h1 style="margin:0 0 10px;font-size:24px;line-height:1.3;color:#0d2f45">' + escHtml(opts.heading) + '</h1>' +
+    (opts.reference ? '<p style="margin:0 0 16px"><span style="display:inline-block;padding:5px 12px;background:#eef6fb;border:1px solid #c6dcea;border-radius:999px;font-size:13px;font-weight:800;color:#0d2f45">Reference: ' + escHtml(opts.reference) + '</span></p>' : '') +
+    paras + details + sign +
+    '</td></tr>' +
+    slimFooterHtml(opts.whyLine, opts.showVolunteerJoin) +
+    '</table></td></tr></table></body></html>';
+}
+
+function slimEmailText(opts) {
+  var lines = [opts.heading, ''];
+  if (opts.reference) lines.push('Reference: ' + opts.reference, '');
+  (opts.paragraphs || []).forEach(function (p) { lines.push(p, ''); });
+  (opts.detailRows || []).filter(function (r) { return r && r[1]; }).forEach(function (r) {
+    lines.push(r[0] + ': ' + r[1]);
+  });
+  if (opts.signOff) lines.push('', 'Warm regards,', opts.signOff.name, opts.signOff.role);
+  return lines.join('\n') + slimFooterText(opts.whyLine, opts.showVolunteerJoin);
+}
+
+function receiptCopy(type, d) {
+  if (type === 'ride') return {
+    heading: 'We received your ride request',
+    paragraphs: [
+      'Thank you. We received your ride request from buddyride.org.',
+      'This is a request received note, not a confirmed pickup yet. Ride decisions are made by the BuddyRide team. Once approved and your driver and welfare buddy are assigned, we will email your confirmation to this address. Please check inbox and spam.',
+      'Your tracking link is shared only after approval and when your travel day is due.'
+    ],
+    detailRows: [['Arrival', [d.arrivalDate, d.arrivalTime].filter(Boolean).join(' ')],
+      ['Airport', d.airport || ''], ['Flight', combinedFlight(d)], ['University', d.university || '']],
+    whyLine: 'You are receiving this email because you requested a BuddyRide ride or settlement guidance.',
+    showVolunteerJoin: true
+  };
+  if (type === 'volunteer') return {
+    heading: 'We received your volunteer application',
+    paragraphs: [
+      'Thank you for offering to help welcome international students.',
+      'Cephas Amoah or Donald Bimpong reviews volunteer applications. We will email you at this address once a decision is made. Please check inbox and spam.'
+    ],
+    detailRows: [['Main role', d.primaryRole || ''], ['Second role', d.secondRole || ''], ['City', d.city || '']],
+    whyLine: 'You are receiving this email because you applied to volunteer with BuddyRide.',
+    showVolunteerJoin: false
+  };
+  if (type === 'settlement') return {
+    heading: 'We received your settlement booking request',
+    paragraphs: [
+      'Thank you. We received your settlement booking request from buddyride.org.',
+      'The team will confirm one date with you, your driver, welfare buddy and settlement guide. Please check inbox and spam.'
+    ],
+    detailRows: [['City', d.city || ''], ['Preferred date', [d.date, d.time].filter(Boolean).join(' ')],
+      ['Online or in person', d.mode || ''], ['Help with', (d.help || []).join(', ')]],
+    whyLine: 'You are receiving this email because you requested BuddyRide settlement guidance.',
+    showVolunteerJoin: true
+  };
+  if (type === 'partnership') return {
+    heading: 'We received your partnership request',
+    paragraphs: [
+      'Thank you for offering to partner with BuddyRide in free airport rides and settlement guidance for international students.',
+      'Our team will review your capacities and reply to this address. Please check inbox and spam.'
+    ],
+    detailRows: [['Organization', d.organization || ''], ['City or region', d.city || ''],
+      ['Capacities', (d.capacities || []).join(', ')], ['Timeline', d.timeline || '']],
+    whyLine: 'You are receiving this email because you asked to partner with BuddyRide.',
+    showVolunteerJoin: false
+  };
+  return {
+    heading: 'We received your vacancy application',
+    paragraphs: [
+      'Thank you for applying to join the BuddyRide team.',
+      'The BuddyRide team will review your application and email you at this address. Please check inbox and spam.'
+    ],
+    detailRows: [['Role', d.role || ''], ['City', d.city || ''], ['School', d.school || '']],
+    whyLine: 'You are receiving this email because you applied for a BuddyRide role.',
+    showVolunteerJoin: false
+  };
+}
+
+function sendReceipt(ss, req) {
+  var d = req.data;
+  var to = d.email || d.universityEmail;
+  var labels = { ride: 'ride request', volunteer: 'volunteer application', settlement: 'settlement booking request', vacancy: 'vacancy application', partnership: 'partnership request' };
+  var label = labels[req.type] || 'request';
+  var name = d.fullName || d.name || d.contactName || 'friend';
+  var subject = 'BuddyRide: we received your ' + label + ' (' + req.reference + ')';
+  var copy = receiptCopy(req.type, d);
+  copy.reference = req.reference;
+  copy.signOff = signOffFor(req.type);
+  copy.paragraphs = ['Hello ' + name + ','].concat(copy.paragraphs);
+  // Receipt: website is the only sender, claimed in the ledger first, no cc.
+  // Cc to driver, welfare and coordinators starts with the dashboard
+  // confirmation after approval, per EMAIL-OWNERSHIP.md.
+  var receiptRow = to ? claimEmail(ss, req.type + ':' + req.dedupeKey + ':receipt',
+    req.reference, 'receipt', 'website', to, '', subject) : 0;
+  if (receiptRow) {
+    try {
+      MailApp.sendEmail({ to: to, subject: subject, body: slimEmailText(copy),
+        htmlBody: slimEmailHtml(copy), name: 'BuddyRide', replyTo: TEAM_EMAIL });
+      markEmail(ss, receiptRow, 'sent', 'Slim design. Request received only, not a confirmation.');
+    } catch (err) { markEmail(ss, receiptRow, 'failed', String(err)); throw err; }
+  }
+  // Team inbox note: same slim design, separate claim, so it can never
+  // double with a dashboard team summary to the decision makers.
+  var teamSubject = 'Website ' + label + ' ' + req.reference + ': ' + name;
+  var teamRow = claimEmail(ss, req.type + ':' + req.dedupeKey + ':team_note',
+    req.reference, 'team_note', 'website', TEAM_EMAIL, '', teamSubject);
+  if (teamRow) {
+    var teamCopy = {
+      heading: 'New website ' + label,
+      reference: req.reference,
+      paragraphs: [
+        'New website ' + label + ' saved to the BuddyRide Dashboard workbook.',
+        'Receipt email: claimed by website in Email Outbox Ledger, dashboard must not resend it.',
+        'Confirmation, reminders, landed, welcome and thank-you: dashboard only, after approval and assignment.'
+      ],
+      detailRows: [['Name', name], ['Email', to || ''], ['Dedupe key', req.dedupeKey],
+        ['Details', JSON.stringify(d)]],
+      signOff: null,
+      whyLine: 'You are receiving this email because a new request came in on buddyride.org.',
+      showVolunteerJoin: false
+    };
+    try {
+      MailApp.sendEmail({ to: TEAM_EMAIL, subject: teamSubject, body: slimEmailText(teamCopy),
+        htmlBody: slimEmailHtml(teamCopy), name: 'BuddyRide website' });
+      markEmail(ss, teamRow, 'sent', '');
+    } catch (err) { markEmail(ss, teamRow, 'failed', String(err)); throw err; }
+  }
+}
+
+
+// ---------------------------------------------------------------------------
+// Admin accounts and website dashboard (Raphael, Dec 29 2026).
+// General admin login is retractable on the page. Each admin gets individual
+// login details from the Super Admin and can be disabled or removed at any
+// time. The dashboard is full width, updates live from this workbook, and
+// admins operate rides, volunteers, settlement and outbox from buddyride.org.
+// Password hashes only in the private "Admin Accounts" tab. Never plain text.
+// Bootstrap: run setupFirstSuperAdmin() once in the Apps Script editor, set
+// the email and generated passcode in the two lines, run, then clear them.
+// Other admins cannot change passcodes. Change needs a request approved by
+// Raphael, Super Admin, then a new passcode is generated. Raphael may
+// change his own Super Admin password after proving the current one. Removal,
+// disable and passcode requests are tracked in Admin Audit Log.
+// ---------------------------------------------------------------------------
+var ADMIN_TAB = 'Admin Accounts';
+var ADMIN_HEADERS = ['Name', 'Email', 'Role', 'Scope', 'Status', 'Password Hash',
+  'Must Change', 'Created At (Toronto)', 'Created By', 'Last Login At (Toronto)',
+  'Passcode Change Requested At', 'Passcode Change Reason', 'Passcode Change Status'];
+var AUDIT_TAB = 'Admin Audit Log';
+
+function adminSheet(ss) {
+  var sheet = ss.getSheetByName(ADMIN_TAB);
+  if (!sheet) { sheet = ss.insertSheet(ADMIN_TAB); sheet.appendRow(ADMIN_HEADERS); sheet.setFrozenRows(1); }
+  return sheet;
+}
+function auditAdmin(ss, actor, event, detail) {
+  var sheet = ss.getSheetByName(AUDIT_TAB);
+  if (!sheet) { sheet = ss.insertSheet(AUDIT_TAB); sheet.appendRow(['At (Toronto)', 'Actor', 'Event', 'Detail']); sheet.setFrozenRows(1); }
+  sheet.appendRow([torontoNow(), actor || '', event || '', detail || '']);
+}
+function readAccounts(ss) {
+  var sheet = adminSheet(ss); var out = [];
+  if (sheet.getLastRow() < 2) return out;
+  var values = sheet.getRange(2, 1, sheet.getLastRow() - 1, ADMIN_HEADERS.length).getValues();
+  for (var i = 0; i < values.length; i++) {
+    if (!values[i][1]) continue;
+    out.push({ row: i + 2, name: String(values[i][0]), email: String(values[i][1]).toLowerCase(),
+      role: String(values[i][2]).toLowerCase() === 'volunteer' ? 'volunteer_coordinator' : String(values[i][2]), scope: String(values[i][3] || ''), status: String(values[i][4] || 'active'),
+      passwordHash: String(values[i][5] || ''), mustChange: values[i][6] === true || String(values[i][6]).toLowerCase() === 'true',
+      createdAt: String(values[i][7] || ''), lastLoginAt: String(values[i][9] || ''),
+      passcodeChangeRequestedAt: String(values[i][10] || ''), passcodeChangeReason: String(values[i][11] || ''),
+      passcodeChangeStatus: String(values[i][12] || '') });
+  }
+  return out;
+}
+function findAccount(ss, email) {
+  var list = readAccounts(ss);
+  for (var i = 0; i < list.length; i++) if (list[i].email === String(email || '').toLowerCase()) return list[i];
+  return null;
+}
+function requireActiveAdmin(ss, email) {
+  var acct = findAccount(ss, email);
+  if (!acct || acct.status !== 'active') return null;
+  return acct;
+}
+
+function adminGetAccount(ss, req) {
+  var acct = findAccount(ss, req.data.email);
+  if (!acct) return { ok: true, account: null };
+  if (acct.status === 'active') {
+    adminSheet(ss).getRange(acct.row, 10).setValue(torontoNow());
+  }
+  return { ok: true, account: acct };
+}
+function adminListAccounts(ss, req) {
+  if (!requireActiveAdmin(ss, req.data.actor)) return { ok: false, error: 'account_not_active' };
+  return { ok: true, accounts: readAccounts(ss).filter(function (a) { return a.status !== 'removed'; }) };
+}
+function adminCreateAccount(ss, req) {
+  var d = req.data;
+  var existing = findAccount(ss, d.email);
+  if (existing && existing.status !== 'removed') return { ok: false, error: 'account_exists' };
+  if (existing) { // revive a removed account with fresh details
+    var sheet0 = adminSheet(ss);
+    sheet0.getRange(existing.row, 1, 1, ADMIN_HEADERS.length).setValues([[d.name, d.email, d.role, d.scope || '',
+      'active', d.passwordHash, Boolean(d.mustChange), torontoNow(), d.actor, '', '', '', '']]);
+  } else {
+    adminSheet(ss).appendRow([d.name, d.email, d.role, d.scope || '', 'active', d.passwordHash,
+      Boolean(d.mustChange), torontoNow(), d.actor, '', '', '', '']);
+  }
+  auditAdmin(ss, d.actor, 'account_created', d.email + ' role ' + d.role);
+  return { ok: true };
+}
+function adminUpdateAccount(ss, req) {
+  var d = req.data; var acct = findAccount(ss, d.email);
+  if (!acct) return { ok: false, error: 'not_found' };
+  var sheet = adminSheet(ss);
+  if (d.name) sheet.getRange(acct.row, 1).setValue(d.name);
+  if (d.role) sheet.getRange(acct.row, 3).setValue(d.role);
+  if (d.scope != null) sheet.getRange(acct.row, 4).setValue(d.scope);
+  if (d.status) sheet.getRange(acct.row, 5).setValue(d.status);
+  if (d.passwordHash) sheet.getRange(acct.row, 6).setValue(d.passwordHash);
+  if (d.mustChange != null) sheet.getRange(acct.row, 7).setValue(Boolean(d.mustChange));
+  if (d.passcodeChangeRequestedAt != null) sheet.getRange(acct.row, 11).setValue(d.passcodeChangeRequestedAt);
+  if (d.passcodeChangeReason != null) sheet.getRange(acct.row, 12).setValue(d.passcodeChangeReason);
+  if (d.passcodeChangeStatus != null) sheet.getRange(acct.row, 13).setValue(d.passcodeChangeStatus);
+  auditAdmin(ss, d.actor, 'account_updated', d.email + ' ' + (d.status || d.role || 'password'));
+  return { ok: true };
+}
+function adminAudit(ss, req) {
+  auditAdmin(ss, req.data.actor, req.data.event, req.data.detail);
+  return { ok: true };
+}
+
+// Header-name based reads so column order changes do not break the dashboard.
+function readTab(ss, title, fields, limit) {
+  var sheet = ss.getSheetByName(title);
+  if (!sheet || sheet.getLastRow() < 2) return [];
+  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0]
+    .map(function (h) { return String(h).trim().toLowerCase(); });
+  var start = Math.max(2, sheet.getLastRow() - (limit || 200) + 1);
+  var values = sheet.getRange(start, 1, sheet.getLastRow() - start + 1, sheet.getLastColumn()).getValues();
+  var out = [];
+  for (var i = 0; i < values.length; i++) {
+    var rec = { row: start + i }; var any = false;
+    for (var key in fields) {
+      var idx = -1;
+      for (var c = 0; c < headers.length; c++) {
+        if (fields[key].indexOf(headers[c]) !== -1) { idx = c; break; }
+      }
+      var v = idx >= 0 ? values[i][idx] : '';
+      rec[key] = v instanceof Date ? Utilities.formatDate(v, 'America/Toronto', 'yyyy-MM-dd HH:mm') : String(v == null ? '' : v);
+      if (rec[key]) any = true;
+    }
+    if (any) out.push(rec);
+  }
+  return out.reverse();
+}
+function visibleRides(acct, rides) {
+  if (acct.role === 'facilitator') {
+    return rides.filter(function (r) {
+      return (r.driver + ' ' + r.welfare).toLowerCase().indexOf(acct.name.toLowerCase()) !== -1;
+    });
+  }
+  if (acct.role === 'regional') {
+    var scope = (acct.scope || 'Manitoba').toLowerCase();
+    return rides.filter(function (r) {
+      var text = (r.city + ' ' + r.province + ' ' + r.airport + ' ' + r.university).toLowerCase();
+      return text.indexOf(scope) !== -1 || text.indexOf('winnipeg') !== -1 || text.indexOf('manitoba') !== -1;
+    });
+  }
+  return rides;
+}
+function adminDashboardData(ss, req) {
+  var acct = requireActiveAdmin(ss, req.data.actor);
+  if (!acct) return { ok: false, error: 'account_not_active' };
+  var rides = readTab(ss, 'Ride Request Dashboard', {
+    name: ['full name', 'name'], email: ['email address', 'email'], whatsapp: ['whatsapp number', 'whatsapp'],
+    arrivalDate: ['arrival date'], arrivalTime: ['arrival time'], flight: ['flight number', 'flight'],
+    airport: ['arrival airport (canada)', 'arrival airport (usa)', 'airport'], city: ['arrival city', 'city'],
+    province: ['province', 'state'], university: ['university name', 'university'],
+    dropoff: ['drop-off address', 'dropoff address', 'drop off address'],
+    status: ['application status'], rideStatus: ['ride status'],
+    driver: ['driver assigned', 'driver'], welfare: ['welfare assigned', 'welfare buddy', 'welfare']
+  }, 200);
+  rides = visibleRides(acct, rides);
+  var volunteers = acct.role === 'facilitator' ? [] : readTab(ss, 'Volunteer Dashboard 1', {
+    name: ['full name', 'name'], email: ['email address', 'email'], city: ['city'],
+    role: ['role', 'portfolio', 'team'], status: ['application status', 'status'], school: ['school', 'university']
+  }, 200);
+  var settlement = readTab(ss, 'Website Settlement Requests', {
+    reference: ['reference'], name: ['name'], email: ['email'], city: ['city'], date: ['date'],
+    time: ['time'], mode: ['mode'], topics: ['help topics'], status: ['status']
+  }, 100);
+  var vacancy = ['super', 'operations'].indexOf(acct.role) !== -1 ? readTab(ss, 'Website Vacancy Applications', {
+    reference: ['reference'], role: ['role'], name: ['full name'], email: ['email'], city: ['city'], status: ['status']
+  }, 100) : [];
+  var partnership = acct.role === 'super' ? readTab(ss, 'Website Partnership Requests', {
+    reference: ['reference'], organization: ['organization', 'organisation'], name: ['contact name', 'name'],
+    email: ['email'], city: ['city', 'city or region'], status: ['status']
+  }, 100) : [];
+  var outbox = ['super', 'operations'].indexOf(acct.role) !== -1 ? readTab(ss, LEDGER_TAB, {
+    claimKey: ['claim key'], reference: ['reference'], type: ['email type'], owner: ['owner'],
+    status: ['status'], to: ['to'], subject: ['subject'], claimedAt: ['claimed at (toronto)'],
+    sentAt: ['sent at (toronto)'], notes: ['notes']
+  }, 100) : [];
+  return { ok: true, updatedAt: torontoNow(), rides: rides, volunteers: volunteers,
+    settlement: settlement, vacancy: vacancy, partnership: partnership, outbox: outbox,
+    counts: { rides: rides.length, pendingRides: rides.filter(function (r) { return /pending/i.test(r.status); }).length,
+      pendingVolunteers: volunteers.filter(function (v) { return /pending/i.test(v.status); }).length,
+      pendingSettlement: settlement.filter(function (x) { return /pending/i.test(x.status); }).length } };
+}
+
+function setByHeader(ss, title, row, headerNames, value) {
+  var sheet = ss.getSheetByName(title);
+  if (!sheet || row < 2 || row > sheet.getLastRow()) return false;
+  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0]
+    .map(function (h) { return String(h).trim().toLowerCase(); });
+  for (var c = 0; c < headers.length; c++) {
+    if (headerNames.indexOf(headers[c]) !== -1) { sheet.getRange(row, c + 1).setValue(value); return true; }
+  }
+  return false;
+}
+function adminDashboardAction(ss, req) {
+  var d = req.data;
+  var acct = requireActiveAdmin(ss, d.actor);
+  if (!acct) return { ok: false, error: 'account_not_active' };
+  var done = false; var message = 'Saved. Every admin sees the update on refresh.';
+  if (d.kind === 'ride_decision') {
+    var rideStatus = d.decision === 'approve' ? 'Approved' : d.decision === 'decline' ? 'Rejected' : '';
+    if (!rideStatus) return { ok: false, error: 'decision_required' };
+    done = setByHeader(ss, 'Ride Request Dashboard', d.row, ['application status'], rideStatus);
+    message = 'Ride ' + rideStatus.toLowerCase() + ' recorded. Confirmation email is sent by the Operations workflow, once.';
+  } else if (d.kind === 'ride_assign') {
+    if (d.driver) done = setByHeader(ss, 'Ride Request Dashboard', d.row, ['driver assigned', 'driver'], d.driver) || done;
+    if (d.welfare) done = setByHeader(ss, 'Ride Request Dashboard', d.row, ['welfare assigned', 'welfare buddy', 'welfare'], d.welfare) || done;
+    message = 'Driver and welfare assignment saved.';
+  } else if (d.kind === 'ride_complete') {
+    done = setByHeader(ss, 'Ride Request Dashboard', d.row, ['application status'], 'Completed');
+    setByHeader(ss, 'Ride Request Dashboard', d.row, ['ride status'], 'Fulfilled');
+    message = 'Ride marked completed. Welcome and thank-you emails are sent by the Operations workflow, once each.';
+  } else if (d.kind === 'volunteer_decision') {
+    var vStatus = d.decision === 'approve' ? 'Approved' : d.decision === 'decline' ? 'Rejected' : '';
+    if (!vStatus) return { ok: false, error: 'decision_required' };
+    done = setByHeader(ss, 'Volunteer Dashboard 1', d.row, ['application status', 'status'], vStatus);
+    message = 'Volunteer ' + vStatus.toLowerCase() + ' recorded. Decision email is sent by the Operations workflow, once.';
+  } else if (d.kind === 'settlement_decision') {
+    var sStatus = d.decision === 'confirm' ? 'Confirmed' : d.decision === 'decline' ? 'Declined' : 'Pending';
+    done = setByHeader(ss, 'Website Settlement Requests', d.row, ['status'], sStatus);
+  } else if (d.kind === 'vacancy_decision') {
+    done = setByHeader(ss, 'Website Vacancy Applications', d.row, ['status'],
+      d.decision === 'approve' ? 'Approved' : d.decision === 'decline' ? 'Declined' : 'Pending');
+  } else if (d.kind === 'partnership_decision') {
+    done = setByHeader(ss, 'Website Partnership Requests', d.row, ['status'],
+      d.decision === 'approve' ? 'Partner' : d.decision === 'decline' ? 'Declined' : 'Pending');
+  } else if (d.kind === 'outbox_note') {
+    done = setByHeader(ss, LEDGER_TAB, d.row, ['notes'], d.note || 'Checked by ' + acct.name + ' ' + torontoNow());
+    message = 'Outbox note saved. Sent email is never resent from here.';
+  }
+  if (!done) return { ok: false, error: 'row_or_column_not_found' };
+  auditAdmin(ss, d.actor, d.kind, 'row ' + d.row + ' ' + (d.decision || '') + ' ' + (d.driver || '') + ' ' + (d.welfare || ''));
+  return { ok: true, message: message };
+}
+
+// Run once in the Apps Script editor to create Raphael as first Super Admin.
+// Paste a scrypt hash generated by the website setup step, never a password
+// you reuse anywhere. Then clear both values and save.
+function setupFirstSuperAdmin() {
+  var EMAIL = '';        // Raphael admin email
+  var NAME = 'Raphael Aidoo';
+  var PASSWORD_HASH = ''; // scrypt hash from setup, starts with scrypt$
+  if (!EMAIL || !PASSWORD_HASH) throw new Error('Set EMAIL and PASSWORD_HASH first.');
+  var ss = SpreadsheetApp.openById(WORKBOOK_ID);
+  if (findAccount(ss, EMAIL)) throw new Error('Account already exists.');
+  adminSheet(ss).appendRow([NAME, EMAIL.toLowerCase(), 'super', '', 'active', PASSWORD_HASH,
+    true, torontoNow(), 'setup', '']);
+  auditAdmin(ss, EMAIL, 'account_created', 'first super admin');
+}
