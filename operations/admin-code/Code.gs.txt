@@ -36,7 +36,7 @@ function doPost(e) {
         admin_get_account: adminGetAccount, admin_list_accounts: adminListAccounts,
         admin_create_account: adminCreateAccount, admin_update_account: adminUpdateAccount,
         admin_audit: adminAudit, admin_dashboard_data: adminDashboardData,
-        admin_dashboard_action: adminDashboardAction };
+        admin_dashboard_action: adminDashboardAction, tracking_update: appendTrackingUpdate };
       if (!handlers[req.type]) throw new Error('unknown type');
       out = handlers[req.type](ss, req);
     } finally { lock.releaseLock(); }
@@ -587,37 +587,65 @@ function adminDashboardData(ss, req) {
   var acct = requireActiveAdmin(ss, req.data.actor);
   if (!acct) return { ok: false, error: 'account_not_active' };
   var rides = readTab(ss, 'Ride Request Dashboard', {
-    name: ['full name', 'name'], email: ['email address', 'email'], whatsapp: ['whatsapp number', 'whatsapp'],
-    arrivalDate: ['arrival date'], arrivalTime: ['arrival time'], flight: ['flight number', 'flight'],
-    airport: ['arrival airport (canada)', 'arrival airport (usa)', 'airport'], city: ['arrival city', 'city'],
-    province: ['province', 'state'], university: ['university name', 'university'],
-    dropoff: ['drop-off address', 'dropoff address', 'drop off address'],
+    timestamp:['timestamp'], name: ['full name', 'name'], email: ['email address', 'email'], whatsapp: ['whatsapp number', 'whatsapp'],
+    emergency:['emergency contact details (provide full name and phone number)','emergency contact details','emergency contact'],
+    language:['language preferences','language preference'], homeCountry:['which country are you travelling from?','coming from'],
+    destinationCountry:['which country are you travelling to?'], province: ['which province?','province', 'state'],
+    arrivalDate: ['arrival date'], arrivalTime: ['arrival time'], flight: ['flight name and number','flight number', 'flight'],
+    passengers:['passenger count (how many people?)','passengers'], luggage:['luggage count (large suitcases)','luggage'],
+    carryon:['carry-on bags'], airport: ['which airport will you be arriving at?','which airport will you be arriving at','arrival airport (canada)', 'arrival airport (usa)', 'airport'],
+    city: ['arrival city', 'city'], university: ['name of university you are coming to','university name', 'university'], level:['level'],
+    dropoff: ['drop-off address (destination address)','drop-off address', 'dropoff address', 'drop off address'],
+    specialNeeds:['do you have any special needs or requests?','describe your special need or request'],
     status: ['application status'], rideStatus: ['ride status'],
-    driver: ['driver assigned', 'driver'], welfare: ['welfare assigned', 'welfare buddy', 'welfare']
-  }, 200);
+    driver: ['assigned volunteer','driver assigned', 'driver'], welfare: ['welfare volunteer','welfare assigned', 'welfare buddy', 'welfare'],
+    km:['total mileage (km)','total mileage'], welcomeKit:['welcome kit expense'], fuel:['fuel cost (cad)'],
+    settlementCost:['settlement cost (cad)'], otherCost:['other cost (cad)'], totalCost:['total cost (cad)'], costNote:['cost note']
+  }, 300);
   rides = visibleRides(acct, rides);
   var volunteers = acct.role === 'facilitator' ? [] : readTab(ss, 'Volunteer Dashboard 1', {
-    name: ['full name', 'name'], email: ['email address', 'email'], city: ['city'],
-    role: ['role', 'portfolio', 'team'], status: ['application status', 'status'], school: ['school', 'university']
-  }, 200);
+    timestamp:['timestamp'], name: ['full name', 'name'], email: ['email address', 'email'], studentEmail:['kindly input your student email'],
+    whatsapp:['whatsapp number'], languages:['languages spoken'], homeCountry:['home country'], residenceCountry:['country of current residence'],
+    city: ['city of residence','city'], role: ['how do you want to volunteer?','role', 'portfolio', 'team'],
+    availability:['general availability'], driverPortfolio:['did you select driver as a volunteer portfolio?'],
+    vehicle:['vehicle make, model & year'], luggageCapacity:['luggage capacity'], why:['provide a brief statement on why you want to join buddyride'],
+    status: ['application status', 'status'], school: ['institution name','school', 'university']
+  }, 300);
   var settlement = readTab(ss, 'Website Settlement Requests', {
     reference: ['reference'], name: ['name'], email: ['email'], city: ['city'], date: ['date'],
     time: ['time'], mode: ['mode'], topics: ['help topics'], status: ['status']
-  }, 100);
+  }, 200);
   var vacancy = ['super', 'operations'].indexOf(acct.role) !== -1 ? readTab(ss, 'Website Vacancy Applications', {
     reference: ['reference'], role: ['role'], name: ['full name'], email: ['email'], city: ['city'], status: ['status']
-  }, 100) : [];
+  }, 200) : [];
   var partnership = acct.role === 'super' ? readTab(ss, 'Website Partnership Requests', {
     reference: ['reference'], organization: ['organization', 'organisation'], name: ['contact name', 'name'],
     email: ['email'], city: ['city', 'city or region'], status: ['status']
-  }, 100) : [];
+  }, 200) : [];
   var outbox = ['super', 'operations'].indexOf(acct.role) !== -1 ? readTab(ss, LEDGER_TAB, {
     claimKey: ['claim key'], reference: ['reference'], type: ['email type'], owner: ['owner'],
-    status: ['status'], to: ['to'], subject: ['subject'], claimedAt: ['claimed at (toronto)'],
+    status: ['status'], to: ['to'], cc:['cc'], subject: ['subject'], claimedAt: ['claimed at (toronto)'],
     sentAt: ['sent at (toronto)'], notes: ['notes']
+  }, 300) : [];
+  var activity = ['super','operations','volunteer_coordinator','welfare','regional'].indexOf(acct.role) !== -1 ? readTab(ss, 'Admin Audit Log', {
+    at:['at (toronto)'], actor:['actor'], event:['event'], detail:['detail']
+  }, 200) : [];
+  var feedback = ['super','operations','welfare'].indexOf(acct.role) !== -1 ? readTab(ss, 'Feedback Form', {
+    timestamp:['timestamp'], name:['full name'], email:['email','email address'], date:['date of ride'], driver:['who was your driver?'],
+    rating:['rate your driver and welcome team','how would you rate your overall experience?'],
+    comment:['any other comments or a message for your driver and welcome team?'], status:['status']
   }, 100) : [];
+  var contact = ['super','operations'].indexOf(acct.role) !== -1 ? readTab(ss, 'Contact Form', {
+    timestamp:['timestamp'], name:['full name'], email:['email'], phone:['phone number'], subject:['subject'],
+    topic:['to (topic/department)'], message:['message'], status:['status']
+  }, 100) : [];
+  var tracking = readTab(ss, 'Tracking Updates', {
+    timestamp:['timestamp'], rideId:['ride id'], driver:['driver'], event:['event'], stage:['stage'],
+    submittedAt:['submitted at'], status:['status']
+  }, 100);
   return { ok: true, updatedAt: torontoNow(), rides: rides, volunteers: volunteers,
     settlement: settlement, vacancy: vacancy, partnership: partnership, outbox: outbox,
+    activity: activity, feedback: feedback, contact: contact, tracking: tracking,
     counts: { rides: rides.length, pendingRides: rides.filter(function (r) { return /pending/i.test(r.status); }).length,
       pendingVolunteers: volunteers.filter(function (v) { return /pending/i.test(v.status); }).length,
       pendingSettlement: settlement.filter(function (x) { return /pending/i.test(x.status); }).length } };
@@ -652,7 +680,7 @@ function adminDashboardAction(ss, req) {
     setByHeader(ss, 'Ride Request Dashboard', d.row, ['ride status'], 'Fulfilled');
     message = 'Ride marked completed. Welcome and thank-you emails are sent by the Operations workflow, once each.';
   } else if (d.kind === 'volunteer_decision') {
-    var vStatus = d.decision === 'approve' ? 'Approved' : d.decision === 'decline' ? 'Rejected' : '';
+    var vStatus = d.decision === 'approve' ? 'Approved' : d.decision === 'decline' ? 'Rejected' : d.decision === 'hold' ? 'Pending' : '';
     if (!vStatus) return { ok: false, error: 'decision_required' };
     done = setByHeader(ss, 'Volunteer Dashboard 1', d.row, ['application status', 'status'], vStatus);
     message = 'Volunteer ' + vStatus.toLowerCase() + ' recorded. Decision email is sent by the Operations workflow, once.';
@@ -665,6 +693,23 @@ function adminDashboardAction(ss, req) {
   } else if (d.kind === 'partnership_decision') {
     done = setByHeader(ss, 'Website Partnership Requests', d.row, ['status'],
       d.decision === 'approve' ? 'Partner' : d.decision === 'decline' ? 'Declined' : 'Pending');
+  } else if (d.kind === 'ride_stage') {
+    done = setByHeader(ss, 'Ride Request Dashboard', d.row, ['ride status'], d.stage || 'Driver en route');
+    if (/arrived/i.test(d.stage || '')) setByHeader(ss, 'Ride Request Dashboard', d.row, ['application status'], 'Completed');
+    message = 'Tracking stage saved: ' + (d.stage || '') + '.';
+  } else if (d.kind === 'ride_cost') {
+    var total = (Number(d.fuel)||0)+(Number(d.settlementCost)||0)+(Number(d.otherCost)||0);
+    done = setByHeader(ss, 'Ride Request Dashboard', d.row, ['total mileage (km)','total mileage'], d.km || '');
+    setByHeader(ss, 'Ride Request Dashboard', d.row, ['fuel cost (cad)'], d.fuel || '');
+    setByHeader(ss, 'Ride Request Dashboard', d.row, ['settlement cost (cad)'], d.settlementCost || '');
+    setByHeader(ss, 'Ride Request Dashboard', d.row, ['other cost (cad)'], d.otherCost || '');
+    setByHeader(ss, 'Ride Request Dashboard', d.row, ['total cost (cad)'], total ? total.toFixed(2) : '');
+    message = 'Costs saved. Fuel stays separate from settlement.';
+  } else if (d.kind === 'ride_delete' || d.kind === 'volunteer_delete') {
+    if (acct.role !== 'super') return { ok: false, error: 'owner_only' };
+    var delSheet = ss.getSheetByName(d.kind === 'ride_delete' ? 'Ride Request Dashboard' : 'Volunteer Dashboard 1');
+    if (delSheet && d.row >= 2 && d.row <= delSheet.getLastRow()) { delSheet.deleteRow(d.row); done = true; }
+    message = 'Record deleted by Super Admin.';
   } else if (d.kind === 'outbox_note') {
     done = setByHeader(ss, LEDGER_TAB, d.row, ['notes'], d.note || 'Checked by ' + acct.name + ' ' + torontoNow());
     message = 'Outbox note saved. Sent email is never resent from here.';
@@ -687,4 +732,16 @@ function setupFirstSuperAdmin() {
   adminSheet(ss).appendRow([NAME, EMAIL.toLowerCase(), 'super', '', 'active', PASSWORD_HASH,
     true, torontoNow(), 'setup', '']);
   auditAdmin(ss, EMAIL, 'account_created', 'first super admin');
+}
+
+
+function appendTrackingUpdate(ss, req) {
+  var d = req.data || {};
+  var sheet = ensureSheet(ss, 'Tracking Updates',
+    ['Timestamp', 'Dedupe Key', 'Ride ID', 'Driver', 'Event', 'Stage', 'Latitude', 'Longitude', 'Accuracy', 'Points JSON', 'Submitted At', 'Status']);
+  var dup = findDuplicate(sheet, req.dedupeKey);
+  if (dup) return { ok: true, duplicate: true, row: dup };
+  sheet.appendRow([new Date(), req.dedupeKey, d.rideId || '', d.driverName || '', d.event || '', d.stage || '',
+    d.lat, d.lon, d.accuracy, JSON.stringify(d.points || []), d.submittedAt || '', 'Queued for Operations']);
+  return { ok: true, row: sheet.getLastRow() };
 }
