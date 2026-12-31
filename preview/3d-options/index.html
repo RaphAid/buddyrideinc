@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>BuddyRide 3D options preview</title>
+<style>
+:root{--navy:#0d2f45;--blue:#5dafd4;--green:#9db637;--lime:#d9f08a;--sky:#c6dcea;--mist:#eef6fb;--ink:#122b3a;--mut:#5a7182;--max:6;--hero:3;--stat:4}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff}
+header{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 22px}
+header img{height:38px}header b{font-size:15px}header span{color:var(--sky);font-size:13px;margin-left:auto}
+.wrap{max-width:1220px;margin:auto;padding:0 20px 70px}
+.controls{position:sticky;top:58px;z-index:40;background:#fff;border-bottom:1px solid #e3edf3;padding:14px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.controls h1{font-size:20px;margin:0 12px 0 0}.controls p{width:100%;margin:0;color:var(--mut);font-size:14px}
+.btn{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:14px}
+.btn[aria-pressed=true]{background:var(--navy);color:#fff}.btn.lime{background:var(--lime);border-color:var(--lime)}
+section{padding:38px 0 6px;scroll-margin-top:170px}h2{font-size:28px;margin:0 0 6px;letter-spacing:-.02em}.sub{color:var(--mut);margin:0 0 20px;max-width:760px;line-height:1.5}
+.tag{display:inline-block;background:var(--mist);color:var(--navy);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;margin-bottom:10px}
+/* HERO */
+.hero{position:relative;border-radius:26px;overflow:hidden;background:var(--navy);color:#fff;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;padding:44px;perspective:1200px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,47,69,.94),rgba(13,47,69,.72)),url(assets/hero.jpg) center/cover}
+.hero>*{position:relative}.hero h2{font-size:46px;line-height:1.05}.hero h2 em{font-style:normal;color:var(--lime)}
+.hero p{color:#e8f3f9;line-height:1.6}.pill{display:inline-block;background:var(--green);color:#fff;font-weight:800;border-radius:999px;padding:13px 22px;margin-right:10px}
+.pill.white{background:#fff;color:var(--navy)}
+.book{background:#fff;color:var(--ink);border-radius:20px;padding:24px;transform-style:preserve-3d;will-change:transform;box-shadow:0 24px 50px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.book:before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(93,175,212,.20),transparent 60%);pointer-events:none}
+.book h3{margin:0 0 4px;font-size:21px}.book small{color:var(--mut)}
+.field{background:#f2f2f2;border-radius:999px;padding:14px 18px;margin:12px 0;font-size:14px;color:#40596a}
+.book button{width:100%;background:#111;color:#fff;border:0;border-radius:999px;padding:15px;font-weight:800;font-size:15px;cursor:pointer;transform:translateZ(28px)}
+.hint{font-size:12.5px;color:var(--mut);margin-top:10px;text-align:center}
+/* GALLERY RING */
+.stage{perspective:1300px;padding:34px 0 26px;overflow:hidden;background:var(--mist);border-radius:26px;text-align:center}
+.ring{position:relative;width:240px;height:300px;margin:10px auto 26px;transform-style:preserve-3d;cursor:grab;touch-action:pan-y}
+.ring:active{cursor:grabbing}
+.ring figure{position:absolute;inset:0;margin:0;border-radius:18px;overflow:hidden;box-shadow:0 18px 38px rgba(13,47,69,.28);backface-visibility:hidden;background:#fff}
+.ring img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ring figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(13,47,69,.82);color:#fff;font-size:13px;font-weight:700;padding:9px}
+.dragnote{font-weight:800;color:var(--navy);padding:6px 0 4px;position:relative;z-index:2}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1000px}
+.photo{border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/3;box-shadow:0 10px 26px rgba(13,47,69,.16);transform-style:preserve-3d;will-change:transform;cursor:grab;touch-action:pan-y;background:#dfeaf1}
+.photo img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.photo span{position:absolute;left:12px;bottom:12px;background:rgba(13,47,69,.85);color:#fff;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;transform:translateZ(34px)}
+/* CITY FLIP */
+.cities{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;perspective:1200px}
+.city{height:230px;background:none;border:0;padding:0;cursor:pointer;font:inherit;text-align:left}
+.city .inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.25,1)}
+.city.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:20px;padding:22px;backface-visibility:hidden;display:flex;flex-direction:column}
+.front{background:var(--navy);color:#fff}.front h3{font-size:26px;margin:auto 0 4px}.front p{color:var(--sky);margin:0}
+.front .code{font-size:13px;font-weight:900;letter-spacing:.14em;color:var(--lime)}
+.back{background:var(--mist);color:var(--ink);transform:rotateY(180deg);border:1px solid #d7e6ef}
+.back h3{margin:0 0 8px}.back li{margin:7px 0;line-height:1.4;font-size:14px}.back ul{padding-left:18px;margin:0}
+.flipnote{margin-top:auto;font-size:12.5px;font-weight:800;color:var(--blue)}
+.front .flipnote{color:var(--lime)}
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;perspective:1000px}
+.stat{background:#fff;border:1px solid #e0ecf3;border-top:5px solid var(--green);border-radius:18px;padding:24px;box-shadow:0 10px 24px rgba(13,47,69,.08);transform-style:preserve-3d;will-change:transform}
+.stat b{font-size:42px;color:var(--navy);display:block;transform:translateZ(30px)}
+.stat span{color:var(--mut);font-size:14px;line-height:1.45;display:block;margin-top:5px}
+.verdict{background:var(--navy);color:#fff;border-radius:24px;padding:30px;margin-top:42px}
+.verdict h2{color:#fff}.verdict p{color:#dcebf4;line-height:1.65}.verdict b{color:var(--lime)}
+body.reduced *,body.reduced *:before,body.reduced *:after{transition:none!important;animation:none!important}
+body.reduced .book,body.reduced .photo,body.reduced .stat,body.reduced .ring{transform:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:860px){.controls{position:static}section{scroll-margin-top:70px}.hero{grid-template-columns:1fr;padding:28px 22px}.hero h2{font-size:34px}.grid{grid-template-columns:1fr 1fr}.cities,.stats{grid-template-columns:1fr 1fr}.ring{width:200px;height:252px}header span{display:none}.controls{top:58px}}
+@media(max-width:480px){.grid,.cities,.stats{grid-template-columns:1fr}.city{height:205px}}
+</style></head><body>
+<header><img src="assets/logo-white.png" alt="BuddyRide"><b>3D options preview</b><span>Preview only, nothing deployed</span></header>
+<div class="wrap">
+<div class="controls" role="group" aria-label="Choose 3D strength">
+<h1>Try the 3D, then choose</h1>
+<button class="btn opt" data-opt="a" aria-pressed="true">A Gentle, recommended</button>
+<button class="btn opt" data-opt="b" aria-pressed="false">B Playful, stronger</button>
+<button class="btn opt" data-opt="c" aria-pressed="false">C Minimal</button>
+<button class="btn" id="motionBtn" aria-pressed="false">Reduced motion: off</button>
+<p id="optText"><b>A Gentle:</b> gallery tilt up to 6 degrees, hero card 3 degrees, stats 4 degrees, city cards flip. Feels premium, forms stay easy to use.</p>
+</div>
+
+<section><span class="tag">1 Hero booking card</span><h2>Subtle 3D on the booking card</h2>
+<p class="sub">Move your mouse over the white card, or drag a finger across it on phone. It tilts gently with a soft light. Tilt pauses while typing, so the real form stays calm and usable.</p>
+<div class="hero"><div><h2>Free airport rides and <em>settlement guidance.</em></h2>
+<p>Landing is hard. Your first journey should not be. A free ride from the airport, from a friend you have not met yet.</p>
+<span class="pill">Book your ride</span><span class="pill white">Volunteer with us</span></div>
+<div class="book tilt" data-kind="hero"><h3>Arriving in a new country?</h3><small>Book at least one week before your flight.</small>
+<div class="field">Full name</div><div class="field">University email</div><div class="field">Flying into: Montreal YUL</div>
+<button type="button">Continue</button><div class="hint">Preview card only, no form is sent</div></div></div></section>
+
+<section><span class="tag">2 Gallery, drag to rotate</span><h2>Drag the photos around</h2>
+<p class="sub">Drag left or right, mouse or finger. The ring spins in 3D and settles on a photo. This is the most fun option for the Gallery page. On phone it uses touch drag, no hover needed.</p>
+<div class="stage"><div class="ring" id="ring" aria-label="Draggable 3D photo ring"></div><div class="dragnote">Drag to rotate</div></div>
+<p class="sub" style="margin-top:22px">Or keep the normal gallery grid, where each photo tilts as you move or drag over it, and the caption floats above the photo:</p>
+<div class="grid" id="grid"></div></section>
+
+<section><span class="tag">3 Winter cities</span><h2>City cards that flip</h2>
+<p class="sub">Tap or click a city, or press Enter when it is selected. Front shows the city, back shows airport and first steps. Works the same on phone.</p>
+<div class="cities" id="cities"></div></section>
+
+<section><span class="tag">4 Stats</span><h2>Stats with a gentle tilt</h2>
+<p class="sub">Numbers lift toward you as you move across each card. Small effect, keeps trust and readability.</p>
+<div class="stats">
+<div class="stat tilt" data-kind="stat"><b>60+</b><span>ride requests received</span></div>
+<div class="stat tilt" data-kind="stat"><b>52</b><span>rides completed</span></div>
+<div class="stat tilt" data-kind="stat"><b>100+</b><span>Winter 2027 pickup goal</span></div>
+<div class="stat tilt" data-kind="stat"><b>29</b><span>volunteers ready to help</span></div>
+</div></section>
+
+<div class="verdict"><h2>My recommendation</h2>
+<p>Choose <b>A Gentle</b> for hero, stats and gallery grid, plus the <b>drag photo ring</b> at the top of Gallery and <b>flipping city cards</b>. That gives real 3D people can play with, without making booking harder.</p>
+<p>Phone fallback is built in: touch drag for photos, tap to flip cities, tilt follows finger. Reduced motion turns all tilt and spin off, and the site also respects the phone or laptop reduced motion setting automatically.</p>
+<p>Nothing here is deployed. Tell me A, B or C, and which parts you want, then I apply only those to buddyride.org.</p></div>
+</div>
+<script>
+const photos=[['assets/p1.jpg','Winter 2027 pickup'],['assets/p2.jpg','Welcome at arrivals'],['assets/p3.jpg','Ride home'],['assets/p4.jpg','Volunteer team'],['assets/p5.jpg','First journey'],['assets/p6.jpg','Settled in']];
+let strength={photo:6,hero:3,stat:4,ring:true};
+const reduced=()=>document.body.classList.contains('reduced')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ring */
+const ring=document.getElementById('ring');let angle=0,vel=0,dragging=false,lastX=0;
+photos.forEach((p,i)=>{const f=document.createElement('figure');const r=innerWidth<600?205:265;
+ f.style.transform=`rotateY(${i*60}deg) translateZ(${r}px)`;f.innerHTML=`<img src="${p[0]}" alt=""><figcaption>${p[1]}</figcaption>`;ring.appendChild(f)});
+function drawRing(){ring.style.transform=reduced()?'none':`rotateY(${angle}deg)`}
+ring.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;vel=0;ring.setPointerCapture(e.pointerId)});
+ring.addEventListener('pointermove',e=>{if(!dragging||reduced())return;const dx=e.clientX-lastX;lastX=e.clientX;angle+=dx*.45;vel=dx*.45;drawRing()});
+const endDrag=()=>{if(!dragging)return;dragging=false;const step=()=>{if(reduced())return;angle+=vel;vel*=.94;drawRing();
+ if(Math.abs(vel)>.25)requestAnimationFrame(step);else{angle=Math.round(angle/60)*60;ring.style.transition='transform .45s ease';drawRing();setTimeout(()=>ring.style.transition='',480)}};step()};
+ring.addEventListener('pointerup',endDrag);ring.addEventListener('pointercancel',endDrag);drawRing();
+/* grid */
+const grid=document.getElementById('grid');
+photos.forEach(p=>{const d=document.createElement('div');d.className='photo tilt';d.dataset.kind='photo';
+ d.innerHTML=`<img src="${p[0]}" alt=""><span>${p[1]}</span>`;grid.appendChild(d)});
+/* tilt: pointer move + touch drag */
+document.querySelectorAll('.tilt').forEach(el=>{
+ const move=e=>{if(reduced())return;const max=strength[el.dataset.kind]||4;if(!max){el.style.transform='';return}
+  const r=el.getBoundingClientRect(),cl=v=>Math.max(-.5,Math.min(.5,v)),x=cl((e.clientX-r.left)/r.width-.5),y=cl((e.clientY-r.top)/r.height-.5);
+  el.style.transform=`rotateY(${(x*2*max).toFixed(2)}deg) rotateX(${(-y*2*max).toFixed(2)}deg) translateY(-3px)`;
+  el.style.setProperty('--gx',((x+.5)*100)+'%');el.style.setProperty('--gy',((y+.5)*100)+'%')};
+ el.addEventListener('pointermove',move);
+ el.addEventListener('pointerleave',()=>{el.style.transition='transform .45s ease';el.style.transform='';setTimeout(()=>el.style.transition='',470)});
+ el.addEventListener('focusin',()=>el.style.transform='');
+});
+/* cities */
+const cities=[['Montreal','YUL','Montreal Trudeau','Meet at international arrivals','McGill and Concordia welcome','Winter clothing first week'],
+['Toronto','YYZ','Toronto Pearson','Meet at arrivals','Transit card and phone setup','Groceries near campus'],
+['Guelph','YYZ / YKF','Via Toronto or Waterloo','Ride to Guelph','University of Guelph welcome','Settle into residence'],
+['Winnipeg','YWG','Winnipeg Richardson','Meet at arrivals','University of Manitoba welcome','Warm layers, it is cold']];
+const cw=document.getElementById('cities');
+cities.forEach(c=>{const b=document.createElement('button');b.className='city';b.setAttribute('aria-label',c[0]+', tap to flip');
+ b.innerHTML=`<div class="inner"><div class="face front"><span class="code">${c[1]}</span><h3>${c[0]}</h3><p>${c[2]}</p><span class="flipnote">Tap to flip</span></div>
+ <div class="face back"><h3>${c[0]}</h3><ul><li>${c[3]}</li><li>${c[4]}</li><li>${c[5]}</li></ul><span class="flipnote">Tap to flip back</span></div></div>`;
+ b.onclick=()=>b.classList.toggle('flipped');cw.appendChild(b)});
+/* options */
+const opts={a:[{photo:6,hero:3,stat:4},'<b>A Gentle:</b> gallery tilt up to 6 degrees, hero card 3 degrees, stats 4 degrees, city cards flip. Feels premium, forms stay easy to use.'],
+b:[{photo:13,hero:7,stat:9},'<b>B Playful:</b> gallery tilt up to 13 degrees, hero card 7 degrees, stats 9 degrees. More wow, but booking card moves more.'],
+c:[{photo:4,hero:0,stat:0},'<b>C Minimal:</b> only gallery photos tilt gently and city cards flip. Hero booking card and stats stay flat and calm.']};
+document.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===btn));
+ strength={...opts[btn.dataset.opt][0],ring:true};document.getElementById('optText').innerHTML=opts[btn.dataset.opt][1];
+ document.querySelectorAll('.tilt').forEach(el=>el.style.transform='')});
+const mb=document.getElementById('motionBtn');
+mb.onclick=()=>{const on=document.body.classList.toggle('reduced');mb.setAttribute('aria-pressed',on);
+ mb.textContent='Reduced motion: '+(on?'on':'off');drawRing();
+ document.querySelectorAll('.tilt').forEach(el=>el.style.transform='')};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.body.classList.add('reduced');mb.textContent='Reduced motion: on, from device';mb.setAttribute('aria-pressed','true')}
+</script></body></html>
