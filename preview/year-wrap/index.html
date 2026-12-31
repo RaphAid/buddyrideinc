@@ -9,64 +9,85 @@
 <style>
 :root{--navy:#0d2f45;--blue:#1668a8;--sky:#5dafd4;--green:#9db637;--lime:#d9f08a;--mist:#eef6fb;--ink:#17384d}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;overflow-x:hidden;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef6fb,#fff 42%,#f4f8e8)}
-a{color:inherit}.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(16px,4vw,44px);background:rgba(255,255,255,.94);border-bottom:1px solid #e2edf4}
-.top img{height:40px}.top nav{display:flex;gap:10px;align-items:center;font-weight:650}.top nav a{text-decoration:none;padding:8px 12px;border-radius:999px}
-.btn{display:inline-block;text-decoration:none;font-weight:750;border-radius:999px;padding:13px 24px;border:2px solid var(--navy)}.btn-green{background:var(--green);border-color:var(--green);color:#fff}.btn-ghost{background:#fff;color:var(--navy)}
-.wrap{max-width:1120px;margin:auto;padding:0 clamp(16px,4vw,44px)}.hero{text-align:center;padding:clamp(34px,6vw,68px) 0 8px}
-.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:850;color:var(--blue)}
-h1{margin:10px 0 4px;font-size:clamp(42px,7vw,76px);line-height:1.02;color:var(--navy);letter-spacing:-.035em}h1 .yr{color:var(--green)}
-.lede{max-width:660px;margin:14px auto 0;font-size:clamp(16px,2.2vw,19px);line-height:1.55;color:#3d5a6d}
-/* Original BuddyRide route passport scene */
-.scene{perspective:1200px;width:min(760px,96vw);margin:34px auto 8px}
-.passport{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease;background:var(--navy);border-radius:34px;padding:clamp(22px,4vw,42px);color:#fff;box-shadow:0 34px 70px rgba(13,47,69,.28);overflow:hidden;text-align:left}
-.passport:before{content:"";position:absolute;inset:auto -12% -55% 38%;height:75%;background:radial-gradient(circle,var(--sky),transparent 68%);opacity:.45;transform:translateZ(-40px)}
-.route{position:relative;height:150px;margin:8px 0 4px;transform:translateZ(55px)}
-.route svg{width:100%;height:100%;overflow:visible}.route path{fill:none;stroke:var(--lime);stroke-width:5;stroke-linecap:round;stroke-dasharray:10 12;animation:dash 3s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-44}}
-.stop{position:absolute;transform:translate(-50%,-50%) translateZ(70px);background:#fff;color:var(--navy);border-radius:999px;padding:9px 15px;font-weight:850;box-shadow:0 14px 28px rgba(0,0,0,.22);white-space:nowrap}
-.stop small{display:block;color:var(--blue);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
-.s1{left:8%;top:72%}.s2{left:50%;top:24%}.s3{left:92%;top:68%}
-.plane{position:absolute;left:47%;top:8%;font-size:34px;transform:translateZ(95px) rotate(18deg);filter:drop-shadow(0 12px 12px rgba(0,0,0,.3));animation:hover 3.4s ease-in-out infinite}
-@keyframes hover{50%{transform:translateY(-10px) translateZ(95px) rotate(12deg)}}
-.flip-zone{perspective:1000px;margin-top:18px;transform:translateZ(65px)}
-.flip-card{position:relative;min-height:190px;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.75,.25,1)}
-.flip-card.flipped{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:center;background:#fff;color:var(--navy)}
-.face.back{transform:rotateY(180deg);background:var(--lime)}
-.face .big{font-size:clamp(54px,10vw,88px);font-weight:900;line-height:.95;letter-spacing:-.04em}.face .sub{letter-spacing:.25em;text-transform:uppercase;font-weight:850;color:var(--blue);margin-top:10px}
-.face p{font-size:clamp(20px,3.5vw,30px);font-weight:800;line-height:1.3;margin:0}
-.photo-stack{position:relative;height:210px;margin-top:20px;transform-style:preserve-3d}
-.photo-stack img{position:absolute;width:46%;height:190px;object-fit:cover;border:7px solid #fff;border-radius:20px;box-shadow:0 24px 42px rgba(13,47,69,.3)}
-.photo-stack img:nth-child(1){left:2%;transform:rotate(-6deg) translateZ(25px)}
-.photo-stack img:nth-child(2){left:27%;top:12px;transform:rotate(2deg) translateZ(65px)}
-.photo-stack img:nth-child(3){right:2%;transform:rotate(7deg) translateZ(40px)}
-.controls{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:18px}.controls button{border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer;background:var(--navy);color:#fff}.controls button.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
-.thanks-line{text-align:center;font-size:clamp(20px,3.4vw,28px);font-weight:850;color:var(--navy);margin:24px 0 0}
-section{padding:clamp(38px,6vw,64px) 0}h2{font-size:clamp(30px,4.6vw,44px);color:var(--navy);margin:8px 0 12px;letter-spacing:-.025em}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px;perspective:1000px}
-.stat{background:#fff;border:1px solid #e2edf4;border-top:6px solid var(--sky);border-radius:20px;padding:24px 18px;text-align:center;box-shadow:0 12px 26px rgba(13,47,69,.08);transition:transform .35s,box-shadow .35s;transform-style:preserve-3d}
-.stat:nth-child(even){border-top-color:var(--green)}.stat:hover,.stat:focus-within{transform:translateY(-8px) rotateX(5deg) rotateY(-4deg);box-shadow:0 24px 42px rgba(13,47,69,.16)}
-.stat b{display:block;font-size:clamp(34px,5vw,50px);color:var(--navy);transform:translateZ(28px)}.stat b em{font-style:normal;color:var(--green)}
-.stat span{display:block;margin-top:9px;font-weight:700;color:#47657a}.stat small{display:block;margin-top:6px;color:#7d97a9;line-height:1.4}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;perspective:1100px}
-.card{min-height:230px;transform-style:preserve-3d;transition:transform .7s;position:relative;cursor:pointer}
-.card.flipped{transform:rotateY(180deg)}.card .face{border:1px solid #e2edf4;box-shadow:0 16px 34px rgba(13,47,69,.1);justify-content:flex-start}
-.card .tag{letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:850;color:var(--blue)}.card p{font-size:clamp(17px,2.4vw,20px);line-height:1.6;color:var(--navy)}
-.card .hint{margin-top:auto;font-weight:800;color:var(--green)}
-.story{background:var(--navy);color:#eaf4fa;border-radius:28px;padding:clamp(28px,5vw,52px);margin-top:24px;box-shadow:0 28px 58px rgba(13,47,69,.22)}
-.story h2{color:#fff}.story p{font-size:clamp(16px,2.3vw,19px);line-height:1.65;max-width:780px}
-.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}.tl{border-top:3px solid var(--sky);padding-top:14px}.tl b{color:var(--lime);display:block;text-transform:uppercase}.tl span{display:block;margin-top:7px;line-height:1.5;color:#d7e8f2}
-.cta{text-align:center}.cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-footer{border-top:1px solid #e2edf4;background:#fff;text-align:center;padding:28px 16px;color:#5b7a8d;line-height:1.7}footer img{height:44px}
-.note{text-align:center;color:#7d97a9;font-size:13.5px}
-@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}.top nav a:not(.btn){display:none}.stop{font-size:12px;padding:7px 10px}.photo-stack img{height:160px}.photo-stack{height:180px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+body{margin:0;overflow-x:hidden;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+background:#f7fafc radial-gradient(#d7e5ee 1.1px,transparent 1.2px);background-size:22px 22px}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
+padding:10px clamp(16px,4vw,44px);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e2edf4}
+.top img{height:40px;width:auto;display:block}
+.top nav{display:flex;gap:10px;align-items:center;font-weight:650;font-size:15px}
+.top nav a{text-decoration:none;padding:8px 12px;border-radius:999px}
+.top nav a:hover{background:var(--mist)}
+.btn{display:inline-block;text-decoration:none;font-weight:750;border-radius:999px;padding:13px 24px;border:2px solid var(--navy)}
+.btn-solid{background:var(--navy);color:#fff}.btn-green{background:var(--green);border-color:var(--green);color:#fff}
+.btn-ghost{background:#fff;color:var(--navy)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+.hero{text-align:center;padding:clamp(36px,7vw,76px) 0 10px}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--blue)}
+h1{margin:10px 0 4px;font-size:clamp(40px,7vw,72px);line-height:1.04;color:var(--navy)}
+h1 .serif{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:500}
+h1 .yr{color:var(--blue)}
+.lede{max-width:640px;margin:14px auto 0;font-size:clamp(16px,2.2vw,19px);line-height:1.55;color:#3d5a6d}
+/* orbit */
+.orbit-zone{position:relative;width:min(520px,92vw);aspect-ratio:1;margin:clamp(18px,4vw,36px) auto 6px}
+.orbit-ring{position:absolute;inset:4%;border:2px dashed #b9d2e2;border-radius:50%;animation:spin 46s linear infinite}
+.orbit-ring::before,.orbit-ring::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--green);border:3px solid #fff;box-shadow:0 1px 5px rgba(13,47,69,.25)}
+.orbit-ring::before{top:6%;left:14%}
+.orbit-ring::after{bottom:9%;right:10%;background:var(--sky)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.circle{position:absolute;inset:13%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#1d7cc2,var(--blue) 58%,#0f4f82);
+color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+padding:9%;box-shadow:0 24px 50px rgba(13,47,69,.22);transition:background .6s}
+.circle.light{background:#fff;color:var(--navy);border:3px solid var(--blue)}
+.slide{display:none;animation:fade .55s ease}
+.slide.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.big{font-size:clamp(52px,13vw,92px);font-weight:850;line-height:1;letter-spacing:-.02em}
+.big-sub{letter-spacing:.34em;text-transform:uppercase;font-size:clamp(10px,2.4vw,13px);font-weight:750;margin-top:10px;opacity:.92}
+.q{font-family:Georgia,serif;font-style:italic;font-size:clamp(21px,5vw,32px);line-height:1.3}
+.circle img{width:74%;max-width:280px;height:auto}
+.pill{position:absolute;z-index:3;background:#fff;border:1px solid #e0ebf3;border-radius:999px;
+padding:7px 16px;font-weight:700;font-size:14px;color:var(--navy);box-shadow:0 6px 16px rgba(13,47,69,.12);white-space:nowrap}
+.pill i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px}
+.p1{top:9%;left:-2%}.p2{top:9%;right:-2%}.p3{bottom:9%;left:-2%}.p4{bottom:9%;right:-2%}
+.dots{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;background:#c4d9e7;cursor:pointer;padding:0}
+.dots button.on{background:var(--blue);transform:scale(1.25)}
+.pause{display:block;margin:6px auto 0;background:none;border:0;color:#5b7a8d;font:inherit;font-size:13px;font-weight:650;cursor:pointer;text-decoration:underline}
+.thanks-line{text-align:center;font-family:Georgia,serif;font-style:italic;font-size:clamp(19px,3.4vw,26px);color:var(--navy);margin:22px 0 0}
+section{padding:clamp(38px,6vw,64px) 0}
+h2{font-size:clamp(28px,4.6vw,42px);color:var(--navy);margin:8px 0 12px;line-height:1.12}
+h2 .serif{font-family:Georgia,serif;font-style:italic;font-weight:500;color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.stat{background:#fff;border:1px solid #e2edf4;border-radius:20px;padding:24px 18px;text-align:center;box-shadow:0 8px 22px rgba(13,47,69,.06)}
+.stat b{display:block;font-size:clamp(34px,5vw,50px);color:var(--navy);line-height:1}
+.stat b em{font-style:normal;color:var(--green)}
+.stat span{display:block;margin-top:9px;font-weight:650;color:#47657a;line-height:1.4}
+.stat small{display:block;margin-top:6px;color:#7d97a9;line-height:1.4}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.card{background:#fff;border:1px solid #e2edf4;border-radius:22px;padding:clamp(22px,3.4vw,34px);box-shadow:0 8px 22px rgba(13,47,69,.06)}
+.card .tag{letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:850;color:var(--blue)}
+.card p{font-size:clamp(17px,2.4vw,20px);line-height:1.6;color:var(--navy);margin:12px 0 0}
+.story{background:var(--navy);color:#eaf4fa;border-radius:28px;padding:clamp(28px,5vw,52px);margin-top:24px}
+.story h2{color:#fff}.story h2 .serif{color:var(--lime)}
+.story p{font-size:clamp(16px,2.3vw,19px);line-height:1.65;max-width:760px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.tl{border-top:3px solid var(--sky);padding-top:14px}
+.tl b{color:var(--lime);display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.tl span{display:block;margin-top:7px;line-height:1.5;color:#d7e8f2}
+.cta{text-align:center;padding-bottom:clamp(48px,7vw,80px)}
+.cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+footer{border-top:1px solid #e2edf4;background:#fff;text-align:center;padding:28px 16px;color:#5b7a8d;font-size:14px;line-height:1.7}
+footer img{height:44px}
+.note{max-width:760px;margin:0 auto;text-align:center;color:#7d97a9;font-size:13.5px;line-height:1.6}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}
+.top nav a:not(.btn){display:none}.pill{font-size:12.5px;padding:6px 12px}.p1{left:0}.p2{right:0}.p3{left:0}.p4{right:0}}
+@media(prefers-reduced-motion:reduce){.orbit-ring{animation:none}.slide{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="top">
-  <a href="https://www.buddyride.org/"><img src="assets/logo.png" alt="BuddyRide"></a>
+  <a href="https://www.buddyride.org/"><img src="https://raphaid.github.io/buddyrideinc/operations/email-assets/buddyride-logo-original.jpg" alt="BuddyRide"></a>
   <nav>
     <a href="#wrap">2026 Wrap</a><a href="#mission">Mission</a><a href="#story">Our story</a>
     <a class="btn btn-green" style="padding:10px 20px" href="https://www.buddyride.org/#book">Book a ride</a>
@@ -76,67 +97,57 @@ footer{border-top:1px solid #e2edf4;background:#fff;text-align:center;padding:28
 <main class="wrap">
   <div class="hero" id="wrap">
     <div class="kicker">BuddyRide Year Wrap</div>
-    <h1>Thank you, <span class="yr">2026</span></h1>
+    <h1><span class="serif">Thank you,</span> <span class="yr">2026</span></h1>
     <p class="lede">One year of free airport rides and settlement guidance for international students coming to Canada and the USA. This is what your kindness built.</p>
 
-    <div class="scene" id="scene">
-      <div class="passport" id="passport" aria-label="BuddyRide 2026 route from airport to home to settled">
-        <div class="kicker" style="color:var(--lime)">Airport · Home · Settled</div>
-        <div class="route" aria-hidden="true">
-          <svg viewBox="0 0 700 150" preserveAspectRatio="none"><path d="M55 108 C210 20 470 18 645 102"/></svg>
-          <span class="plane">✈</span>
-          <span class="stop s1"><small>Land</small>Airport</span>
-          <span class="stop s2"><small>Ride</small>Home</span>
-          <span class="stop s3"><small>Belong</small>Settled</span>
-        </div>
-        <div class="flip-zone">
-          <div class="flip-card" id="flipCard">
-            <div class="face front"><div class="big" id="faceBig">53</div><div class="sub" id="faceSub">Rides completed</div></div>
-            <div class="face back"><p id="faceBack">No student should land alone. Thank you for helping 53 students arrive home.</p></div>
-          </div>
-        </div>
-        <div class="photo-stack" aria-label="BuddyRide arrival and volunteer photos">
-          <img src="assets/drive-01.jpg" alt="BuddyRide welcome moment">
-          <img src="assets/drive-05.jpg" alt="BuddyRide volunteer and student">
-          <img src="assets/drive-09.jpg" alt="BuddyRide community moment">
-        </div>
+    <div class="orbit-zone" id="orbit">
+      <div class="orbit-ring" aria-hidden="true"></div>
+      <span class="pill p1"><i></i>Welcoming</span>
+      <span class="pill p2"><i></i>Guiding</span>
+      <span class="pill p3"><i></i>Building</span>
+      <span class="pill p4"><i></i>Growing</span>
+      <div class="circle" id="circle">
+        <div class="slide on"><div class="big">2026</div><div class="big-sub">The year we grew</div></div>
+        <div class="slide"><div class="q">How do we make sure no student lands alone?</div></div>
+        <div class="slide"><div class="big" data-count="53">53</div><div class="big-sub">Rides completed</div></div>
+        <div class="slide"><img src="https://raphaid.github.io/buddyrideinc/operations/email-assets/buddyride-logo-original.jpg" alt="BuddyRide"></div>
       </div>
     </div>
-    <div class="controls">
-      <button id="nextBtn" type="button">Next stamp</button>
-      <button id="pauseBtn" class="alt" type="button">Pause</button>
-    </div>
+    <div class="dots" id="dots" role="tablist" aria-label="Year wrap slides"></div>
+    <button class="pause" id="pauseBtn" type="button">Pause</button>
     <p class="thanks-line">Thank you for walking with us.</p>
   </div>
 
   <section aria-label="2026 achievements">
     <div class="kicker">Our achievements</div>
-    <h2>This year, we showed up.</h2>
+    <h2>This year, <span class="serif">we showed up.</span></h2>
     <div class="stats">
-      <div class="stat"><b data-count="53" data-suffix="">0</b><span>rides completed</span><small>23 in our records, plus our first 30</small></div>
-      <div class="stat"><b data-count="60" data-suffix="+">0</b><span>ride requests received</span><small>students who asked for a buddy</small></div>
-      <div class="stat"><b data-count="29" data-suffix="">0</b><span>volunteers standing with us</span><small>drivers, welfare buddies and teams</small></div>
-      <div class="stat"><b data-count="4" data-suffix="">0</b><span>Winter 2027 cities</span><small>Montreal, Guelph, Toronto, Winnipeg</small></div>
-      <div class="stat"><b data-count="1000" data-suffix="+">0</b><span>kilometres driven</span><small>airport to home, again and again</small></div>
-      <div class="stat"><b data-count="1" data-suffix="">0</b><span>year old</span><small>BuddyRide turned 1 on December 20, 2026</small></div>
-      <div class="stat"><b data-count="100" data-suffix="+">0</b><span>Winter 2027 pickup goal</span><small>December 10, 2026 to January 31, 2027</small></div>
-      <div class="stat"><b data-count="0" data-suffix="">0</b><span>dollars charged to students</span><small>free rides, free guidance, always</small></div>
+      <div class="stat"><b data-count="53">53</b><span>rides completed</span><small>23 in our records, plus our first 30</small></div>
+      <div class="stat"><b data-count="60" data-suffix="+">60<em>+</em></b><span>ride requests received</span><small>students who asked for a buddy</small></div>
+      <div class="stat"><b data-count="29">29</b><span>volunteers standing with us</span><small>drivers, welfare buddies and teams</small></div>
+      <div class="stat"><b data-count="4">4</b><span>Winter 2027 cities</span><small>Montreal, Guelph, Toronto, Winnipeg</small></div>
+      <div class="stat"><b data-count="1000" data-suffix="+">1,000<em>+</em></b><span>kilometres driven</span><small>airport to home, again and again</small></div>
+      <div class="stat"><b data-count="1">1</b><span>year old</span><small>BuddyRide turned 1 on December 20, 2026</small></div>
+      <div class="stat"><b data-count="100" data-suffix="+">100<em>+</em></b><span>Winter 2027 pickup goal</span><small>December 10, 2026 to January 31, 2027</small></div>
+      <div class="stat"><b data-count="0">0</b><span>dollars charged to students</span><small>free rides, free guidance, always</small></div>
     </div>
   </section>
 
   <section id="mission" aria-label="Mission and vision">
     <div class="kicker">Why we exist</div>
-    <h2>Our mission and vision</h2>
+    <h2>Our mission <span class="serif">and vision</span></h2>
     <div class="cards">
-      <div class="card" tabindex="0" role="button" aria-label="Flip mission card"><div class="face front"><div class="tag">Our Mission</div><p>To bridge the gap between arrival and adaptation by connecting newcomers with trusted peer volunteers for reliable, free transportation and immediate local guidance.</p><span class="hint">Tap to flip</span></div><div class="face back"><div class="tag">In practice</div><p>Airport pickup, a welfare buddy, and first week guidance, all free.</p></div></div>
-      <div class="card" tabindex="0" role="button" aria-label="Flip vision card"><div class="face front"><div class="tag">Our Vision</div><p>To mobilize a thriving community of change makers who transform the arrival experience of new international students from isolation and vulnerability into a foundation of confidence, community, and care.</p><span class="hint">Tap to flip</span></div><div class="face back"><div class="tag">In practice</div><p>Confidence, community and care from the first landing.</p></div></div>
+      <div class="card"><div class="tag">Our Mission</div>
+        <p>To bridge the gap between arrival and adaptation by connecting newcomers with trusted peer volunteers for reliable, free transportation and immediate local guidance.</p></div>
+      <div class="card"><div class="tag">Our Vision</div>
+        <p>To mobilize a thriving community of change makers who transform the arrival experience of new international students from isolation and vulnerability into a foundation of confidence, community, and care.</p></div>
     </div>
   </section>
 
   <section id="story" aria-label="The BuddyRide story">
     <div class="story">
       <div class="kicker" style="color:var(--lime)">The BuddyRide story</div>
-      <h2>We are here for you.</h2>
+      <h2>We are here <span class="serif">for you.</span></h2>
       <p>BuddyRide began with a simple question: what if no international student had to land in a new country alone? A team-checked driver and a welfare buddy meet you at arrivals, take you home, and guide your first week, housing, phone and bank, SIN, transit, groceries and community, all for free.</p>
       <p>Our first milestone was 30 rides for 30 international students. One year on, that small beginning has grown into a community of volunteers across Canada, and this winter we are reaching for 100+ free airport pickups.</p>
       <div class="timeline">
@@ -150,7 +161,7 @@ footer{border-top:1px solid #e2edf4;background:#fff;text-align:center;padding:28
   </section>
 
   <section class="cta">
-    <h2>Thank you for walking with us.</h2>
+    <h2><span class="serif">Thank you for</span> walking with us.</h2>
     <p class="lede">Coming to Canada or the USA this winter? Book your free pickup at least one week before your flight. Want to be the friend someone has not met yet? Volunteer with us.</p>
     <div class="row">
       <a class="btn btn-green" href="https://www.buddyride.org/#book">Book your free ride</a>
@@ -161,7 +172,7 @@ footer{border-top:1px solid #e2edf4;background:#fff;text-align:center;padding:28
 </main>
 
 <footer>
-  <img src="assets/logo.png" alt="BuddyRide"><br>
+  <img src="https://raphaid.github.io/buddyrideinc/operations/email-assets/buddyride-logo-original.jpg" alt="BuddyRide"><br>
   Free airport rides and settlement guidance for international students.<br>
   Questions? <a href="mailto:buddyrideinc@gmail.com">buddyrideinc@gmail.com</a> or <a href="https://www.buddyride.org/">buddyride.org</a><br>
   Copyright 2026 BuddyRide
@@ -169,30 +180,49 @@ footer{border-top:1px solid #e2edf4;background:#fff;text-align:center;padding:28
 
 <script>
 (function(){
- var stamps=[
-  ['53','Rides completed','No student should land alone. Thank you for helping 53 students arrive home.'],
-  ['60+','Ride requests','Students asked for a buddy. Volunteers answered with care.'],
-  ['29','Volunteers','Drivers, welfare buddies and teams standing with newcomers.'],
-  ['4','Winter cities','Montreal, Guelph, Toronto and Winnipeg, reaching for 100+ pickups.']
- ];
- var i=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
- var card=document.getElementById('flipCard'),big=document.getElementById('faceBig'),sub=document.getElementById('faceSub'),back=document.getElementById('faceBack');
- function count(el,target,suffix){suffix=suffix||'';if(paused){el.textContent=target.toLocaleString()+suffix;return;}var t0=performance.now(),dur=1100;function tick(t){var k=Math.min(1,(t-t0)/dur);var e=1-Math.pow(1-k,3);el.textContent=Math.round(target*e).toLocaleString()+suffix;if(k<1)requestAnimationFrame(tick);}requestAnimationFrame(tick);}
- function show(n){i=n;card.classList.add('flipped');setTimeout(function(){var raw=stamps[i][0];count(big,parseInt(raw),raw.includes('+')?'+':'');sub.textContent=stamps[i][1];back.textContent=stamps[i][2];card.classList.remove('flipped');},420);}
- function restart(){clearInterval(timer);if(!paused)timer=setInterval(function(){show((i+1)%stamps.length)},3600);}
- document.getElementById('nextBtn').onclick=function(){show((i+1)%stamps.length);restart();};
- var pb=document.getElementById('pauseBtn');pb.textContent=paused?'Play':'Pause';
- pb.onclick=function(){paused=!paused;pb.textContent=paused?'Play':'Pause';restart();};
- var scene=document.getElementById('scene'),pass=document.getElementById('passport');
- scene.addEventListener('pointermove',function(e){if(paused)return;var r=scene.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pass.style.setProperty('--ry',(x*10)+'deg');pass.style.setProperty('--rx',(-y*8)+'deg');});
- scene.addEventListener('pointerleave',function(){pass.style.setProperty('--ry','0deg');pass.style.setProperty('--rx','0deg');restart();});
- scene.addEventListener('pointerenter',function(){clearInterval(timer);});
- document.querySelectorAll('.card').forEach(function(c){function f(){c.classList.toggle('flipped')}c.addEventListener('click',f);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}});});
- restart();
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var b=e.target;count(b,parseInt(b.dataset.count),b.dataset.suffix);io.unobserve(b);}});},{threshold:.45});
- document.querySelectorAll('[data-count]').forEach(function(b){if(paused){b.textContent=parseInt(b.dataset.count).toLocaleString()+b.dataset.suffix;}else io.observe(b);});
- count(big,53,'');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var circle=document.getElementById('circle');
+  var dotsBox=document.getElementById('dots');
+  var pauseBtn=document.getElementById('pauseBtn');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i=0,timer=null,paused=reduced;
+  var dots=slides.map(function(_,n){
+    var b=document.createElement('button');b.type='button';
+    b.setAttribute('aria-label','Show slide '+(n+1));
+    b.addEventListener('click',function(){show(n);restart();});
+    dotsBox.appendChild(b);return b;
+  });
+  function show(n){
+    i=n;
+    slides.forEach(function(s,k){s.classList.toggle('on',k===n);});
+    dots.forEach(function(d,k){d.classList.toggle('on',k===n);});
+    circle.classList.toggle('light',n===slides.length-1);
+  }
+  function restart(){
+    clearInterval(timer);
+    if(!paused) timer=setInterval(function(){show((i+1)%slides.length);},3200);
+  }
+  pauseBtn.textContent=paused?'Play':'Pause';
+  pauseBtn.addEventListener('click',function(){
+    paused=!paused;pauseBtn.textContent=paused?'Play':'Pause';restart();
+  });
+  var zone=document.getElementById('orbit');
+  zone.addEventListener('pointerenter',function(){clearInterval(timer);});
+  zone.addEventListener('pointerleave',restart);
+  show(0);restart();
 })();
+</script>
+
+<script>
+(function(){var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function run(el){var target=+el.dataset.count,suf=el.dataset.suffix||'';
+if(reduced){el.innerHTML=target.toLocaleString()+(suf?'<em>+</em>':'');return;}
+var start=null;function step(t){if(!start)start=t;var p=Math.min((t-start)/1400,1);
+var v=Math.round(target*(1-Math.pow(1-p,3)));
+el.innerHTML=v.toLocaleString()+(suf&&p===1?'<em>+</em>':'');
+if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target);}})},{threshold:.4});
+document.querySelectorAll('[data-count]').forEach(function(el){io.observe(el);});})();
 </script>
 </body>
 </html>
