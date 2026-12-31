@@ -36,7 +36,7 @@ function countryFor(name,value){
  if(name==='school'&&/(arizona|west virginia|mit|massachusetts|ucla|california|texas|new york university|harvard|stanford|pittsburgh|phoenix)/.test(v))return 'USA';
  return '';
 }
-['city'].forEach(function(name){
+[] .forEach(function(name){
  var input=form.querySelector('[name="'+name+'"]');if(!input)return;
  var combo=input.closest('.combo');
  if(!combo){combo=document.createElement('div');combo.className='combo';input.parentNode.insertBefore(combo,input);combo.appendChild(input)}
@@ -55,7 +55,7 @@ var choiceGrid=body.querySelector('.choice-grid'),consent=body.querySelector('.c
 function fieldOf(name){var el=form.querySelector('[name="'+name+'"]');return el?el.closest('.field'):null}
 function makeStep(label){var s=document.createElement('div');s.className='vol-step';s.dataset.label=label;var g=document.createElement('div');g.className='form-grid';s.appendChild(g);return {step:s,grid:g}}
 var s1=makeStep('Personal details'),s2=makeStep('Your role'),s3=makeStep('Availability and send');
-['name','email','whatsapp','city','school'].forEach(function(n){var f=fieldOf(n);if(f){if(n==='name'||n==='email')f.classList.add('wide');s1.grid.appendChild(f)}});
+['name','email','whatsapp'].forEach(function(n){var f=fieldOf(n);if(f){if(n==='name'||n==='email')f.classList.add('wide');s1.grid.appendChild(f)}});var addr=form.querySelector('.vol-address-group');if(addr)s1.grid.appendChild(addr);['school'].forEach(function(n){var f=fieldOf(n);if(f)s1.grid.appendChild(f)});
 ['weekly','primaryRole','secondRole'].forEach(function(n){var f=fieldOf(n);if(f){f.classList.add('wide');s2.grid.appendChild(f)}});
 if(availTitle){availTitle.className='vol-avail-title';s3.step.appendChild(availTitle)}
 if(choiceGrid)s3.step.appendChild(choiceGrid);

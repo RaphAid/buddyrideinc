@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="assets/index-6.css">
 
 <link rel="stylesheet" href="assets/index-7.css">
-<link rel="stylesheet" href="assets/index-attrs.css"><link rel="stylesheet" href="assets/form-flags.css"><link rel="stylesheet" href="assets/big-buttons.css"><link rel="stylesheet" href="assets/volunteer-phone.css"><script src="assets/big-buttons.js" defer></script><script src="assets/preview-mode.js" defer>
+<link rel="stylesheet" href="assets/index-attrs.css"><link rel="stylesheet" href="assets/form-flags.css"><link rel="stylesheet" href="assets/big-buttons.css"><link rel="stylesheet" href="assets/volunteer-phone.css"><link rel="stylesheet" href="assets/volunteer-address.css?v=va1"><script src="assets/big-buttons.js" defer></script><script src="assets/preview-mode.js" defer>
 <script src="assets/security.js" defer></script><link rel="stylesheet" href="assets/desktop-form.css"><link rel="stylesheet" href="assets/desktop-selection.css"><link rel="stylesheet" href="assets/address-fields.css"><link rel="stylesheet" href="assets/form-expand.css"><link rel="stylesheet" href="assets/glass-subtle.css"><link rel="stylesheet" href="assets/modern-interactive.css"><link rel="stylesheet" href="assets/entry-select.css"><link rel="stylesheet" href="assets/sticky-header.css?v=s1"></head><body>
 <nav><div class="wrap nav"><button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sidePane"><span class="menu-ico" aria-hidden="true"><i></i><i></i></span><span class="menu-label">Menu</span></button><a class="brand" href="#" aria-label="BuddyRide home"><img src="buddyride-logo-transparent.png" alt="BuddyRide"></a>
 <div class="links"><a href="#winter">Winter 2027</a><a href="#settlement">Settlement</a><a href="learn.html">Learn</a><a href="#volunteer">Volunteer</a></div>
@@ -85,7 +85,7 @@
 </div></form>
 
 </div></header>
-<script src="assets/index-1.js"></script><script src="assets/form-flags.js"></script><script src="assets/volunteer-phone.js" defer></script>
+<script src="assets/index-1.js"></script><script src="assets/form-flags.js"></script><script src="assets/volunteer-phone.js" defer></script><script src="assets/volunteer-address.js?v=va1" defer></script>
 
 <div class="wrap grid">
 <div class="card"><div class="num" data-count-up="60" data-count-suffix="+" aria-label="60+">60+</div><div class="label">Ride requests received</div></div>
@@ -194,7 +194,14 @@
 <label class="field"><span>Full name</span><input name="name" required autocomplete="name" placeholder="Full name"></label>
 <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
 <label class="field"><span>WhatsApp number</span><input name="whatsapp" required autocomplete="tel" placeholder="+1 ..."></label>
-<label class="field"><span>City</span><input name="city" required placeholder="Montreal, Toronto, Winnipeg, Online"></label>
+<div class="vol-address-group wide"><div class="hint">Search your address, tap it, then edit any box below. You can also type it yourself.</div><div class="form-grid vol-address-grid">
+<label class="field wide combo-field"><span>Address line 1</span><div class="combo"><input name="addressLine1" required placeholder="Start typing street address, example 455 Church Street" autocomplete="street-address" role="combobox" aria-expanded="false" aria-autocomplete="list" data-volunteer-address-search="1"></div></label>
+<label class="field wide"><span>Address line 2 <span class="optional-tag">Optional</span></span><input name="addressLine2" placeholder="Apartment, unit, floor" autocomplete="address-line2"></label>
+<label class="field"><span>City</span><input name="city" required placeholder="City" autocomplete="address-level2"></label>
+<label class="field"><span>Province or State</span><input name="addressProvince" required placeholder="Province or State" autocomplete="address-level1"></label>
+<label class="field"><span>Postal or ZIP code</span><input name="addressPostal" required placeholder="H2Z 1X4" autocomplete="postal-code"></label>
+<label class="field"><span>Country</span><input name="addressCountry" required placeholder="Canada or USA" autocomplete="country-name"></label>
+</div><div class="field-error vol-address-error" role="alert"></div><input type="hidden" name="address"></div>
 <label class="field combo-field"><span>University or school <span class="optional-tag">Optional</span></span><div class="combo"><input name="school" placeholder="Type university name, example McGill" autocomplete="off" role="combobox" aria-expanded="false" data-search="universities"></div><div class="hint">Canada and USA list. Not listed? Type the full name.</div></label>
 <label class="field"><span>Maximum tasks per week</span><select name="weekly" required><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4 or more</option></select></label>
 <label class="field wide"><span>Main role <span class="optional-tag">Required</span></span><select name="primaryRole" required><option value="">Choose your main role</option><option>Driver</option><option>Welfare, Welcome and Settlement Guidance</option><option>Communications and Social Media</option><option>Creative Design and Media</option><option>Operations and Logistics</option><option>Finance and Fundraising</option><option>Outreach and People</option><option>Web and Tech Development</option></select></label>
