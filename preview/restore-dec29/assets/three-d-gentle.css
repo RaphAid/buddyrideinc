@@ -23,3 +23,34 @@
 @media(max-width:800px){#winterCities{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .br3d-city-back{background:#123f5c!important}.br3d-city-front{background:#fff!important}
 .br3d-city.is-flipped .br3d-city-front{visibility:hidden}.br3d-city:not(.is-flipped) .br3d-city-back{visibility:hidden}
+
+/* Rotating city ring with landmark photos, Dec 30 2026. */
+#winterCities{display:block!important;width:100%}
+.br3d-city-stage{height:372px;display:grid;place-items:center;perspective:1200px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden}
+.br3d-city-stage:active{cursor:grabbing}
+.br3d-city-ring{position:relative;width:272px;height:300px;transform-style:preserve-3d;will-change:transform}
+.city-explore.br3d-city{position:absolute;inset:0;width:272px;min-height:300px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.br3d-city-inner{min-height:300px;height:100%}
+.br3d-city-face{padding:0;overflow:hidden;border-radius:22px}
+.br3d-city-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:rotateY(88deg) scale(1.06);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
+.br3d-city-photo.is-active{opacity:1;transform:rotateY(0) scale(1)}
+.br3d-city-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,47,69,0) 42%,rgba(13,47,69,.88) 100%)}
+.br3d-city-copy{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:3px;padding:18px;color:#fff;text-align:left}
+.br3d-city-front{background:#0d2f45!important;color:#fff}
+.br3d-city-front strong{font-size:27px;color:#fff}.br3d-city-front small{color:#d9f08a;font-size:13px}
+.br3d-city-caption{color:#fff!important;font-size:14px!important;font-weight:700}
+.br3d-city-back{padding:22px;justify-content:center}
+.br3d-city.is-front{filter:none}.city-explore.br3d-city:not(.is-front){filter:saturate(.75) brightness(.82)}
+.br3d-city-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px}
+.br3d-city-nav{width:44px;height:44px;border-radius:50%;border:1px solid #b9d2e2;background:#fff;color:#0d2f45;font-size:20px;cursor:pointer}
+.br3d-city-hint{color:#d7e6ef;font-size:13px;text-align:center}
+.br3d-city-credits{margin:10px auto 0;max-width:760px;color:#c6dcea;font-size:12px;text-align:center}
+.br3d-city-credits summary{cursor:pointer;text-decoration:underline}
+@media(max-width:640px){.br3d-city-stage{height:344px}.br3d-city-ring{width:238px;height:278px}.city-explore.br3d-city{width:238px;min-height:278px}.br3d-city-inner{min-height:278px}.br3d-city-hint{max-width:190px}}
+@media(prefers-reduced-motion:reduce){
+ .br3d-city-stage{height:auto;display:block;perspective:none;overflow:visible;cursor:auto}
+ .br3d-city-ring{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;height:auto;transform:none!important}
+ .city-explore.br3d-city{position:relative;inset:auto;width:100%;min-height:240px;transform:none!important;filter:none!important}
+ .br3d-city-inner{min-height:240px}.br3d-city-photo{transition:none}.br3d-city-controls{display:none}
+}
+.br3d-city-copy{box-sizing:border-box;overflow-wrap:break-word}.br3d-city-front strong{font-size:clamp(22px,7vw,27px)}
