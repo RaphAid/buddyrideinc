@@ -100,3 +100,37 @@ body.gal-lock{overflow:hidden}
 .gal-show .slide img{transition:transform 5.5s ease}
 .gal-show.hover-paused .gal-progress i{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.gal-folder .cover-video{display:none}.gal-folder .cover-img{transition:none;transform:none}}
+
+/* Folder cards with motion, images 3D turn on click, Dec 30 2026. */
+.gal-folder-stage{height:auto;display:block;perspective:none;overflow:visible;cursor:auto}
+.gal-folder-ring{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;width:100%;height:auto;transform:none!important;transform-style:flat}
+.gal-folder{position:relative;inset:auto;width:100%;transform-style:preserve-3d;will-change:transform;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.gal-folder:not(.is-front){filter:none}
+.gal-folder .cover{height:200px}
+.gal-folder .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 62%);transform:translateX(-120%);transition:transform .9s ease;pointer-events:none;z-index:1}
+.gal-folder.is-hover .cover::after,.gal-folder:focus-visible .cover::after{transform:translateX(120%)}
+.gal-folder.is-hover,.gal-folder:focus-visible{box-shadow:0 30px 60px rgba(13,47,69,.28),0 0 0 3px rgba(157,182,55,.55)}
+.gal-folder[aria-pressed="true"]{outline:4px solid #9db637}
+.gal-folder .cover-video{opacity:1}
+.gal-folder-controls{display:none}
+@keyframes galCardFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.gal-folder.is-card{animation:galCardFloat 5.5s ease-in-out infinite}
+.gal-folder.is-card:nth-child(2){animation-delay:.7s}.gal-folder.is-card:nth-child(3){animation-delay:1.4s}.gal-folder.is-card:nth-child(4){animation-delay:2.1s}
+.gal-folder.is-hover{animation-play-state:paused}
+/* Images turn in 3D when a folder is clicked, and on each slide change. */
+.gal-show{perspective:1400px}
+.gal-show .slide{transform:perspective(1400px) rotateY(72deg) scale(.94);transform-origin:center;transition:opacity .9s ease,transform .95s cubic-bezier(.2,.7,.2,1);backface-visibility:hidden}
+.gal-show[data-turn="back"] .slide{transform:perspective(1400px) rotateY(-72deg) scale(.94)}
+.gal-show .slide.active{transform:perspective(1400px) rotateY(0deg) scale(1)}
+.gal-show.folder-in{animation:galFolderTurn .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes galFolderTurn{from{opacity:.2;transform:perspective(1400px) rotateY(-14deg) translateY(18px)}to{opacity:1;transform:none}}
+.card.gal.gal-in{animation:galTurnIn .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes galTurnIn{from{opacity:0;transform:perspective(1000px) rotateY(64deg) translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.gal-folder-ring{grid-template-columns:repeat(2,minmax(0,1fr))}.gal-folder .cover{height:170px}}
+@media(max-width:560px){.gal-folder-ring{gap:12px}.gal-folder .cover{height:132px}}
+@media(prefers-reduced-motion:reduce){
+ .gal-folder.is-card{animation:none!important}
+ .gal-folder,.gal-folder .cover::after{transition:none!important}
+ .gal-show .slide,.gal-show[data-turn="back"] .slide{transform:none!important;transition:none!important}
+ .gal-show.folder-in,.card.gal.gal-in{animation:none!important}
+}

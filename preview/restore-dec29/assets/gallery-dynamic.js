@@ -43,7 +43,7 @@
       var show = visible.indexOf(c) !== -1;
       c.classList.toggle('gal-hide', !show);
       c.classList.remove('gal-in');
-      if (show && !reduced) { void c.offsetWidth; c.classList.add('gal-in'); }
+      if (show && !reduced) { c.style.animationDelay=(visible.indexOf(c)*90)+'ms'; void c.offsetWidth; c.classList.add('gal-in'); }
     });
     count.textContent = visible.length + (visible.length === 1 ? ' photo' : ' photos');
     filters.querySelectorAll('.gal-chip').forEach(function (chip) {
@@ -65,14 +65,14 @@
 
   filters.style.display='none'; count.style.display='none';
   var folderDefs=[['winter','Winter 2027','Airport pickups this winter'],['rides','Rides','From arrivals to home'],['volunteers','Volunteers','The buddies who show up'],['anniversary','Anniversary','One year of BuddyRide']];
-  var folders=document.createElement('div');folders.className='gal-folders';folders.setAttribute('aria-label','Rotating 3D gallery folders');folders.innerHTML='<div class="gal-folder-head"><h2>Choose a folder</h2><p>Drag to rotate. Tap the front folder to see its pictures.</p></div><div class="gal-folder-stage" aria-label="3D rotating folders: Winter 2027, Rides, Volunteers, Anniversary"><div class="gal-folder-ring"></div></div><div class="gal-folder-controls"><button type="button" data-dir="-1" aria-label="Previous folder">&#8592;</button><span>Winter 2027 · Rides · Volunteers · Anniversary</span><button type="button" data-dir="1" aria-label="Next folder">&#8594;</button></div>';
+  var folders=document.createElement('div');folders.className='gal-folders';folders.setAttribute('aria-label','Gallery folder cards');folders.innerHTML='<div class="gal-folder-head"><h2>Choose a folder</h2><p>Tap a folder card and its pictures turn in.</p></div><div class="gal-folder-stage" aria-label="Folder cards: Winter 2027, Rides, Volunteers, Anniversary"><div class="gal-folder-ring"></div></div><div class="gal-folder-controls" hidden><button type="button" data-dir="-1" aria-label="Previous folder">&#8592;</button><span>Winter 2027 · Rides · Volunteers · Anniversary</span><button type="button" data-dir="1" aria-label="Next folder">&#8594;</button></div>';
   var galShow=document.createElement('section');galShow.className='gal-show';galShow.setAttribute('aria-label','Automatic gallery slideshow');
   galShow.innerHTML='<div class="shade"></div><div class="caption"><h3></h3><p></p></div><div class="gal-controls"><button type="button" class="gal-play">Pause</button><button type="button" class="gal-prev2" aria-label="Previous slide">←</button><div class="gal-progress"><i></i></div><button type="button" class="gal-next2" aria-label="Next slide">→</button></div>';
   var title=document.createElement('div');title.className='gal-folder-title';title.innerHTML='<h2></h2><p class="gal-count"></p>';
   grid.parentNode.insertBefore(folders,grid);grid.parentNode.insertBefore(galShow,grid);grid.parentNode.insertBefore(title,grid);
   var slideIndex=0,timer=null,playing=!reduced,currentFolder='winter';
   function folderCards(key){return cards.filter(function(c){return c.dataset.category===key;});}
-  function renderSlides(){
+  var turnDir=1;function renderSlides(){galShow.dataset.turn=turnDir<0?'back':'fwd';
     var existing=galShow.querySelectorAll('.slide');
     if(existing.length!==visible.length||galShow.dataset.folder!==currentFolder){existing.forEach(function(x){x.remove();});galShow.dataset.folder=currentFolder;
     visible.forEach(function(card,i){var d=document.createElement('div');d.className='slide';var im=document.createElement('img');var src=card.querySelector('img');im.src=src.currentSrc||src.src;im.alt=src.alt||'';d.appendChild(im);galShow.insertBefore(d,galShow.firstChild);});}
@@ -82,50 +82,33 @@
     galShow.classList.toggle('playing',playing&&!reduced);
     galShow.querySelector('.gal-play').textContent=playing?'Pause':'Play';
   }
-  function restart(){clearInterval(timer);if(playing&&!reduced&&visible.length>1){timer=setInterval(function(){slideIndex=(slideIndex+1)%visible.length;renderSlides();},5000);}}
-  function openFolder(key){currentFolder=key;galShow.classList.remove('folder-in');void galShow.offsetWidth;galShow.classList.add('folder-in');slideIndex=0;applyFilter(key);title.querySelector('h2').textContent=folderDefs.filter(function(f){return f[0]===key;})[0][1];title.querySelector('.gal-count').textContent=visible.length+' photos';folders.querySelectorAll('.gal-folder').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.folder===key?'true':'false');});renderSlides();restart();}
+  function restart(){clearInterval(timer);if(playing&&!reduced&&visible.length>1){timer=setInterval(function(){turnDir=1;slideIndex=(slideIndex+1)%visible.length;renderSlides();},5000);}}
+  function openFolder(key){turnDir=1;currentFolder=key;visible=[];galShow.classList.remove('folder-in');void galShow.offsetWidth;galShow.classList.add('folder-in');slideIndex=0;applyFilter(key);title.querySelector('h2').textContent=folderDefs.filter(function(f){return f[0]===key;})[0][1];title.querySelector('.gal-count').textContent=visible.length+' photos';folders.querySelectorAll('.gal-folder').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.folder===key?'true':'false');});renderSlides();restart();}
   folderDefs.forEach(function(def){var list=folderCards(def[0]);var b=document.createElement('button');b.type='button';b.className='gal-folder';b.dataset.folder=def[0];b.setAttribute('aria-pressed','false');var cover=list[0].querySelector('img');var stack=list.map(function(c,j){var im=c.querySelector('img');return '<img class="cover-img'+(j===0?' is-active':'')+'" src="'+(im.currentSrc||im.src)+'" alt="" loading="lazy">';}).join('');var vid=(def[0]==='winter'&&!reduced)?'<video class="cover-video" muted loop playsinline preload="none" poster="'+(cover.currentSrc||cover.src)+'" aria-hidden="true"><source src="airport-bg.mp4" type="video/mp4"></video>':'';b.innerHTML='<div class="cover">'+stack+vid+'<span class="folder-icon">Folder</span>'+(vid?'<span class="cover-video-tag">Video</span>':'')+'</div><div class="meta"><h3>'+def[1]+'</h3><p>'+list.length+' photos · '+def[2]+'</p></div>';b.addEventListener('click',function(){openFolder(def[0]);galShow.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});});b.dataset.index=folderDefs.indexOf(def);folders.querySelector('.gal-folder-ring').appendChild(b);});
   galShow.addEventListener('pointerenter',function(){clearInterval(timer);galShow.classList.add('hover-paused');});galShow.addEventListener('pointerleave',function(){galShow.classList.remove('hover-paused');restart();});
   galShow.querySelector('.gal-play').addEventListener('click',function(){playing=!playing;renderSlides();restart();});
-  galShow.querySelector('.gal-prev2').addEventListener('click',function(){slideIndex=(slideIndex-1+visible.length)%visible.length;renderSlides();restart();});
-  galShow.querySelector('.gal-next2').addEventListener('click',function(){slideIndex=(slideIndex+1)%visible.length;renderSlides();restart();});
+  galShow.querySelector('.gal-prev2').addEventListener('click',function(){turnDir=-1;slideIndex=(slideIndex-1+visible.length)%visible.length;renderSlides();restart();});
+  galShow.querySelector('.gal-next2').addEventListener('click',function(){turnDir=1;slideIndex=(slideIndex+1)%visible.length;renderSlides();restart();});
   var sx=null;galShow.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
   galShow.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45){slideIndex=(slideIndex+(dx<0?1:-1)+visible.length)%visible.length;renderSlides();restart();}sx=null;},{passive:true});
   document.addEventListener('keydown',function(e){if(box.classList.contains('open'))return;if(e.key==='ArrowLeft'){slideIndex=(slideIndex-1+visible.length)%visible.length;renderSlides();restart();}else if(e.key==='ArrowRight'){slideIndex=(slideIndex+1)%visible.length;renderSlides();restart();}else if(e.key===' '&&document.activeElement===galShow){e.preventDefault();playing=!playing;renderSlides();restart();}});
   openFolder('winter');
 
-  /* Rotating 3D folder ring. Drag, arrows, tap side folder to bring front, tap front to open. */
-  var fStage=folders.querySelector('.gal-folder-stage'),fRing=folders.querySelector('.gal-folder-ring'),
-      fBtns=Array.prototype.slice.call(folders.querySelectorAll('.gal-folder')),
-      fAngle=0,fVel=0,fDrag=null,fLastX=0,fLastT=0,fMoved=0,fSuppress=0,fPaused=false,fResume=0,fAnim=0,fTiltY=0;
-  function fRadius(){return window.innerWidth<640?205:300;}
-  function fFront(){return ((Math.round(-fAngle/90)%4)+4)%4;}
-  function fDraw(){fRing.style.transform=reduced?'none':'rotateX('+fTiltY.toFixed(2)+'deg) rotateY('+fAngle+'deg)';
-    fBtns.forEach(function(b,i){b.classList.toggle('is-front',i===fFront());var v=b.querySelector('.cover-video');if(v){if(i===fFront()&&!reduced&&!document.hidden){if(v.paused)v.play().catch(function(){});}else if(!v.paused)v.pause();}});}
-  function fLayout(){fBtns.forEach(function(b,i){b.style.transform=reduced?'none':'rotateY('+(i*90)+'deg) translateZ('+fRadius()+'px)';});fDraw();}
-  function fAnimate(target){if(reduced)return;cancelAnimationFrame(fAnim);var start=fAngle,t0=performance.now();
-    (function ease(t){var p=Math.min(1,(t-t0)/500);fAngle=start+(target-start)*(1-Math.pow(1-p,3));fDraw();if(p<1)fAnim=requestAnimationFrame(ease);})(t0);}
-  function fGo(i){var target=-i*90;while(target-fAngle>180)target-=360;while(target-fAngle<-180)target+=360;fAnimate(target);fResume=Date.now()+10000;}
-  function fSettle(){cancelAnimationFrame(fAnim);(function step(){fAngle+=fVel;fVel*=.94;fDraw();
-    if(Math.abs(fVel)>.08){fAnim=requestAnimationFrame(step);return;}fAnimate(Math.round(fAngle/90)*90);})();}
-  fStage.addEventListener('pointerdown',function(e){if(reduced)return;fDrag=e.pointerId;fLastX=e.clientX;fLastT=performance.now();fMoved=0;fVel=0;fPaused=true;cancelAnimationFrame(fAnim);fStage.setPointerCapture&&fStage.setPointerCapture(e.pointerId);});
-  fStage.addEventListener('pointermove',function(e){if(fDrag!==e.pointerId||reduced)return;var now=performance.now(),dx=e.clientX-fLastX;fMoved+=Math.abs(dx);fAngle+=dx*.35;fVel=Math.max(-10,Math.min(10,dx*.35/Math.max(1,(now-fLastT)/16)));fLastX=e.clientX;fLastT=now;fDraw();});
-  function fEnd(e){if(fDrag!==e.pointerId)return;fDrag=null;if(fMoved>8)fSuppress=Date.now();fPaused=false;fResume=Date.now()+8000;fSettle();}
-  fStage.addEventListener('pointerup',fEnd);fStage.addEventListener('pointercancel',fEnd);
-  folders.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.gal-folder'):null;if(!b)return;
-    if(fSuppress&&Date.now()-fSuppress<450){fSuppress=0;e.preventDefault();e.stopPropagation();return;}
-    if(!reduced&&Number(b.dataset.index)!==fFront()){e.preventDefault();e.stopPropagation();fGo(Number(b.dataset.index));}
-    else fResume=Date.now()+12000;},true);
-  folders.querySelectorAll('.gal-folder-controls button').forEach(function(b){b.addEventListener('click',function(){fGo(((fFront()+Number(b.dataset.dir))%4+4)%4);});});
-  folders.addEventListener('pointerenter',function(){fPaused=true;fStage.classList.add('is-hover');});
-  folders.addEventListener('pointerleave',function(){fPaused=false;fResume=Date.now()+2500;fStage.classList.remove('is-hover');fTiltY=0;fDraw();});
-  fStage.addEventListener('pointermove',function(e){if(reduced||fDrag!==null||e.pointerType!=='mouse')return;var r=fStage.getBoundingClientRect();fTiltY=-((e.clientY-r.top)/r.height-.5)*5;fDraw();});
-  var fLast=performance.now();
-  (function fSpin(now){requestAnimationFrame(fSpin);if(reduced||fDrag!==null||fPaused||document.hidden||Date.now()<fResume){fLast=now;return;}
-    fAngle-=(now-fLast)*.005;fLast=now;fDraw();})(fLast);
-  window.addEventListener('resize',fLayout);fLayout();
-  if(!reduced)fBtns.forEach(function(b,i){var imgs=b.querySelectorAll('.cover-img'),cur=0;if(imgs.length<2)return;setInterval(function(){if(document.hidden)return;imgs[cur].classList.remove('is-active');cur=(cur+1)%imgs.length;imgs[cur].classList.add('is-active');},3600+i*800);});
-
+  /* Folder cards with motion. Covers cycle, hover pauses and tilts, click turns images in. */
+  var fBtns=Array.prototype.slice.call(folders.querySelectorAll('.gal-folder'));
+  fBtns.forEach(function(b,i){
+    b.classList.add('is-card');
+    if(i===0)b.classList.add('is-front');
+    var v=b.querySelector('.cover-video');
+    if(v&&!reduced&&!document.hidden){v.play().catch(function(){});}
+    b.addEventListener('pointerenter',function(){b.classList.add('is-hover');if(v&&!v.paused)v.pause();});
+    b.addEventListener('pointerleave',function(){b.classList.remove('is-hover');b.style.transform='';if(v&&!reduced&&!document.hidden)v.play().catch(function(){});});
+    if(fine&&!reduced)b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.transform='translateY(-8px) perspective(900px) rotateX('+(-y*7).toFixed(2)+'deg) rotateY('+(x*9).toFixed(2)+'deg)';});
+    b.addEventListener('focus',function(){b.classList.add('is-hover');});
+    b.addEventListener('blur',function(){b.classList.remove('is-hover');b.style.transform='';});
+  });
+  document.addEventListener('visibilitychange',function(){fBtns.forEach(function(b){var v=b.querySelector('.cover-video');if(!v)return;if(document.hidden)v.pause();else if(!reduced&&!b.classList.contains('is-hover'))v.play().catch(function(){});});});
+  if(!reduced)fBtns.forEach(function(b,i){var imgs=b.querySelectorAll('.cover-img'),cur=0;if(imgs.length<2)return;setInterval(function(){if(document.hidden||b.classList.contains('is-hover'))return;imgs[cur].classList.remove('is-active');cur=(cur+1)%imgs.length;imgs[cur].classList.add('is-active');},3400+i*700);});
 
   if (fine && !reduced) {
     cards.forEach(function (card) {
