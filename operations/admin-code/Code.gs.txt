@@ -643,7 +643,16 @@ function adminDashboardData(ss, req) {
     timestamp:['timestamp'], rideId:['ride id'], driver:['driver'], event:['event'], stage:['stage'],
     submittedAt:['submitted at'], status:['status']
   }, 100);
+  var parityData = ['super','operations','volunteer_coordinator','welfare','regional'].indexOf(acct.role) !== -1 ? {
+    availability: opsRows(ss, 'availability', { volunteer:['volunteer'], email:['email'], portfolio:['portfolio'], city:['city'], windows:['windows json'], confirmed:['confirmed'], maxPerWeek:['max per week'], notes:['notes'], status:['status'] }),
+    offers: opsRows(ss, 'offers', { reference:['reference'], rideRow:['ride row'], rider:['rider'], volunteer:['volunteer'], email:['email'], role:['role'], status:['status'], expires:['expires'], notes:['notes'] }),
+    weeklyTasks: opsRows(ss, 'weekly', { reference:['reference'], volunteer:['volunteer'], email:['email'], portfolio:['portfolio'], task:['task'], due:['due'], status:['status'], deliverable:['deliverable'], reviewer:['reviewer'] }),
+    flightChecks: opsRows(ss, 'flights', { rideRow:['ride row'], rider:['rider'], flight:['flight'], airport:['airport'], status:['status'], scheduled:['scheduled'], estimated:['estimated'], actual:['actual'], terminal:['terminal'], gate:['gate'], source:['source'] }),
+    settlementLinks: opsRows(ss, 'links', { reference:['reference'], rider:['rider'], email:['email'], status:['status'], expires:['expires'], createdBy:['created by'] })
+  } : { availability: [], offers: [], weeklyTasks: [], flightChecks: [], settlementLinks: [] };
   return { ok: true, updatedAt: torontoNow(), rides: rides, volunteers: volunteers,
+    availability: parityData.availability, offers: parityData.offers, weeklyTasks: parityData.weeklyTasks,
+    flightChecks: parityData.flightChecks, settlementLinks: parityData.settlementLinks,
     settlement: settlement, vacancy: vacancy, partnership: partnership, outbox: outbox,
     activity: activity, feedback: feedback, contact: contact, tracking: tracking,
     counts: { rides: rides.length, pendingRides: rides.filter(function (r) { return /pending/i.test(r.status); }).length,
@@ -661,10 +670,153 @@ function setByHeader(ss, title, row, headerNames, value) {
   }
   return false;
 }
+
+/* Admin parity phase 1, Dec 31 2026. Specialised Operations actions moved
+   to the website backend in safe phases. Records live in workbook tabs.
+   No email is sent here: dispatcher guard claims the ledger once and the
+   Operations workflow remains the only sender until Raphael approves the
+   website as sender, so nothing can duplicate. TEST rows are labelled. */
+var OPS_TABS = {
+  availability: ['Ops Availability', ['Timestamp','Volunteer','Email','Portfolio','City','Windows JSON','Confirmed','Max Per Week','Notes','Status']],
+  offers: ['Ops Offers', ['Timestamp','Reference','Ride Row','Rider','Volunteer','Email','Role','Status','Expires','Token Hash','Notes']],
+  weekly: ['Ops Weekly Tasks', ['Timestamp','Reference','Volunteer','Email','Portfolio','Task','Due','Status','Deliverable','Reviewer','Notes']],
+  flights: ['Ops Flight Checks', ['Timestamp','Ride Row','Rider','Flight','Airport','Status','Scheduled','Estimated','Actual','Terminal','Gate','Source','Notes']],
+  links: ['Ops Settlement Links', ['Timestamp','Reference','Rider','Email','Token Hash','Status','Expires','Created By','Notes']]
+};
+function opsSheet(ss, key) { var t = OPS_TABS[key]; return ensureSheet(ss, t[0], t[1]); }
+function opsRows(ss, key, fields) {
+  var sheet = ss.getSheetByName(OPS_TABS[key][0]); if (!sheet) return [];
+  return readTab(ss, OPS_TABS[key][0], fields, 300);
+}
+function sha256Hex(text) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(text))
+    .map(function (b) { return ('0' + (b & 0xff).toString(16)).slice(-2); }).join('');
+}
+function opsRef(prefix) { return prefix + '-' + Utilities.getUuid().slice(0, 8).toUpperCase(); }
+function dispatcherGuard(ss, claimKey, reference, type, to) {
+  var sheet = ledgerSheet(ss);
+  var rows = sheet.getDataRange().getValues();
+  for (var i = 1; i < rows.length; i++) {
+    var key = String(rows[i][0] || ''), ref = String(rows[i][1] || ''),
+        typ = String(rows[i][2] || ''), status = String(rows[i][4] || '').toLowerCase(),
+        dest = String(rows[i][5] || '').toLowerCase();
+    var same = key === claimKey || (reference && ref === reference && typ === type && to && dest.indexOf(String(to).toLowerCase()) !== -1);
+    if (same && /sent|claimed|queued|declined|skipped|blocked/.test(status)) {
+      return { blocked: true, reason: 'Already ' + status + ' for this person, request and type. Never resend. Declined, skipped or blocked never auto revives.', row: i + 1, status: status };
+    }
+  }
+  return { blocked: false };
+}
+function autoAssignSuggest(ss, d) {
+  var rides = readTab(ss, 'Ride Request Dashboard', {
+    name:['full name','name'], city:['arrival city','city'], province:['which province?','province','state'],
+    airport:['which airport will you be arriving at?','airport'], driver:['assigned volunteer','driver assigned','driver'],
+    welfare:['welfare volunteer','welfare assigned','welfare buddy','welfare'], status:['application status'] }, 300);
+  var ride = rides.filter(function (r) { return r.row === Number(d.row); })[0];
+  if (!ride) return { ok: false, error: 'ride_not_found' };
+  var vols = readTab(ss, 'Volunteer Dashboard 1', {
+    name:['full name','name'], email:['email address','email'], city:['city of residence','city'],
+    role:['how do you want to volunteer?','role','portfolio','team'], status:['application status','status'] }, 300)
+    .filter(function (v) { return /approved|completed/i.test(v.status); });
+  var avail = opsRows(ss, 'availability', { volunteer:['volunteer'], email:['email'], portfolio:['portfolio'],
+    city:['city'], confirmed:['confirmed'], status:['status'] });
+  function workload(name) { return rides.filter(function (r) {
+    return /approved/i.test(r.status) && (r.driver === name || r.welfare === name); }).length; }
+  function rank(roleWord) {
+    return vols.map(function (v) {
+      var score = 0, why = [];
+      var place = (ride.city + ' ' + ride.province + ' ' + ride.airport).toLowerCase();
+      if (v.city && place.indexOf(String(v.city).toLowerCase()) !== -1) { score += 40; why.push('same city'); }
+      if (String(v.role).toLowerCase().indexOf(roleWord) !== -1) { score += 30; why.push(roleWord + ' portfolio'); }
+      var confirmed = avail.some(function (a) { return a.volunteer === v.name &&
+        /yes|true|confirmed/i.test(String(a.confirmed)) && !/test/i.test(String(a.status)); });
+      if (confirmed) { score += 20; why.push('confirmed availability'); }
+      var load = workload(v.name); score -= load * 5; why.push(load + ' active rides');
+      return { name: v.name, email: v.email, city: v.city, role: v.role, score: score, why: why.join(', ') };
+    }).sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+  }
+  return { ok: true, message: 'Suggestion only. Raphael confirms assignment. No offer email sent.',
+    suggestion: { rider: ride.name, driver: rank('driver'), welfare: rank('welfare') } };
+}
+function adminParityAction(ss, acct, d) {
+  if (d.kind === 'auto_assign_suggest') return autoAssignSuggest(ss, d);
+  if (d.kind === 'availability_record') {
+    if (!d.volunteer) return { ok: false, error: 'volunteer_required' };
+    opsSheet(ss, 'availability').appendRow([new Date(), d.volunteer, d.email || '', d.portfolio || '',
+      d.city || '', d.windows || '', d.confirmed ? 'Yes' : 'No', d.maxPerWeek || 2, d.notes || '',
+      d.test ? 'TEST' : 'Active']);
+    return { ok: true, message: 'Availability recorded for ' + d.volunteer + '. No email sent.' };
+  }
+  if (d.kind === 'offer_create') {
+    if (!d.volunteer) return { ok: false, error: 'volunteer_required' };
+    var ref = opsRef('OFFER'), token = Utilities.getUuid() + Utilities.getUuid();
+    opsSheet(ss, 'offers').appendRow([new Date(), ref, d.row || '', d.rider || '', d.volunteer,
+      d.email || '', d.role || '', d.test ? 'TEST pending' : 'Pending', d.expires || '',
+      sha256Hex(token), 'Offer recorded. Email queued through dispatcher guard, Operations sends once.']);
+    var guard = dispatcherGuard(ss, 'offer:' + ref, ref, 'assignment_offer', d.email);
+    if (!guard.blocked) claimEmail(ss, 'offer:' + ref, ref, 'assignment_offer', 'website-admin',
+      d.email || '', '', 'BuddyRide assignment offer for ' + (d.rider || 'a student'));
+    return { ok: true, message: 'Offer recorded for ' + d.volunteer + '. No email sent from the website, dispatcher guard claimed once.' };
+  }
+  if (d.kind === 'offer_decision') {
+    var doneO = setByHeader(ss, OPS_TABS.offers[0], d.row, ['status'],
+      d.decision === 'accept' ? 'Accepted' : d.decision === 'reject' ? 'Rejected' : 'Pending');
+    return doneO ? { ok: true, message: 'Offer ' + d.decision + ' recorded.' } : { ok: false, error: 'row_not_found' };
+  }
+  if (d.kind === 'weekly_task_create') {
+    if (!d.volunteer || !d.task) return { ok: false, error: 'volunteer_and_task_required' };
+    var wref = opsRef('WEEK');
+    opsSheet(ss, 'weekly').appendRow([new Date(), wref, d.volunteer, d.email || '', d.portfolio || '',
+      d.task, d.due || '', d.test ? 'TEST offered' : 'Offered', '', d.reviewer || '', d.notes || '']);
+    return { ok: true, message: 'Weekly task offered to ' + d.volunteer + '. No email sent.' };
+  }
+  if (d.kind === 'weekly_task_decision') {
+    var wStatus = { accept:'Accepted', reject:'Rejected', complete:'Done, awaiting review',
+      approve:'Approved', suggest:'New date suggested' }[d.decision];
+    if (!wStatus) return { ok: false, error: 'decision_required' };
+    var doneW = setByHeader(ss, OPS_TABS.weekly[0], d.row, ['status'], wStatus);
+    if (d.deliverable) setByHeader(ss, OPS_TABS.weekly[0], d.row, ['deliverable'], d.deliverable);
+    return doneW ? { ok: true, message: 'Weekly task ' + wStatus.toLowerCase() + '.' } : { ok: false, error: 'row_not_found' };
+  }
+  if (d.kind === 'flight_check_record') {
+    opsSheet(ss, 'flights').appendRow([new Date(), d.row || '', d.rider || '', d.flight || '',
+      d.airport || '', d.flightStatus || 'Checked', d.scheduled || '', d.estimated || '',
+      d.actual || '', d.terminal || '', d.gate || '', d.source || 'admin', d.notes || '']);
+    return { ok: true, message: 'Flight check recorded. Landed email still goes through dispatcher guard once.' };
+  }
+  if (d.kind === 'settlement_link_create') {
+    if (!d.rider) return { ok: false, error: 'rider_required' };
+    var lref = opsRef('SETTLE'), ltoken = Utilities.getUuid() + Utilities.getUuid();
+    opsSheet(ss, 'links').appendRow([new Date(), lref, d.rider, d.email || '', sha256Hex(ltoken),
+      d.test ? 'TEST active' : 'Active', d.expires || '', acct.name, 'Hash only stored. Link shown once.']);
+    return { ok: true, message: 'Settlement booking link created for ' + d.rider + '. Copy it now, it is shown once. No email sent.',
+      link: 'https://raphaid.github.io/buddyrideinc/operations/settlement-booking/#token=' + ltoken + '&ref=' + lref };
+  }
+  if (d.kind === 'settlement_link_revoke') {
+    var doneL = setByHeader(ss, OPS_TABS.links[0], d.row, ['status'], 'Revoked');
+    return doneL ? { ok: true, message: 'Settlement link revoked.' } : { ok: false, error: 'row_not_found' };
+  }
+  if (d.kind === 'dispatcher_guard_check') {
+    var g = dispatcherGuard(ss, d.claimKey || '', d.reference || '', d.emailType || '', d.email || '');
+    return { ok: true, blocked: g.blocked, message: g.blocked ? g.reason : 'No prior claim found. Still check Gmail Sent by every known address and name before sending.' };
+  }
+  if (d.kind === 'email_queue') {
+    if (!d.email || !d.emailType) return { ok: false, error: 'email_and_type_required' };
+    var claimKey = d.claimKey || (d.emailType + ':' + (d.reference || '') + ':' + String(d.email).toLowerCase());
+    var gg = dispatcherGuard(ss, claimKey, d.reference || '', d.emailType, d.email);
+    if (gg.blocked) return { ok: true, blocked: true, message: gg.reason };
+    claimEmail(ss, claimKey, d.reference || '', d.emailType, 'website-admin', d.email, d.cc || '', d.subject || '');
+    return { ok: true, blocked: false, message: 'Queued once in the ledger. Operations sends the slim email. The website never sends a second copy.' };
+  }
+  return null;
+}
+
 function adminDashboardAction(ss, req) {
   var d = req.data;
   var acct = requireActiveAdmin(ss, d.actor);
   if (!acct) return { ok: false, error: 'account_not_active' };
+  var parity = adminParityAction(ss, acct, d);
+  if (parity) { if (parity.ok) auditAdmin(ss, d.actor, d.kind, 'row ' + (d.row || '') + ' ' + (d.volunteer || d.rider || '')); return parity; }
   var done = false; var message = 'Saved. Every admin sees the update on refresh.';
   if (d.kind === 'ride_decision') {
     var rideStatus = d.decision === 'approve' ? 'Approved' : d.decision === 'decline' ? 'Rejected' : '';
